@@ -1,0 +1,12 @@
+:host {
+    display: block;
+    max-width: 180px;
+  }
+  
+  canvas {
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    object-fit: cover;
+  }
+  

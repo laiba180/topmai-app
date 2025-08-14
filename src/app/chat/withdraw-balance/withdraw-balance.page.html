@@ -1,0 +1,108 @@
+           <ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="goBack()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'RETIRO_SALO' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+    <div class="content-bank">
+        <div class="content-infoB">
+            <p class="title-bank">{{ 'CUENTA_RECEPTORA' | translate }}</p>
+            <div> 
+                <div *ngIf="accounts.length > 0" (click)="showBankaccount()">
+                    <div>
+                        <p class="info-account">******* {{viewAccount.numero}}</p>
+                        <p class="info-alias">{{viewAccount.alias}}</p>
+                    </div>
+                </div>
+                <div *ngIf="accounts.length == 0">
+                    <p style="font-size: 11px;text-align: center;">{{ 'SIN_CUENTAS_ASOCIADAS' | translate }}</p>
+                    <ion-button (click)="addBank()" color="success" size="small"
+                                style="display: block;width: 100px;margin: auto;--border-radius: 20px;margin-top: 5px;">{{ 'AGREGAR' | translate }}
+                    </ion-button>
+                </div>
+            </div>
+        </div>
+        <ion-icon style="font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div style="background: #eee; height: 30%;">
+        <div class="middle-part">
+            <div style="font-size: 14px;font-weight: bold;">{{ 'IMPORTE_RETIRAR' | translate }}</div>
+            <div style="margin-top: 10px; font-weight: bold; font-size: 30px;display: flex;    align-items: center;">
+                <div>$</div>
+                <div style="margin-left: 10px">
+                    <input readonly [(ngModel)]="montoretiro" value="{{montoretiro}}" class="money-input" style="width: 200px"/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <p style="padding: 0px 30px;font-size: 11px;">
+            <strong>$ {{balance | currency:'2':""}} MXN</strong>{{ 'SALDO_DISPONIBLE' | translate }}
+            <span style="color:#17c169;font-weight: bold;" (click)="withdrawAll()">{{ 'RETIRAR_TODO' | translate }}</span>
+        </p>
+    </div>
+</ion-content>
+
+<ion-footer class="color-footer">
+    <ion-grid style="padding: 0px; margin:0px;">
+        <ion-row style="padding: 0px; margin:0px;">
+            <ion-col id="identificador-animaciones-al-click" (click)="uno()" class="btn-1">
+                <div>1</div>
+            </ion-col>
+            <ion-col id="identificador-animaciones-al-click" (click)="dos()" class="btn-1">
+                <div>2</div>
+            </ion-col>
+            <ion-col id="identificador-animaciones-al-click" (click)="tres()" class="btn-1">
+                <div>3</div>
+            </ion-col>
+            <ion-col id="identificador-animaciones-al-click" (click)="borrar()" size="3" class="btn-1">
+                <div>
+                    <ion-icon name="chevron-back-outline"></ion-icon>
+                </div>
+            </ion-col>
+        </ion-row>
+        <ion-row style="padding: 0px; margin:0px;">
+            <ion-col style="padding: 0px">
+                <ion-row>
+                    <ion-col id="identificador-animaciones-al-click" (click)="cuatro()" class="btn-1">
+                        4
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="cinco()" class="btn-1">
+                        5
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="seis()" class="btn-1">
+                        6
+                    </ion-col>
+                </ion-row>
+                <ion-row>
+                    <ion-col id="identificador-animaciones-al-click" (click)="siete()" class="btn-1">
+                        7
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="ocho()" class="btn-1">
+                        8
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="nueve()" class="btn-1">
+                        9
+                    </ion-col>
+                </ion-row>
+                <ion-row>
+                    <ion-col id="identificador-animaciones-al-click" (click)="cero()" class="btn-1">
+                        0
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="punto()" style="--width: 10px" class="btn-1">
+                        ,
+                    </ion-col>
+                </ion-row>
+            </ion-col>
+            <ion-col (click)="getCode()" id="identificador-animaciones-al-click" size="3" class="btn-rec">
+                <div>{{ 'RETIRAR' | translate }}</div>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+</ion-footer>

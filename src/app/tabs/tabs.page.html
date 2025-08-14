@@ -1,0 +1,50 @@
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home" (click)="gotoHome()" style="margin-left: 0.2rem">
+      <!--ion-icon style="font-size: 1.8rem;" src="assets/shop.svg"></ion-icon-->
+      <ion-icon
+        style="font-size: 1.8rem; height: 28px"
+        name="storefront-outline"
+      ></ion-icon>
+      <ion-label>{{ 'MERCADO' | translate }}</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="categories">
+      <!-- <ion-icon color="danger" style="color:red;" > -->
+      <ion-icon
+        style="font-size: 1.8rem; height: 28px"
+        name="reader-outline"
+      ></ion-icon>
+      <!--ion-icon style="font-size: 2rem;" name="compass-outline"></ion-icon-->
+
+      <!-- </ion-icon> -->
+      <ion-label>{{ 'CATEGORIA' | translate }}</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button (click)="gotoChat()">
+      <!-- <img  style="width: 50px; height: 50px" src="assets/topmai.svg"> -->
+      <!-- <ion-icon style="font-size: 3rem; position: fixed; top: -10px;" src="assets/topmai.svg"></ion-icon> -->
+      <!-- <ion-fab style="position: relative; top: -10px;" (click)="gotoChat()">
+                <ion-fab-button>
+                </ion-fab-button>
+              </ion-fab> -->
+  <img src="assets/topmai.svg" style="width: 50px; height: 50px;" />
+    </ion-tab-button>
+
+    <ion-tab-button (click)="gotoMomentos()">
+      <ion-icon
+        style="font-size: 1.85rem; height: 28px"
+        src="assets/aperture.svg"
+      ></ion-icon>
+      <ion-label>{{ 'RED-SOCIAL' | translate }}</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="about-me">
+      <ion-icon
+        style="font-size: 1.8rem; height: 28px"
+        src="assets/mee.svg"
+      ></ion-icon>
+      <ion-label>{{ 'YO' | translate }}</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

@@ -1,0 +1,21 @@
+<ion-content [style.--background]="scanActive ? '#00000000' : '#fff' ">
+	<div style="position: absolute; top: 20px;left: 10px;z-index: 9999;">
+        <ion-icon (click)="goBack()" style="font-size: 33px; color: #fff; margin: 0px 5px" name="chevron-back-outline"></ion-icon>
+    </div>
+	<div class="scan-box">
+    </div>
+    <canvas #canvas hidden></canvas>
+    <div class="icon-qr" (click)="openMyQR()">
+    	<ion-icon name="qr-code-outline"></ion-icon>
+    	<p>Mi QR</p>
+    </div>
+    <div class="icon-gallery">
+    	<label for="inputQR" >
+    	<ion-icon name="images-outline"></ion-icon>
+    	</label>
+    	<input #inputQR id="inputQR" type="file" accept="image/*;" (change)="handleFile($event)">
+    	<p>Foto</p>
+    </div> 
+    <p class="text-back">Escanea el código QR</p>
+    <p class="text-back1">Topmai México SAPI</p>
+</ion-content>

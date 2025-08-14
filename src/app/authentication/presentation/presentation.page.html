@@ -1,0 +1,330 @@
+<ion-content class="ion-padding ion-text-center">
+  <div style="position: absolute; top: 10px">
+    <ion-icon (click)="goBack()" style="font-size: 30px; color: #000; margin-top: 10px;" name="chevron-back-outline"
+              id="insetTopPresent"></ion-icon>
+  </div>
+
+  <section *ngIf="this.step==='login'" style="padding: 0px 15px;margin-top: 5vh;">
+    <ion-row class="row ion-no-padding" style="margin-bottom: 10px;">
+      <ion-col size="3">
+      </ion-col>
+      <ion-col size="6">
+        <img src="../assets/topmai.svg" class="img-logo" alt="logo topmai">
+      </ion-col>
+      <ion-col size="3">
+      </ion-col>
+    </ion-row>
+
+    <div class="content-number">
+      <ion-select *ngIf="isnum" [(ngModel)]="code_dial1" mode="ios" interface="popover" [interfaceOptions]="{ cssClass: 'popover-wide' }"
+                  style="padding: 0px 20px;font-size: 15px;z-index: 999;font-weight: 500;">
+        <ion-select-option *ngFor="let item of codes" value="{{item.dial_code}}">{{item.flag}} {{item.dial_code}}</ion-select-option>
+      </ion-select>
+      <ion-input style="border:none !important;margin-bottom: 0px;" [(ngModel)]="loginuser" placeholder="E-mail, teléfono o usuario"
+                 (ionInput)="setUserLogin($event)" onkeyup="this.value = this.value.replace(/[+]/, '')">
+      </ion-input>
+    </div>
+
+    <div style="position: relative;">
+      <ion-input [type]="password_type1" [(ngModel)]="loginpassword" placeholder="Contraseña"></ion-input>
+      <ion-button slot="end" fill="clear" (click)="togglePasswordMode1()" class="seeClient">
+        <ion-icon *ngIf="password_type1==='password'" name="eye-outline" class="iconEye"></ion-icon>
+        <ion-icon *ngIf="password_type1==='text'" name="eye-off-outline" class="iconEye"></ion-icon>
+      </ion-button>
+    </div>
+
+    <ion-button (click)="logear()" style="--background: #4cd080;margin-bottom: 15px;" expand='block'>Ingresar</ion-button>
+
+    <p style="font-size: 13px;color: #000; text-align: right;padding-right: 5px;margin: 25px 0px 30px;font-weight: 500;"
+       (click)="forgotPass()">¿Olvidaste contraseña?</p>
+
+
+    <a (click)="gotohome()">
+      <ion-text style="font-size: 13px;color: #000">Iniciar con redes sociales:</ion-text>
+    </a>
+
+    <div class="ion-padding" style="padding-top: 5px;">
+      <ion-button style="font-size: 13px;" expand="block" color="primary" (click)="fbLogin()">
+        <ion-icon name="logo-facebook" style="margin-right: 10px;"></ion-icon>
+        Iniciar sesión con Facebook
+      </ion-button>
+      <ion-button expand="block" style="--background: #F7293A;font-size: 13px;" (click)="googleSignIn()">
+        <ion-icon name="logo-google" style="margin-right: 10px;"></ion-icon>
+        Iniciar sesión con Google
+      </ion-button>
+      <ion-button expand="block" style="--background: #000;font-size: 13px;" (click)="AppleSignIn()" *ngIf="showAppleSignIn">
+        <ion-icon name="logo-apple" style="margin-right: 10px;"></ion-icon>
+        Iniciar sesión con Apple
+      </ion-button>
+    </div>
+
+    <ion-button (click)="iraregistrarse()" style="color: #000;" fill='clear'>¿Eres nuevo? Regístrate</ion-button>
+
+  </section>
+
+  <section *ngIf="step==='registro'" style="padding: 0px 15px;margin-top: 5vh;">
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="3">
+      </ion-col>
+      <ion-col size="6">
+        <img src="../assets/topmai.svg" class="img-logo" alt="logo topmai">
+      </ion-col>
+      <ion-col size="3">
+      </ion-col>
+    </ion-row>
+
+    <ion-segment
+      value="concorreo"
+      scrollable="true"
+      mode="md"
+      [(ngModel)]="segmentModel"
+      (ionChange)="segmentChanged($event)"
+      style="margin-bottom: 10px;">
+
+      <ion-segment-button value="concorreo">
+        <ion-label>Registrarse<br>con su Correo</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="concelular">
+        <ion-label>Registrarse<br>con su Celular</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <section [hidden]="segmentModel!=='concorreo'">
+      <ion-input [(ngModel)]="registercorreo" placeholder="Email" type="email"></ion-input>
+      <ion-input [(ngModel)]="registerName" placeholder="Nombre" type="text"></ion-input>
+      <div style="position: relative;">
+        <ion-input [type]="password_type2" [(ngModel)]="registropassword" placeholder="Contraseña"></ion-input>
+        <ion-button slot="end" fill="clear" (click)="togglePasswordMode2()" class="seeClient">
+          <ion-icon *ngIf="password_type2==='password'" name="eye-outline" class="iconEye"></ion-icon>
+          <ion-icon *ngIf="password_type2==='text'" name="eye-off-outline" class="iconEye"></ion-icon>
+        </ion-button>
+      </div>
+
+      <ion-button (click)="registrarsecorreo()" style="--background: #4cd080;" expand='block'>Registrarse aqui</ion-button>
+      <h6 style="font-size: 11px;margin: 15px 10px;font-weight: normal;">Al registrarse, se autogenerará su nombre de usuario. Podrá
+        cambiarlo en ajustes.</h6>
+
+      <ion-button (click)="iralogin()" style="color: #000;" fill='clear'>¿Tienes Cuenta? Ingresa Aquí</ion-button>
+    </section>
+
+    <section [hidden]="segmentModel!=='concelular'">
+      <ion-input [(ngModel)]="registercelular" type="tel" placeholder="Número Celular" onkeyup="this.value = this.value.replace(/[+]/, '')">
+        <ion-select [(ngModel)]="code_dial" mode="ios" interface="popover" [interfaceOptions]="{ cssClass: 'popover-wide' }"
+                    style="position: absolute;left: 0;z-index: 999;font-weight: 500;">
+          <ion-select-option *ngFor="let item of codes" value="{{item.dial_code}}">{{item.flag}} {{item.dial_code}}</ion-select-option>
+        </ion-select>
+      </ion-input>
+      <div style="position: relative;">
+        <ion-input [type]="password_type3" [(ngModel)]="registropassword" placeholder="Contraseña"></ion-input>
+        <ion-button slot="end" fill="clear" (click)="togglePasswordMode3()" class="seeClient">
+          <ion-icon *ngIf="password_type3==='password'" name="eye-outline" class="iconEye"></ion-icon>
+          <ion-icon *ngIf="password_type3==='text'" name="eye-off-outline" class="iconEye"></ion-icon>
+        </ion-button>
+      </div>
+      <ion-button (click)="registrarsecelular()" style="--background: #4cd080;" expand='block'>Registrarse</ion-button>
+      <h6 style="font-size: 11px;margin: 15px 10px;font-weight: normal;">Al registrarse, se autogenerará su nombre de usuario. Podrá
+        cambiarlo en ajustes.</h6>
+
+      <ion-button (click)="iralogin()" style="color: #000;" fill='clear'>¿Tienes Cuenta? Ingresa Aquí</ion-button>
+    </section>
+
+    <div id="sign-in-button"></div>
+  </section>
+
+  <section *ngIf="step==='verificar'" style="padding: 0px 15px;margin-top: 5vh;">
+    <ion-row class="row ion-no-padding">
+      <ion-col size="3">
+      </ion-col>
+      <ion-col size="6">
+        <img src="../assets/topmai.svg" class="img-logo" alt="logo topmai">
+      </ion-col>
+      <ion-col size="3">
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12" style="margin-bottom: 5px;">
+        <ion-text style="font-size: 13px;font-weight: 500;">Por favor ingrese el código de confirmación enviado para verificar su cuenta.
+        </ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <ion-input [(ngModel)]="codigoverifyingresado" placeholder="Ingrese el código enviado"></ion-input>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <!--ion-text *ngIf="contador_en_el_html>0&&contador_en_el_html<40" style="font-size: 11px;">¿No Haz recibido el código? Espera <strong color="success">{{this.contador_en_el_html}}</strong> Segundos</ion-text>
+        <ion-button [disabled]="!activado_boton_reenviar" (click)="volveraenviarcodigo()" >Reenviar</ion-button>
+        <hr-->
+        <ion-text style="font-size: 11px;">La verificación de su cuenta es requerida para registrarse en Topmai</ion-text>
+        <ion-button [disabled]="!codigoverifyingresado||codigoverifyingresado===''" (click)="verificar()" style="--background: #4cd080;"
+                    expand='block'>Continuar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </section>
+
+  <section *ngIf="step==='logeado'" style="padding: 0px 15px;margin-top: 5vh;">
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="3">
+      </ion-col>
+      <ion-col size="6">
+        <img src="../assets/topmai.svg" class="img-logo">
+      </ion-col>
+      <ion-col size="3">
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <ion-text style="font-size: 13px;font-weight: 500;">Ya ha iniciado sesión en este dispositivo.</ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <ion-button (click)="logout()" expand='block'>Cerrar Sesión</ion-button>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <ion-button (click)="continuar()" style="--background: #4cd080;" expand='block'>Continuar</ion-button>
+      </ion-col>
+    </ion-row>
+  </section>
+
+  <section *ngIf="step==='olvido'" style="padding: 0px 15px;margin-top: 5vh;">
+    <ion-row class="row ion-no-padding">
+      <ion-col size="3">
+      </ion-col>
+      <ion-col size="6">
+        <img src="../assets/topmai.svg" class="img-logo" alt="logo de topmai">
+      </ion-col>
+      <ion-col size="3">
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12" style="margin-bottom: 5px;">
+        <ion-text style="font-size: 13px;font-weight: 500;">Por favor ingrese el email o teléfono con el que registró su cuenta.</ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12">
+        <ion-input [(ngModel)]="forgotuser" placeholder="E-mail ó teléfono" (ionChange)="setUserForgot($event)"
+                   onkeyup="this.value = this.value.replace(/[+]/, '')">
+          <ion-select *ngIf="isnum1" [(ngModel)]="code_dial2" mode="ios" interface="popover"
+                      [interfaceOptions]="{ cssClass: 'popover-wide' }" style="position: absolute;left: 0;z-index: 999;font-weight: 500;">
+            <ion-select-option *ngFor="let item of codes" value="{{item.dial_code}}">{{item.flag}} {{item.dial_code}}</ion-select-option>
+          </ion-select>
+        </ion-input>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12">
+        <ion-button [disabled]="!forgotuser||forgotuser===''" (click)="verifyforgot()" style="--background: #4cd080;" expand='block'>
+          Continuar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+
+    <div id="sign-in-button"></div>
+
+    <ion-button (click)="iralogin()" style="color: #000;" fill='clear'>¿Tienes Cuenta? Ingresa Aquí</ion-button>
+  </section>
+
+  <section *ngIf="step==='verificarLog'" style="padding: 0px 15px;margin-top: 5vh;">
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="3">
+      </ion-col>
+      <ion-col size="6">
+        <img src="../assets/topmai.svg" class="img-logo">
+      </ion-col>
+      <ion-col size="3">
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12" style="margin-bottom: 5px;">
+        <ion-text style="font-size: 13px;font-weight: 500;">Por favor ingrese el código de confirmación enviado para validar su cuenta.
+        </ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <ion-input [(ngModel)]="codigoverifyingresado1" placeholder="Ingrese el código enviado"></ion-input>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <!--ion-text *ngIf="contador_en_el_html>0&&contador_en_el_html<40" style="font-size: 11px;">¿No Haz recibido el código? Espera <strong color="success">{{this.contador_en_el_html}}</strong> Segundos</ion-text>
+        <ion-button [disabled]="!activado_boton_reenviar" (click)="volveraenviarcodigo()" >Reenviar</ion-button>
+        <hr-->
+        <ion-text style="font-size: 11px;">La verificación de su cuenta es requerida para actualizar contraseña en Topmai</ion-text>
+        <ion-button [disabled]="codigoverifyingresado1===''" (click)="verificarPassForgot()" style="--background: #4cd080;" expand='block'>
+          Continuar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </section>
+
+  <section *ngIf="step==='changePass'" style="padding: 0px 15px;margin-top: 5vh;">
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="3">
+      </ion-col>
+      <ion-col size="6">
+        <img src="../assets/topmai.svg" class="img-logo">
+      </ion-col>
+      <ion-col size="3">
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12" style="margin-bottom: 5px;">
+        <ion-text style="font-size: 13px;font-weight: 500;">Por favor ingrese una nueva contraseña.</ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <div style="position: relative;">
+          <ion-input [type]="password_type4" [(ngModel)]="registropassword1" placeholder="Contraseña"></ion-input>
+          <ion-button slot="end" fill="clear" (click)="togglePasswordMode4()" class="seeClient">
+            <ion-icon *ngIf="password_type4==='password'" name="eye-outline" class="iconEye"></ion-icon>
+            <ion-icon *ngIf="password_type4==='text'" name="eye-off-outline" class="iconEye"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-col>
+      <ion-col size="12">
+        <div style="position: relative;">
+          <ion-input [type]="password_type5" [(ngModel)]="registropassword2" placeholder="Contraseña"></ion-input>
+          <ion-button slot="end" fill="clear" (click)="togglePasswordMode5()" class="seeClient">
+            <ion-icon *ngIf="password_type5==='password'" name="eye-outline" class="iconEye"></ion-icon>
+            <ion-icon *ngIf="password_type5==='text'" name="eye-off-outline" class="iconEye"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row" class="ion-no-padding" no-padding>
+      <ion-col size="12">
+        <ion-button [disabled]="registropassword1!==registropassword2" (click)="changePass()" style="--background: #4cd080;" expand='block'>
+          Actualizar contraseña
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </section>
+
+</ion-content>

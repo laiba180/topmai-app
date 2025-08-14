@@ -1,0 +1,115 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="white">
+    <ion-buttons color="primary" slot="start">
+      <ion-back-button defaultHref="authentication/login"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-horizontal ion-text-center">
+  <section style="padding: 0 15px">
+    <ion-row class="row ion-no-padding">
+      <ion-col class="ion-justify-content-center">
+        <img
+          src="assets/topmai.svg"
+          class="img-logo"
+          alt="logo topmai"
+          height="150"
+          width="150"
+        />
+      </ion-col>
+    </ion-row>
+
+    <!-- Solo mostrar el segmento si no se pasó un tipo fijo -->
+    <ion-segment
+      *ngIf="!isFixedRegisterType"
+      [value]="registerTypeEnum.Mail"
+      scrollable="true"
+      mode="md"
+      [(ngModel)]="currentRegisterType"
+      style="margin-bottom: 10px"
+    >
+      <ion-segment-button [value]="registerTypeEnum.Mail">
+        <ion-label>Registrarse<br />con su Correo</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button [value]="registerTypeEnum.Phone">
+        <ion-label>Registrarse<br />con su Celular</ion-label>
+      </ion-segment-button>
+      <ion-segment-button [value]="registerTypeEnum.Username">
+        <ion-label>Registrarse<br />con su usuario</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Correo -->
+    <ion-input
+      *ngIf="currentRegisterType === registerTypeEnum.Mail"
+      [(ngModel)]="userMail"
+      placeholder="Email"
+      type="email"
+    ></ion-input>
+    <ion-input
+    *ngIf="currentRegisterType === registerTypeEnum.Username"
+    [(ngModel)]="userName"
+    placeholder="Usuario"
+    type="text"
+  ></ion-input>
+
+    <!-- Teléfono -->
+    <div *ngIf="currentRegisterType === registerTypeEnum.Phone" class="register__user">
+      <ion-select [(ngModel)]="userPhoneCode">
+        <ion-select-option
+          *ngFor="let phoneCode of phoneCodes"
+          [value]="phoneCode.dialCode"
+        >
+          {{phoneCode.flag}} {{phoneCode.dialCode}}
+        </ion-select-option>
+      </ion-select>
+      <ion-input
+        [(ngModel)]="userPhone"
+        type="tel"
+        placeholder="Número Celular"
+        onkeyup="this.value = this.value.replace(/[+]/, '')"
+      ></ion-input>
+    </div>
+
+    <div style="position: relative">
+      <ion-input
+        [type]="isShowingPassword ? 'text' : 'password'"
+        [(ngModel)]="userPassword"
+        placeholder="Contraseña"
+      ></ion-input>
+      <ion-button
+        slot="end"
+        fill="clear"
+        (click)="isShowingPassword = !isShowingPassword"
+        class="seeClient"
+      >
+        <ion-icon
+          [name]="isShowingPassword ? 'eye-off-outline' : 'eye-outline'"
+          class="iconEye"
+        ></ion-icon>
+      </ion-button>
+    </div>
+
+    <ion-button
+    (click)="
+    currentRegisterType === registerTypeEnum.Phone
+      ? registerWithPhone()
+      : currentRegisterType === registerTypeEnum.Mail
+      ? registerWithEmail()
+      : registerWithUsername()
+  "
+      style="--background: #4cd080"
+      expand="block"
+      id="sign-in-button"
+    >Registrarse</ion-button>
+
+    <h6 style="font-size: 11px; margin: 15px 10px; font-weight: normal">
+      Al registrarse, se autogenerará su nombre de usuario. Podrá cambiarlo en ajustes.
+    </h6>
+
+    <ion-button (click)="goToLogin()" style="color: #000" fill="clear">¿Tienes Cuenta? Ingresa Aquí</ion-button>
+  </section>
+  <div id="recaptcha-container" style="height: 1px; visibility: hidden;"></div>
+</ion-content>

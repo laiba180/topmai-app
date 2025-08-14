@@ -1,0 +1,8 @@
+930399074078-c7acsqqo2sp7gg06d56rdknef6rjd287.apps.googleusercontent.com
+
+intalacion de plugin:
+ionic cordova plugin add cordova-plugin-googleplus --variable REVERSED_CLIENT_ID=com.topmai.app --variable WEB_APPLICATION_CLIENT_ID=930399074078-c7acsqqo2sp7gg06d56rdknef6rjd287.apps.googleusercontent.com
+
+
+formato json:
+{"installed":{"client_id":"930399074078-c7acsqqo2sp7gg06d56rdknef6rjd287.apps.googleusercontent.com","project_id":"perfect-jetty-341517","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token","auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","redirect_uris":["urn:ietf:wg:oauth:2.0:oob","http://localhost"]}}

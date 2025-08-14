@@ -1,0 +1,158 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="dismiss()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'RECARGAR' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <div *ngIf="modo !== 'Transferencia'" style="height: 714px" >
+    <ion-card *ngIf="!mostrarOxxoCard">
+      <ion-card-header>
+        <ion-title>{{ 'PAGAR-CON' | translate }}</ion-title>
+        <ion-img src="https://assets.conekta.com/cpanel/statics/assets/img/conekta-logo-blue-full.svg" class="conekta-logo"></ion-img>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-segment value="tarjeta" class="custom-segment" (ionChange)="onSegmentChange($event)">
+          <ion-segment-button value="tarjeta">
+            <ion-label>{{ 'TARJETA' | translate }}</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="efectivo">
+            <ion-label>{{ 'EFECTIVO' | translate }}</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+  
+        <!-- Formulario de tarjeta -->
+        <div *ngIf="selectedSegment === 'tarjeta'">
+          <ion-item>
+            <ion-label position="floating">{{ 'NOMBRE_TARJETA' | translate }}</ion-label>
+            <ion-input id="cardName" [(ngModel)]="card.name" type="text"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">{{ 'NUMERO_TARJETA' | translate }}</ion-label>
+            <ion-input id="cardNumber" [(ngModel)]="card.number" type="text" maxlength="16"></ion-input>
+          </ion-item>
+          <div class="card-icons">
+            <img src="https://assets.conekta.com/checkout/img/logos/visa.svg" alt="Visa">
+            <img src="https://assets.conekta.com/checkout/img/logos/amex.svg" alt="Amex">
+            <img src="https://assets.conekta.com/checkout/img/logos/master-card.svg" alt="MasterCard">
+          </div>
+          <ion-item>
+            <ion-label position="floating">{{ 'EXPIRACION' | translate }}</ion-label>
+            <ion-input 
+              id="cardExpiration" 
+              [(ngModel)]="card.expiration" 
+              type="text" 
+              placeholder="MM/AA" 
+              maxlength="5" 
+              (ionInput)="formatExpiration($event)">
+            </ion-input>
+          </ion-item>
+          
+          <ion-item>
+            <ion-label position="floating">{{ 'CODIGO_SEGURIDAD' | translate }}</ion-label>
+            <ion-input id="cardCvc" [(ngModel)]="card.cvv" type="password" maxlength="3"></ion-input>
+          </ion-item>
+        </div>
+  
+        <!-- Información de efectivo -->
+        <div *ngIf="selectedSegment === 'efectivo'">
+          <p>{{ 'CUALQUIER_OXXO' | translate }}</p>
+          <div class="oxxo-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Oxxo_Logo.svg/320px-Oxxo_Logo.svg.png" alt="OXXO"  height="30px">
+          </div>
+          <p>{{ 'TEXTO_EFECTIVO_1' | translate }}</p>
+        </div>
+        
+        
+        <ion-button expand="block" color="primary" (click)="pay()">{{ 'PAGAR' | translate }} ${{cantidad}}</ion-button>
+      </ion-card-content>
+    </ion-card>
+    <div *ngIf="mostrarOxxoCard">
+      <div class="recargar-container">
+        <div class="notification">
+          <p>{{ 'TEXTO_EFECTIVO_2' | translate }}</p>
+        </div>
+        <ol>
+          <li>{{ 'TEXTO_EFECTIVO_3' | translate }}</li>
+          <li>{{ 'TEXTO_EFECTIVO_4' | translate }}</li>
+          <li>{{ 'TEXTO_EFECTIVO_5' | translate }}</li>
+        </ol>
+        <div class="payment-info">
+          <div class="reference">
+            <h3>{{ 'REFERENCIA_PAGO' | translate }}</h3>
+            <img [src]="oxxoPayInfo.oxxoLogoUrl" alt="qr">
+
+            <p>{{ oxxoPayInfo.referencia }}</p>
+            <button (click)="copiarReferencia()">{{ 'COPIAR_NUMERO' | translate }}</button>
+          </div>
+          <div class="details">
+            <div class="expiration">
+              <h4>{{ 'FECHA_EXPIRACION' | translate }}</h4>
+              <p>{{ oxxoPayInfo.fechaExpiracion }}</p>
+            </div>
+            <div class="order">
+              <h4>{{ 'COBRO' | translate }}</h4>
+              <p>{{ oxxoPayInfo.cobro }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <p>{{ 'PAGA_EN_OXXO' | translate }}</p>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Oxxo_Logo.svg/320px-Oxxo_Logo.svg.png" alt="OXXO" height="30px">
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+      
+    <div *ngIf="modo === 'Transferencia'">
+        <div style="height: 8px;background: #efeeee"></div>
+        <div
+            style="padding-left: 20px; width: 100%; margin-right: 10px; font-size: 13px; color: rgb(53, 53, 53);font-weight: 500;display: flex;align-items: center;margin-top: 20px;">
+            <span class="badge-title">1</span>
+            <p style="flex: 1;margin: 0px;padding-right: 20px;">{{ 'PASO_1_TRANSFERENCIA' | translate }}</p>
+        </div>
+
+        <ion-card class="card-info" >
+            <p>Banco BBVA México</p>
+            <p>TOPMAI MEXICO SAPI DE CV</p>
+            <p>012691001195385939</p>
+        </ion-card>
+
+        <p style="font-size: 10px;margin: 0px 30px 20px;text-align: center;color: rgb(102, 102, 102);"><ion-icon
+                name="alert-circle-outline"></ion-icon> {{ 'RECOMENDACION' | translate }}<b>{{walletid}}</b></p>
+
+        <div style="height: 8px;background: #efeeee"></div>
+
+        <div
+            style="padding-left: 20px; width: 100%; margin-right: 10px; font-size: 13px; color: rgb(53, 53, 53);font-weight: 500;display: flex;align-items: center;margin-top: 20px;">
+            <span class="badge-title">2</span>
+            <p style="flex: 1;margin: 0px;padding-right: 20px;">{{ 'PASO_2_TRANSFERENCIA' | translate }}</p>
+        </div>
+
+        <form [formGroup]="uploadUserForm">
+            <ion-item class="item-price" [ngClass]="{'danger': formErrors.amount}">
+                <ion-input style="font-size: 22px;text-align: center;font-weight: 500;" formControlName="amount"
+                    type="number" placeholder="0.00"><span
+                        style="font-size: 25px; color: #4cd080;font-weight: bold;">$</span> </ion-input>
+            </ion-item>
+                
+            <ion-item style="margin: 30px 25px;--padding-start: 0px;">
+            <ion-label style="font-weight: 500;text-transform: capitalize;font-size: 13px;">{{ 'OBSERVACION' | translate }}:</ion-label>
+            <ion-input formControlName="detail" type="text" style="text-transform: capitalize;font-size: 14px;"></ion-input>
+        </ion-item>
+
+            <div style="margin:auto;margin-top: 40px;width: 90%;">
+                <ion-button (click)="sendMovement()" style="--background: #4cd080;--border-radius: 20px;"
+                    expand="block">{{ 'RECARGAR' | translate }}</ion-button>
+            </div>
+        </form>
+    </div>
+
+
+</ion-content>

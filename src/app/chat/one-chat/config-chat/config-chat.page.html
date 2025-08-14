@@ -1,0 +1,96 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="dismiss()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'INFORMACION_DE_CHAT' | translate }}</ion-title>
+    </ion-toolbar> 
+</ion-header>
+
+<ion-content>
+  <div class="cover-image" style="background-image: url('assets/back1.svg');">
+    <div class="img-perfil">
+        <img [src]="profileImage == null || profileImage == '' ? 'assets/avatarassetsimage.png' : profileImage">
+    </div>
+    <p style="margin-bottom: 0px;">{{nameUser}}</p>
+  </div>
+	<ion-list>
+		<br>
+		<ion-item (click)="setSearch()" lines="none">
+          <ion-label class="label-user">
+            <p>{{ 'BUSCAR_EN_HISTORIAL' | translate }}</p>
+          </ion-label>
+          <div slot="end">
+            <ion-icon style="width: 20px;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-item>
+        <br>
+        <!--ion-item>
+          <ion-label class="label-user">
+            <p>Silenciar</p>
+          </ion-label>
+          <div slot="end">
+            <ion-toggle (ionChange)="editConfig()" [(ngModel)]="silence" color="success"></ion-toggle>
+          </div>
+        </ion-item-->
+        <ion-item lines="none">
+          <ion-label class="label-user">
+            <p>{{ 'SIEMPRE_ARRIBA' | translate }}</p>
+          </ion-label>
+          <div slot="end">
+            <ion-toggle (ionChange)="editConfig()" [(ngModel)]="upAlway" color="success"></ion-toggle>
+          </div>
+        </ion-item>
+        <br>
+        <ion-item lines="none" (click)="presentActionSheet()">
+          <ion-label class="label-user">
+            <p>{{ 'FONDO' | translate }}</p>
+          </ion-label>
+          <div slot="end">
+            <ion-icon style="width: 20px;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+          </div>     
+          <input (change)=takePicture($event) class="input-file" type="file" id="input_file">
+        </ion-item>
+        <br>
+        <ion-item (click)="clearAll()">
+          <ion-label class="label-user">
+            <p>{{ 'BORRAR_HISTORIAL' | translate }}</p>
+          </ion-label>
+          <div slot="end">
+            <ion-icon style="width: 20px;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-item>
+        <ion-item (click)="presentAlertConfirm()">
+          <ion-label class="label-user">
+            <p>{{ 'REPORTAR' | translate }}</p>
+          </ion-label>
+          <div slot="end">
+            <ion-icon style="width: 20px;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-item>
+        <ion-item (click)="presentAlertConfirm1()" lines="none" *ngIf="!blockedUser">
+          <ion-label class="label-user">
+            <p>{{ 'BLOQUEAR_USUARIO' | translate }}</p>
+          </ion-label>
+          <div slot="end">
+            <ion-icon style="width: 20px;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-item>
+        <ion-item (click)="presentAlertConfirm2()" lines="none" *ngIf="blockedUser">
+          <ion-label class="label-user">
+            <p>{{ 'DESBLOQUEAR_USUARIO' | translate }}</p>
+          </ion-label>
+          <div slot="end">
+            <ion-icon style="width: 20px;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-item>
+        <ion-item (click)="presentAlertConfirm3()" lines="none" >
+          <ion-label class="label-user">
+            <p>{{ 'AUTOELIMINACION' | translate }}</p>
+          </ion-label>
+          <div slot="end">
+            <ion-icon style="width: 20px;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-item>
+	</ion-list>
+</ion-content>

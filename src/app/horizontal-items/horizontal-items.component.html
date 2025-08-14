@@ -1,0 +1,64 @@
+<div style="height: 8px; background: #efeeee"></div>
+<ion-grid>
+  <ion-row>
+    <!--ion-col style="display: flex; justify-content: space-between">
+            <div style="display: flex; align-items: center">
+                <div style="font-size: 13px;font-weight: 500;">
+                    Más vistos
+                </div>
+            </div>
+            <div style="display: flex; align-items: center">
+                <div style="font-size: 13px; color:#a5a5a5;">
+                    Más
+                </div>
+                <div style="display: flex; align-items: center">
+                    <div>
+                        <ion-icon style="font-size: 18px;color:#a5a5a5;margin-top: 3px !important;" name="chevron-forward-outline"></ion-icon>
+                    </div>
+                </div>
+            </div>
+        </ion-col-->
+  </ion-row>
+  <ion-row scrollX="true" class="scroll-items">
+    <ion-col
+      size="4"
+      *ngFor="let item of itemsVirticale"
+      (click)="detailProduct(item.Id)"
+    >
+      <ion-spinner
+        name="dots"
+        [style.visibility]="item.viewImage ? 'visible' : 'hidden'"
+        color="primary"
+      ></ion-spinner>
+      <ion-img
+        [src]="
+          item.UrlPrincipalImage === null || item.UrlPrincipalImage === ''
+            ? 'assets/nodisponible.png'
+            : item.UrlPrincipalImage
+        "
+        (ionImgDidLoad)="loadImage(item)"
+        (ionError)="errorLoad(item)"
+      ></ion-img>
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          margin-top: 5px;
+          width: 100px;
+        "
+      >
+        <div style="color: #e02e24; font-weight: bold; font-size: 10px">
+          ${{ item.Price | currency : "2" : "" }} {{ item.StrCurrency }}
+        </div>
+        <!--div style="display: flex; flex-direction: column;flex: 1;margin-left:5px;text-align: right;">
+                    <span style="color:#a5a5a5; font-size: 9px; color: #a5a5a5;" *ngIf="item.shippmentPrice!=null">Envío: ${{item.shippmentPrice}}</span>
+                    <span style="color:#a5a5a5; font-size: 9px; color: #4cd080;" *ngIf="item.hasFreeShippment">Envío Gratis</span>
+                    <div style="color:#a5a5a5; font-size: 9px;overflow: hidden;height: 12px;" *ngIf="item.condition != 'Sin especificar'">
+                    {{item.condition}}
+                    </div>
+                </div-->
+      </div>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+<div style="height: 8px; background: #efeeee"></div>

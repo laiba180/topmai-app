@@ -1,0 +1,11 @@
+{
+  "name": "Topmai",
+  "integrations": {
+    "cordova": {},
+    "capacitor": {}
+  },
+  "type": "angular",
+  "proxies": [
+   
+  ]
+}

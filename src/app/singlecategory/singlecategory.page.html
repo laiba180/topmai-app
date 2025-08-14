@@ -1,0 +1,59 @@
+<ion-header [translucent]="true" mode="ios">
+  <ion-toolbar class="color-header">
+    <ion-buttons slot="start">
+        <ion-icon (click)="goBack()" slot="start" name="chevron-back-outline" style="font-size: 30px; color: black;" class="iconBack"></ion-icon>
+    </ion-buttons>
+    <ion-title style="color:rgb(0, 0, 0); font-size: 15px; padding-inline: 80px;">{{traidopormodalparams.translatedName }}</ion-title>
+  </ion-toolbar>
+</ion-header> 
+
+<ion-content>
+    <ion-grid style="margin-top: 10px; text-align: center; color: #787878; font-size: 12px;width: 100%" class="grid-categories">
+        <ion-row *ngIf="categoriesRow1consultadas&&categoriesRow1consultadas!==null" class="ion-justify-content-around">
+            <ion-col size="2" *ngFor="let item of categoriesRow1consultadas;">
+                <div (click)="consultarsinglecategory(item)">
+                    <img *ngIf="item.UrlImage" style="height: 50px !important;object-fit: contain;width: auto !important;" [src]="item.UrlImage" />
+                    <div style="margin-top:3px;overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                       <ion-text *ngIf="item.Name">{{item.translatedName }}</ion-text>
+                    </div>
+                </div>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+    
+    <ion-grid class="ion-gridanother" style="padding: 0px;margin-top: 10px;">
+        <ion-row>
+            <ion-col (click)="gotoItem(item.Id)" style="font-size: 12px" [class]="getClass(i)" *ngFor="let item of respuestagetPublicationsByCategory;let i = index" size="5">
+                <img *ngIf="item.UrlPrincipalImage!==null" [src]="item.UrlPrincipalImage" style="height: 200px;width: 100%;object-fit: cover;" />
+                <img *ngIf="item.UrlPrincipalImage===null" src="assets/nodisponible.png" style="height: 200px;width: 100%;object-fit: cover;" />
+                <ion-row style="min-height: 70px;">
+                    <ion-col style="padding-bottom: 0px">
+                        <span style="font-size: 14px;overflow: hidden;display: -webkit-box;-webkit-line-clamp: 2;-webkit-box-orient: vertical;font-weight: 500;margin-bottom: 10px;">{{item.Name}} </span> <span style="color: rgb(13, 172, 13); font-size: 11px;margin-right: 5px;" *ngIf="item.HasFreeShippment">Envío Gratis</span> <span style="color:#a5a5a5; font-size: 11px;" 
+                        *ngIf="item.Condition !== 'Sin especificar' && item.Condition !== ''">
+                            {{item.Condition}}
+                        </span> 
+                    </ion-col>
+                </ion-row>
+                <ion-row style="display:flex;justify-content: space-between;padding: 0px 5px; align-items: center">
+                    <div style="color: #6A7586">
+                        <span style="color: #DF2E24; margin-right: 5px; font-size: 15px; font-weight: bold;">${{item.Price}}</span>
+                        <span><s>{{item.PriceNote}} </s></span>
+                        <!--
+                        <span style="margin-left: 8px;">(-)de 5 Ventas</span>
+                        -->
+                    </div>
+                    <p style="color:#6A7586;display: flex;align-items: center;font-size: 10px;"><img style="height: 15px; border-radius: 5px; margin-right: 5px;" src="assets/avatarassetsimage.png" />({{item.Visits}}) visitas</p>
+                </ion-row>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+
+    <ion-infinite-scroll
+    position="bottom"
+    threshold="40%"
+    (ionInfinite)="loadData($event)"
+    >
+        <ion-infinite-scroll-content loadingSpinner="bubbles" class="loadingspinner">
+        </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+</ion-content>

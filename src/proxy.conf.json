@@ -1,0 +1,7 @@
+{
+    "/api/*": {
+      "target": "https://topmaibap/api",
+      "changeOrigin": true,
+      "secure": true
+    }
+  }

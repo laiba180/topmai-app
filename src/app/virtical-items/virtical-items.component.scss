@@ -1,0 +1,31 @@
+ .cdk-viewport {
+    height: 100vh;
+    width: 100vw;
+}
+
+.cdk-virtual-scroll-content-wrapper {
+    display: grid;
+    grid-template-columns: 50% 50%;
+  }
+.img-pub{
+	height: 140px;
+	width: 100%;
+	object-fit: cover;
+}
+
+ion-spinner{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: auto;
+  height: 140px;
+  width: 35px;
+  z-index: 9999;
+}
+
+@media only screen and (min-width: 540px) {
+    .img-pub{
+		height: 240px;	
+	}
+}

@@ -1,0 +1,59 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="goBack()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'RECARGAS' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-text-center">
+    <div (click)="getSaldo()">
+        <ion-avatar style="display: block; margin: 0 auto;" class="ion-margin-start ">
+            <img src="../../../assets/moneda.png">
+        </ion-avatar>
+        <p style="font-size: 16px;margin-bottom: 5px;">{{ 'MI-SALDO' | translate }}</p>
+        <ion-spinner name="lines" style="font-size: 18px;margin: 20px 0px 30px;" *ngIf="loading"></ion-spinner>
+        <p style="font-weight: bold; font-size: 30px;margin-top: 5px;margin-bottom: 20px;" *ngIf="!loading"><span>$&nbsp;</span>{{balance | number : '1.2-2'}}</p>
+        <p *ngIf="pending > 0" style="margin: 10px;font-size: 12px;color: #ff9800">{{ 'PENDIENTE' | translate }}: ${{pending | number : '1.2-2'}}</p>
+    </div>
+    <!--p class="title-main">Recargar saldo por medio de:</p>
+    <div style="margin:auto;margin-top: 25px;width: 95%;">
+        <ion-button (click)="recharges()" style="font-size: 15px;--border-radius: 20px;" expand="block"  color="primary">Transferencia bancaria</ion-button>
+    </div>
+    <div style="margin:auto;margin-top: 25px;width: 95%;">
+        <ion-button (click)="getCards()" style="font-size: 15px;--border-radius: 20px;" expand="block" color="primary">Tarjeta de débito/crédito</ion-button>
+    </div>
+    <div style="margin:auto;margin-top: 25px;width: 95%;">
+        <ion-button (click)="payStore()" style="font-size: 15px;--border-radius: 20px;" expand="block"  color="primary">Efectivo</ion-button>
+    </div-->
+    <div style="height: 8px;background: #efeeee"></div>
+
+    <div class="content-recharges">
+        <div class="content-refresh">
+            <p class="text-title">{{ 'RECARGAS-R' | translate }}</p>
+            <ion-icon class="icon-refresh" name="reload-outline" (click)="getRecharges()"></ion-icon>
+        </div>
+        <ion-item *ngFor="let item of rechargesArray" (click)="getDetailRecharge(item)">
+            <ion-label>
+                <h3>{{ traducirTypeOrigen(item.TypeOrigenRechargue.TypeOrigen) }}</h3>
+                <p style="font-size: 12px;" [ngClass]="{'tred': item.Status.Name == 'Referencia de Pagao Generada', 'tyellow': item.Status == 'En Proceso', 'tgreen': item.Status.Name == 'Completada'}">{{ traducirStatusName(item.Status.Name) }}</p>
+            </ion-label>
+            <p slot="end" style="font-weight: bold;font-size: 18px;">${{item.Amount}}</p>
+            <ion-icon slot="end" name="chevron-forward-outline" style="height: 60px;font-size: 25px;color: #bdbdbd;"></ion-icon>
+        </ion-item>
+    </div>
+</ion-content>
+
+<ion-footer class="ion-no-border ion-text-center" style="padding: 20px;">
+    <ion-toolbar>
+        <div class="footer-buttons">
+            <ion-button (click)="presentAmountModal()" style="font-size: 15px; --border-radius: 20px;" expand="block" color="primary">{{ 'RECARGAR' | translate }}</ion-button>
+            <ion-button (click)="presentModalRet()" style="font-size: 15px; --border-radius: 20px;" expand="block" color="primary">{{ 'RETIRAR' | translate }}</ion-button>
+        </div>
+        <div class="footer-title"> 
+            <p style="font-size: 11px; color: grey; margin-top: 10px;">Topmai México SAPI</p>
+        </div>
+    </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Topmai App</title>
+
+    <base href="/" />
+
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1,  height=device-height, user-scalable=no"
+    />
+
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <link rel="icon" type="image/png" href="assets/icon/favicon.png" />
+    <script type="text/javascript" src="https://cdn.conekta.io/js/latest/conekta.js"></script>
+
+    <!-- add to homescreen for ios -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta
+      name="google-signin-client_id"
+      content="1096192370850-80robn95t9quvbelodmipl08lrkh6ep5.apps.googleusercontent.com"
+    />
+
+    <script>
+      function initMap() {}
+    </script>
+
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBNif57nXfYXBK7XCu4rcRqnbHv2JnauiI&libraries=geometry,places&callback=initMap"
+    ></script>
+    
+    <!--script type="text/javascript"
+        src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script-->
+  </head>
+
+  <body>
+    <script
+      type="text/javascript"
+      src="https://js.openpay.mx/openpay.v1.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://resources.openpay.mx/lib/openpay-js/1.2.38/openpay.v1.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://js.openpay.mx/openpay-data.v1.min.js"
+    ></script>
+    <script crossorigin src="https://pay.conekta.com/v1.0/js/conekta-checkout.min.js"></script>
+
+
+    <app-root></app-root>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+[
+  {
+    "name": "Argentina",
+    "dialCode": "+54",
+    "code": "AR",
+    "flag": "🇦🇷"
+  },
+  {
+    "name": "Bolivia",
+    "dialCode": "+591",
+    "code": "BO",
+    "flag": "🇧🇴"
+  },
+  {
+    "name": "Brazil",
+    "dialCode": "+55",
+    "code": "BR",
+    "flag": "🇧🇷"
+  },
+  {
+    "name": "Canada",
+    "dialCode": "+1",
+    "code": "CA",
+    "flag": "🇨🇦"
+  },
+  {
+    "name": "Chile",
+    "dialCode": "+56",
+    "code": "CL",
+    "flag": "🇨🇱"
+  },
+  {
+    "name": "China",
+    "dialCode": "+86",
+    "code": "CN",
+    "flag": "🇨🇳"
+  },
+  {
+    "name": "Colombia",
+    "dialCode": "+57",
+    "code": "CO",
+    "flag": "🇨🇴"
+  },
+  {
+    "name": "Costa Rica",
+    "dialCode": "+506",
+    "code": "CR",
+    "flag": "🇨🇷"
+  },
+  {
+    "name": "Dominican Republic",
+    "dialCode": "+1849",
+    "code": "DO",
+    "flag": "🇩🇴"
+  },
+  {
+    "name": "Ecuador",
+    "dialCode": "+593",
+    "code": "EC",
+    "flag": "🇪🇨"
+  },
+  {
+    "name": "El Salvador",
+    "dialCode": "+503",
+    "code": "SV",
+    "flag": "🇸🇻"
+  },
+  {
+    "name": "Guatemala",
+    "dialCode": "+502",
+    "code": "GT",
+    "flag": "🇬🇹"
+  },
+  {
+    "name": "Honduras",
+    "dialCode": "+504",
+    "code": "HN",
+    "flag": "🇭🇳"
+  },
+  {
+    "name": "Hong Kong",
+    "dialCode": "+852",
+    "code": "HK",
+    "flag": "🇭🇰"
+  },
+  {
+    "name": "Japan",
+    "dialCode": "+81",
+    "code": "JP",
+    "flag": "🇯🇵"
+  },
+  {
+    "name": "Korea, Democratic People's Republic of",
+    "dialCode": "+850",
+    "code": "KP",
+    "flag": "🇰🇵"
+  },
+  {
+    "name": "Korea, Republic of",
+    "dialCode": "+82",
+    "code": "KR",
+    "flag": "🇰🇷"
+  },
+  {
+    "name": "Mexico",
+    "dialCode": "+52",
+    "code": "MX",
+    "flag": "🇲🇽"
+  },
+  {
+    "name": "Nicaragua",
+    "dialCode": "+505",
+    "code": "NI",
+    "flag": "🇳🇮"
+  },
+  {
+    "name": "Panama",
+    "dialCode": "+507",
+    "code": "PA",
+    "flag": "🇵🇦"
+  },
+  {
+    "name": "Paraguay",
+    "dialCode": "+595",
+    "code": "PY",
+    "flag": "🇵🇾"
+  },
+  {
+    "name": "Peru",
+    "dialCode": "+51",
+    "code": "PE",
+    "flag": "🇵🇪"
+  },
+  {
+    "name": "Puerto Rico",
+    "dialCode": "+1939",
+    "code": "PR",
+    "flag": "🇵🇷"
+  },
+  {
+    "name": "Spain",
+    "dialCode": "+34",
+    "code": "ES",
+    "flag": "🇪🇸"
+  },
+  {
+    "name": "Taiwan, Province of China",
+    "dialCode": "+886",
+    "code": "TW",
+    "flag": "🇹🇼"
+  },
+  {
+    "name": "Thailand",
+    "dialCode": "+66",
+    "code": "TH",
+    "flag": "🇹🇭"
+  },
+  {
+    "name": "United States",
+    "dialCode": "+1",
+    "code": "US",
+    "preferred": true,
+    "flag": "🇺🇸"
+  },
+  {
+    "name": "Uruguay",
+    "dialCode": "+598",
+    "code": "UY",
+    "flag": "🇺🇾"
+  },
+  {
+    "name": "Venezuela",
+    "dialCode": "+58",
+    "code": "VE",
+    "flag": "🇻🇪"
+  },
+  {
+    "name": "India",
+    "dialCode": "+91",
+    "code": "IN",
+    "flag": "🇮🇳"
+  }
+]

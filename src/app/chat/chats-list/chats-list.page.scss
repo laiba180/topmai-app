@@ -1,0 +1,118 @@
+    ion-menu-button {
+        color: var(--ion-color-primary);
+    }
+    
+    ion-header {
+        background-image: linear-gradient(to right, #4cd080 0%, #4cd080 100%);
+    }
+
+    ion-title{
+        font-size: 1.5rem;
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 10px;
+        padding-bottom: 25px;
+        font-family: 'Arista';
+    }
+    
+    input {
+        padding-left: 50px;
+    }
+    
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+    }
+    
+    ion-menu-button {
+        color: #FFF;
+    }
+    
+     ::-webkit-input-placeholder {
+        text-align: left;
+    }
+    
+    ion-header::after {
+        background-image: none;
+    }
+    
+    ion-buttons::after {
+        background-image: none;
+    }
+    
+    input {
+        box-sizing: border-box;
+    }
+    
+    hr {
+        width: calc(100% - 65px);
+        background: #d4d3d3;
+        height: 1px;
+    }
+    
+    .profilePic {
+        display: block;
+        object-fit: cover;
+        border-radius: 100%
+    }
+    
+    .topchat-title {
+        color: #fff;
+        font-size: 1.2rem;
+    }
+    
+    .sc-ion-searchbar-md-h, .sc-ion-searchbar-ios-h {
+        --border-radius: 20px !important;
+        font-size: 15px;
+    }
+
+    .color-header {
+        background-image: linear-gradient(to right, #4cd080 0%, #4cd080 100%);
+    }
+    
+    .font-mai {
+        font-family: 'Arista';
+    }
+
+    .label-user{
+        h2{
+            font-size: 15px;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+    }
+    .item-date{
+        font-size: 12px;
+        color: #444;
+    }
+    .content-msg{
+        text-align: right;
+        padding-top: 8px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        font-size: 12px;
+    }
+    /* Estilos generales */
+ion-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilos específicos para iOS */
+ion-footer[mode="ios"] .footer-buttons {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px; /* Asegura que haya espacio entre los botones y el título */
+}
+
+ion-footer[mode="ios"] .footer-title {
+    margin-top: 10px;
+    color: grey;
+    font-size: 11px;
+    align-self: center; /* Centra el título */
+}

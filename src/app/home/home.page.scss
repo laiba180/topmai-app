@@ -1,0 +1,413 @@
+ion-menu-button {
+  color: var(--ion-color-primary);
+}
+
+ion-header {
+  //background-image: url("../assets/back.svg");
+  background-size: cover;
+  background-position: top;
+  background-image: url(../../assets/back.png);
+}
+
+ion-toolbar {
+  --background: transparent;
+}
+input {
+  padding-left: 50px;
+}
+.cdk-viewport {
+  width: 100vw;
+  height: 100vh;
+  overflow: inherit;
+}
+::ng-deep
+  .cdk-virtual-scroll-orientation-vertical
+  .cdk-virtual-scroll-content-wrapper {
+  width: 100vw;
+  height: 80%;
+  //bottom: 160px;
+}
+.sc-ion-searchbar-md-h,
+.sc-ion-searchbar-ios-h {
+  --border-radius: 25px 0px 0px 25px !important;
+  font-size: 14px;
+  padding: 0px;
+}
+
+ion-searchbar {
+  &::ng-deep {
+    .searchbar-input-container {
+      min-height: 42.2px;
+    }
+  }
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+.btn-search {
+  --border-radius: 0px 25px 25px 0px;
+  --background: #f4f5f8;
+  --color: #666;
+  --box-shadow: none;
+  margin: 0px;
+  font-size: 12px;
+  border-left: 1px solid transparent;
+  min-height: 42px;
+}
+
+ion-menu-button {
+  color: #fff;
+}
+
+::-webkit-input-placeholder {
+  text-align: left;
+}
+
+ion-header::after {
+  background-image: none;
+}
+
+ion-buttons::after {
+  background-image: none;
+}
+
+input {
+  box-sizing: border-box;
+}
+
+.count-down-digit-container {
+  color: #ffff;
+  background: #bb0000;
+  text-align: center;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 21px;
+  height: 21px;
+  margin-left: 2px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.count-down-dot-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 2px;
+  font-weight: bold;
+}
+
+.gradient {
+  // #d70000
+  // #f44336
+  // #fa685e
+  // #df3333
+  // #f44336
+  // #ff3b30
+  // background-image: linear-gradient(to right, #fb0f3a 0%, #fb0f3a 100%);
+  text-align: center;
+}
+
+.top-item-slider {
+  overflow: auto;
+  white-space: nowrap;
+  display: flex;
+  -webkit-overflow-scrolling: touch;
+  color: #ffffff;
+  justify-content: space-between;
+}
+
+.top-item {
+  margin: 0px 10px 10px 10px;
+  padding-bottom: 5px;
+}
+
+.top-item-selected {
+  color: #fff;
+  font-weight: bold;
+  border-bottom: 3px solid white;
+}
+
+.sticky {
+  //position: sticky;
+  top: 0;
+}
+
+//item two (categories styles)
+.first-row {
+  padding-top: 0px;
+}
+
+.left-col {
+  padding-left: 0px;
+}
+
+.right-col {
+  padding-right: 0px;
+}
+
+.grid-categories {
+  --ion-grid-columns: 10;
+}
+
+//clases de item one
+.count-down-digit-container2 {
+  color: #ffff;
+  background: #bb0000;
+  text-align: center;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 14px;
+}
+
+.count-down-dot-container2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 2px;
+  font-weight: bold;
+}
+swiper-container {
+  border-top: 8px solid rgb(239, 238, 238);
+  min-height: calc(100vh - 168px);
+}
+swiper-slide {
+  flex-direction: column;
+  align-items: initial;
+  overflow: hidden;
+}
+.content-category {
+  display: flex;
+  overflow-x: scroll;
+  z-index: 9999;
+}
+ion-segment {
+  justify-content: initial;
+  overflow-x: scroll;
+  height: 45px;
+}
+ion-segment-button {
+  font-size: 11px;
+  min-width: auto;
+  --color: #fff;
+  --indicator-color: #fff;
+  --color-checked: #fff;
+  --background-focused: none;
+  color: #fff;
+  min-height: 40px;
+  height: 40px;
+  --ion-color-base: #fff;
+}
+.spinnerSearch {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+}
+.number-filter {
+  flex: 1;
+  text-align: right;
+  padding-right: 15px;
+  font-size: 11px;
+  margin: 0px;
+}
+
+//MENU
+.accordion-container,
+.accordion-container .arrow,
+.accordion-container .arrow:before,
+.accordion-container .arrow:after,
+.accordion-container .content {
+  transition: all 0.3s ease-in-out;
+}
+
+.accordion-container .arrow {
+  font-size: 20px;
+}
+
+.accordion-container h1 {
+  font-size: 13px;
+  position: relative;
+  width: 100%;
+  display: flex;
+  margin: 0px;
+  align-items: center;
+  p {
+    flex: 1;
+    align-items: center;
+    font-size: 13px;
+  }
+}
+
+.accordion-container p {
+  font-size: 0.9rem;
+  color: #464545;
+}
+
+.item-menu {
+  font-size: 0.9rem;
+  color: #464545;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.accordion-container {
+  display: block;
+  cursor: pointer;
+  position: relative;
+  background: white;
+  width: 100%;
+}
+
+.accordion-container .content {
+  opacity: 0;
+  display: none;
+}
+
+.accordion-container.open .content {
+  display: block;
+  opacity: 1;
+}
+
+ion-item {
+  --highlight-color-focused: #000;
+}
+
+.custom-optionsFilter .select-interface-option {
+  --color: #971e49;
+  --color-hover: #79193b;
+}
+.btn-sell {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #fff;
+  font-weight: 500;
+  margin-right: 15px;
+  p {
+    margin: 0px;
+  }
+}
+.loadingspinner {
+  --color: #adadad;
+}
+ion-scroll {
+  height: 166px;
+
+  .scroll-zoom-wrapper {
+    display: inline-flex;
+  }
+}
+.img-pub {
+  height: 140px;
+  width: 100%;
+  object-fit: cover;
+}
+
+@media only screen and (min-width: 540px) {
+  .img-pub {
+    height: 240px;
+  }
+}
+
+ion-spinner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: auto;
+  height: 140px;
+  width: 35px;
+  z-index: 9999;
+}
+
+.content-search {
+  display: flex;
+  align-items: center;
+  padding: 0px 20px;
+}
+.carousel {
+  position: relative;
+  overflow: hidden;
+  width: 100%; /* El contenedor ocupa todo el ancho */
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  flex: 1 0 100%; /* Cada slide ocupa el 100% del ancho del contenedor */
+  box-sizing: border-box;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%; /* Ocupa toda la altura del contenedor */
+  object-fit: cover; /* Asegura que la imagen se ajuste al contenedor sin deformarse */
+  display: block;
+}
+.popover-container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  width: 280px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.icono-popover {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+.popover-texto {
+  font-size: 14px;
+  color: black;
+  padding: 10px;
+}
+
+.boton-popover {
+  background-color: #00c853;
+  color: white;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.close-icon {
+  font-size: 20px;
+  color: black;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+
+::ng-deep ion-popover {
+  --background: transparent; /* Hace que el fondo del popover sea transparente */
+  --box-shadow: none; /* Evita que haya un borde extraño */
+}

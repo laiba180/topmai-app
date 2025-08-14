@@ -1,0 +1,13 @@
+<ion-content>
+	<div *ngIf="iduser !== data.Publisher.Id" (click)="presentActionSheet()" class="content-report">
+	  <ion-icon name="warning-outline"></ion-icon> Reportar
+	</div>
+	<hr *ngIf="iduser !== data.Publisher.Id">
+  
+	
+  
+	<div *ngIf="iduser == data.Publisher.Id" (click)="presentDeleteAlert()" class="content-report delete-option">
+	  Eliminar
+	</div>
+  </ion-content>
+  

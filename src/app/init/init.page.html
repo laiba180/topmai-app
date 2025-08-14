@@ -1,0 +1,131 @@
+<ion-content class="no-scroll">
+  <swiper-container
+    #slides
+    [pagination]="true"
+    *ngIf="viewEntered"
+    (swiperslidechangetransitionend)="slideChanged($event)"
+    class="my-slides"
+    color="light"
+  >
+    <swiper-slide>
+      <ion-button
+        mode="ios"
+        class="btn-skip"
+        style="height: 30px"
+        size="small"
+        fill="outline"
+        (click)="navigateToAuthentication()"
+      >
+        Saltar
+      </ion-button>
+      <div>
+        <img src="assets/intro1.svg" style="margin-top: 11vh" />
+      </div>
+    </swiper-slide>
+    <swiper-slide>
+      <ion-button
+        mode="ios"
+        class="btn-skip"
+        style="height: 30px"
+        size="small"
+        fill="outline"
+        (click)="navigateToAuthentication()"
+      >
+        Saltar
+      </ion-button>
+      <div>
+        <img src="assets/intro2.svg" style="margin-top: 5vh" />
+      </div>
+    </swiper-slide>
+    <swiper-slide>
+      <ion-button
+        mode="ios"
+        class="btn-skip"
+        style="height: 30px"
+        size="small"
+        fill="outline"
+        (click)="navigateToAuthentication()"
+      >
+        Saltar
+      </ion-button>
+      <div>
+        <img src="assets/intro3.svg" style="margin-top: 20vh" />
+      </div>
+    </swiper-slide>
+    <swiper-slide>
+      <ion-button
+        mode="ios"
+        class="btn-skip"
+        style="height: 30px"
+        size="small"
+        fill="outline"
+        (click)="navigateToAuthentication()"
+      >
+        Saltar
+      </ion-button>
+      <div>
+        <img src="assets/intro4.svg" style="margin-top: 20vh" />
+      </div>
+    </swiper-slide>
+  </swiper-container>
+</ion-content>
+
+<ion-footer>
+  <div class="content-footer">
+    <div *ngIf="index === 0">
+      <p class="title-foo">Seguridad en cada transacción</p>
+      <p class="desc-foo">
+        En Topmai, protegemos cada transacción con nuestras políticas de seguridad y términos y condiciones. Queremos que compres y vendas con tranquilidad.
+      </p>
+      <ion-button
+        class="btn-next"
+        style="margin: 10px 15px; --background: #4cd080; --border-radius: 20px"
+        expand="block"
+        (click)="slideNext()"
+      >
+        Siguiente
+      </ion-button>
+    </div>
+    <div *ngIf="index === 1">
+      <p class="title-foo">Entrega fácil y segura</p>
+      <p class="desc-foo">
+        Elige cómo recibir o entregar tus productos: de forma personal en un punto seguro o a través de nuestros socios logísticos. Tú decides.
+      </p>
+      <ion-button
+        class="btn-next"
+        style="margin: 10px 15px; --background: #4cd080; --border-radius: 20px"
+        expand="block"
+        (click)="slideNext()"
+      >
+        Siguiente
+      </ion-button>
+    </div>
+    <div *ngIf="index === 2">
+      <p class="title-foo">Comisiones transparentes</p>
+      <p class="desc-foo">
+        En Topmai, los vendedores no pagan comisiones, obteniendo el máximo beneficio. Los compradores pagan un seguro de protección que garantiza transacciones seguras y herramientas para mejorar sus ventas.
+      </p>
+      <ion-button
+        class="btn-next"
+        style="margin: 10px 15px; --background: #4cd080; --border-radius: 20px"
+        expand="block"
+        (click)="slideNext()"
+      >
+        Siguiente
+      </ion-button>
+    </div>
+    <div *ngIf="index === 3">
+      <p class="title-foo">Compra y vende con confianza</p>
+      <p class="desc-foo">
+        Topmai es una app creada en México y para México. Un ecosistema seguro donde comprar y vender sin límites es fácil y accesible para todos.      </p>
+      <ion-button
+        class="btn-next"
+        style="margin: 10px 15px; --background: #4cd080; --border-radius: 20px"
+        expand="block"
+        (click)="navigateToAuthentication()"
+      >
+        Empezar
+      </ion-button>
+    </div>
+  </div>
+</ion-footer>

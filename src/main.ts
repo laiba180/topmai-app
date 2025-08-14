@@ -1,0 +1,22 @@
+import { Dialog } from '@capacitor/dialog';
+import { defineCustomElements } from '@ionic/pwa-elements/loader';
+import { enableProdMode } from '@angular/core';
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { initializeApp } from "firebase/app";
+
+import { AppModule } from './app/app.module';
+import { environment } from './environments/environment';
+import 'hammerjs';
+
+if (environment.production) {
+  enableProdMode();
+}
+
+platformBrowserDynamic().bootstrapModule(AppModule)
+  .catch(err => console.log(err));
+
+defineCustomElements(window);
+// Inicializa la aplicación Firebase
+const app = initializeApp(environment.firebaseConfig);
+
+console.log("Firebase App Initialized:", app);

@@ -1,0 +1,64 @@
+<ion-content>
+  <ion-list lines="none">
+    <ion-item (click)="vaciarCarritoActive()">
+      <ion-icon slot="start" name="trash"></ion-icon> Vaciar Carrito
+    </ion-item>
+    <ion-item *ngIf="vaciarActive">
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <ion-button (click)="vaciarCarritoActive()" color="light" expand="block">Cancelar</ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button (click)="vaciarCarrito()" color="danger" expand="block">Confirmar</ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+    <ion-item (click)="seleccionarPublicacionActive()">
+      <ion-icon slot="start" name="checkmark-done-circle"></ion-icon> Seleccionar
+    </ion-item>
+    <ion-item *ngIf="seleccionarActive">
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <ion-button (click)="elegirActive(1)" color="light" expand="block">Todos</ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button (click)="elegirActive(2)" color="danger" expand="block">Elegir</ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+    <ion-item (click)="quitarSeleccionadosActive()">
+      <ion-icon slot="start" name="close-circle"></ion-icon> Quitar seleccionados
+    </ion-item>
+    <ion-item *ngIf="quitarActive">
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <ion-button (click)="quitarSeleccionadosActive()" color="light" expand="block">Cancelar</ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button (click)="quitarSeleccionados()" color="danger" expand="block">Confirmar</ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+    <ion-item (click)="pagarSeleccionadosActive()">
+      <ion-icon slot="start" name="cash"></ion-icon>Pagar Seleccionados
+    </ion-item>
+    <ion-item *ngIf="pagarActive">
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <ion-button (click)="pagarSeleccionadosActive()" color="light" expand="block">Cancelar</ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button (click)="pagarSeleccionados()" expand="block" color="danger">Pagar</ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+  </ion-list>
+</ion-content>

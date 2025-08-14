@@ -1,0 +1,55 @@
+.color-header {
+    height: 40px;
+}
+
+ion-header::after {
+    background-image: none;
+}
+ion-toolbar{
+	--border-width: 0px !important;
+}
+ion-card{
+	border-radius: 20px;
+    margin-top: 10vh;
+    padding-bottom: 20px;
+}
+.title-main{
+    margin-bottom: 0px;
+    margin-top: 40px;
+    font-size: 13px;
+    color: rgb(102, 102, 102);
+    font-weight: bold;
+}
+.content-recharges{
+    padding: 10px 20px;
+    position: relative;
+    .text-title{
+        text-align: left;
+        font-weight: bold;
+        font-size: 15px;
+    }
+}
+ion-item {
+    --padding-end: 0px;
+    --inner-padding-end: 0px;
+    --padding-start: 0px;
+}
+.content-refresh{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.icon-refresh{
+    font-size: 23px;
+    color: #4cd080;
+}
+.tred{
+    color: red;
+}
+.tyellow{
+    color: #ff9800;
+}
+.tgreen{
+    color: #4cd080;
+}
+  

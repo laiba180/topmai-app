@@ -1,0 +1,201 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="goBack()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>
+          <ion-select [(ngModel)]="option" interface="action-sheet" (ionChange)="handleChange(option)" mode="md" >
+          <ion-select-option value="ventas">{{ 'VENTAS_' | translate }}</ion-select-option>
+          <ion-select-option value="compras">{{ 'COMPRAS' | translate }}</ion-select-option>
+          </ion-select>
+        </ion-title>
+    </ion-toolbar>
+    <!--ion-toolbar style="height: 45px;">
+     
+    </ion-toolbar-->
+</ion-header>
+ 
+<ion-content style="border-top:8px solid rgb(239, 238, 238);">
+
+  <div >
+    <div style="text-align: center;margin-top: 15vh;color:#999;padding: 0px 70px;" *ngIf="showEmpty1">
+        <p style="font-size: 15px; margin-top: 5px;">{{ 'AUN_NO_TIENES' | translate }} {{option}}</p>
+    </div>
+    <div *ngFor="let item of array">
+      <ion-item style="font-size: 14px;" (click)="goDetail(item.Id)">
+        <ion-thumbnail slot="start" style="width: 70px;height: 70px;">
+            <img class="profilePic" [src]="item.Publication.UrlPrincipalImage == null || item.Publication.UrlPrincipalImage == '' ? 'assets/nodisponible.png' : item.Publication.UrlPrincipalImage">
+        </ion-thumbnail>
+        <ion-label class="label-user">
+          <p style="font-size: 10px;color:#666;text-align: right;">{{item.DateTime | date: 'dd/MM/yyyy'}}</p>
+          <h2 style="font-size: 15px;font-weight: bold;">{{item.Publication.Name}}</h2>       
+          <h2 *ngIf="option ==='compras' " style="font-size: 13px;font-weight: bold;color:red;">${{item.TotalWithCommission}} {{item.Publication.Currency.Abbreviation}}</h2>
+          <h2 *ngIf="option ==='ventas' " style="font-size: 13px;font-weight: bold;color:red;">${{item.Total}} {{item.Publication.Currency.Abbreviation}}</h2>
+          <p style="font-size: 11px;">Estado: {{item.Status.Name}}</p>
+        </ion-label>
+      </ion-item>
+    </div>
+  </div>
+
+  
+
+  <!--div style="background: #eeeded;display: flex; align-items: center; color: #989898; font-size: 14px; font-weight: bold">
+    <div style="padding: 0px 13px;color: #3055c9; border-bottom: 3px solid #3055c9; height: 40px;display: flex; align-items: center">
+      <div>
+        Activos
+      </div>
+    </div>
+    <div style="margin-left: 10px;padding: 0px 13px;">
+      Finalizados
+    </div>
+  </div>
+
+  <div style="margin-top:12px;display: flex; justify-content: space-between; color: #3055c9; font-size: 14px; font-weight: bold">
+    <div style="padding: 0px 10px">
+      Buscar
+    </div>
+    <div style="display: flex; justify-content: space-between;">
+      <div style="padding: 0px 10px">
+        Editar
+      </div>
+      <div style="padding: 0px 10px">
+        Especificar
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="gradient sticky" style="margin-top: 20px">
+      <div class="top-item-slider">
+        <div class="selected-one-item" style="margin-left: 0px">
+          Todas las categoorias (25)
+        </div>
+        <div class="one-item">
+          Desktop & All-In-One
+        </div>
+        <div class="one-item">
+          Desktop & All-In-One
+        </div>
+        <div class="one-item">
+          Desktop & All-In-One
+        </div>
+        <div class="one-item" style="margin-right: 10px">
+          Desktop & All-In-One
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="4" style="display: flex;justify-content: center;align-items: center">
+        <img src="assets/homePage/item-two/1.png" style="height: 100px; width: 100px; display: block"/>
+      </ion-col>
+      <ion-col style="font-size: 14px;display: flex;align-items: center">
+        <div style="width: 100%">
+          <div style="line-height: 20px">
+            Apple Mac Mini a1346<br/>
+            QuadCode i7, 2.3Ghz, 1TB<br/>
+          </div>
+          <div style="display: flex;justify-content: space-between; margin-top: 8px">
+            <div>
+              <div style="font-size: 15px; font-weight: bold">
+                US $149.50
+              </div>
+              <div style="font-size: 12px; color: grey; margin-top: 2px">
+                +US $21.20
+              </div>
+            </div>
+            <div style="font-size: 12px;color: grey; text-align: right;line-height: 15px">
+              <div>
+                2 ofertas de
+              </div>
+              <div>
+                subasta
+              </div>
+              <div style="font-size: 12px; color: #df2626">
+                2h 46 min
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <hr>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="4" style="display: flex;justify-content: center;align-items: center">
+        <img src="assets/homePage/item-two/2.png" style="height: 100px; width: 100px; display: block"/>
+      </ion-col>
+      <ion-col style="font-size: 14px;display: flex;align-items: center">
+        <div style="width: 100%">
+          <div style="line-height: 20px">
+            Apple Mac Mini a1346<br/>
+            QuadCode i7, 2.3Ghz, 1TB<br/>
+          </div>
+          <div style="display: flex;justify-content: space-between; margin-top: 8px">
+            <div>
+              <div style="font-size: 15px; font-weight: bold">
+                US $149.50
+              </div>
+              <div style="font-size: 12px; color: grey; margin-top: 2px">
+                +US $21.20
+              </div>
+            </div>
+            <div style="font-size: 12px;color: grey; text-align: right;line-height: 15px">
+              <div>
+                2 ofertas de
+              </div>
+              <div>
+                subasta
+              </div>
+              <div style="font-size: 12px;">
+                2d 3h
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <hr>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="4" style="display: flex;justify-content: center;align-items: center">
+        <img src="assets/homePage/item-two/3.png" style="height: 100px; width: 100px; display: block"/>
+      </ion-col>
+      <ion-col style="font-size: 14px;display: flex;align-items: center">
+        <div style="width: 100%">
+          <div style="line-height: 20px">
+            Apple Mac Mini a1346<br/>
+            QuadCode i7, 2.3Ghz, 1TB<br/>
+          </div>
+          <div style="display: flex;justify-content: space-between; margin-top: 8px">
+            <div>
+              <div style="font-size: 15px; font-weight: bold">
+                US $149.50
+              </div>
+              <div style="font-size: 12px; color: grey; margin-top: 2px">
+                +US $21.20
+              </div>
+            </div>
+            <div style="font-size: 12px;color: grey; text-align: right;line-height: 15px">
+              <div>
+                2 ofertas de
+              </div>
+              <div>
+                subasta
+              </div>
+              <div style="font-size: 12px;">
+                2d 3h
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <hr-->
+</ion-content>

@@ -1,0 +1,57 @@
+swiper-container {
+  height: 100%;
+  --swiper-pagination-color: #fff;
+  .swiper-pagination-bullet {
+    background: white;
+    opacity: 0.2;
+  }
+
+  .swiper-pagination-bullet-active {
+    opacity: 0.9;
+    background: white;
+  }
+}
+ion-content {
+  --ion-background-color: #0583F2;
+}
+ion-footer {
+  height: 35vh;
+  background-color: #0583F2;
+}
+.footer-md::before {
+  background-image: none;
+  height: 0px;
+}
+.btn-skip {
+  height: 30px;
+  float: right;
+  position: absolute;
+  right: 20px;
+  top: 6vh;
+  color: #fff;
+  --border-color: #fff;
+  --background-activated: transparent;
+}
+.content-footer {
+  background-color: #fff;
+  height: 100%;
+  border-top-left-radius: 35px;
+  border-top-right-radius: 35px;
+  margin-top: 10px;
+  padding: 30px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.title-foo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #030319;
+  margin: 0px;
+}
+.desc-foo {
+  font-size: 14px;
+  color: #8f92a1;
+  margin: 25px 0px 30px;
+}

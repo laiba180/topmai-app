@@ -1,0 +1,66 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="goBack()">
+            <ion-icon style="font-size: 30px;" name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'HISTORIAL' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+    <br>
+    <div *ngFor="let item of movements">
+        <div (click)="openDetail(item.Id)" style="margin:10px;display: flex;align-items: stretch;justify-content: space-between">
+            
+            <img *ngIf="item.IdPaymentMethodsNavigation.Name == 'Normal' || item.IdPaymentMethodsNavigation.Name == 'Instantaneo'" 
+                 class="profilePic" 
+                 [src]="item.IdWalletDestinationNavigation.Profile?.ProfileImage.UrlImage">
+            
+            <ion-icon class="profilePic" 
+                      name="arrow-up-circle-outline" 
+                      *ngIf="item.IdPaymentMethodsNavigation.Name == 'Recarga Wallet'" 
+                      [ngStyle]="{'color': item.IdPaymentMethodsNavigation.Name == 'Recarga Wallet' ? '#4cd080' : 'red'}">
+            </ion-icon>
+
+            <div style="width: 60%; margin-left: 10px;display: flex;align-items: center">
+                <div style="width: 100%">
+                    <div *ngIf="item.IdPaymentMethodsNavigation.Name == 'Normal' || item.IdPaymentMethodsNavigation.Name == 'Instantaneo'" 
+                         style="font-size: 14px;overflow: hidden; text-overflow: ellipsis; white-space: nowrap;color: #000;font-weight: bold;">
+                        {{item.userNameProfileOrigen}} 
+                        <span *ngIf="item.IdPaymentMethodsNavigation.Name == 'Instantaneo'"> {{item.userNameProfileDestionation}}</span>
+                    </div>
+                    <div *ngIf="item.IdPaymentMethodsNavigation.Name == 'Recarga Wallet'" 
+                         style="font-size: 14px;overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        {{item.IdPaymentMethodsNavigation.Name}}
+                    </div>
+                    <div style="margin-top:5px;color: gray;font-size: 11px;width:70%;overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        {{item.TransationDate | date: 'dd/MM/YYYY' }}
+                    </div>
+                    <div style="margin-top:5px;color: gray;font-size: 11px;width:70%;overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        {{ traducirEstado(item.IdStatusNavigation.Name) }}
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; justify-content:center;color: gray;width: 50%; text-align: right;font-size: 15px; font-weight: bold;align-items: flex-end;">
+                <div>
+                    <span [ngClass]="{'positive': item.transactionSign === '+', 'negative': item.transactionSign === '-'}">
+                        {{ item.transactionSign }}{{ item.Amount | number : '1.2-2' }}
+                    </span>
+                </div>
+                <div style="color: gray; font-size: 12px;">
+                    <span>{{ 'SALDO ANTERIOR' | translate }}: {{item.previousBalance | number : '1.2-2'}}</span> <br>
+                    <span>{{ 'SALDO ACTUAL' | translate }}: {{item.currentBalance | number : '1.2-2'}}</span>
+                </div>
+                <ion-button style="width: 85px;margin-top: 12px;font-size: 13px;" 
+                            (click)="cancelMovement(item.idTransation)" 
+                            class="cancelButton" 
+                            *ngIf="item.IdStatusNavigation.Name ==='Pendiente'">
+                    {{ 'CANCELAR' | translate }}
+                </ion-button>
+            </div>
+
+        </div>
+        <hr align="right">
+    </div>
+</ion-content>

@@ -1,0 +1,609 @@
+<ion-header mode="md">
+  <ion-toolbar>
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px;
+      "
+    >
+      <div>
+        <ion-icon
+          (click)="goBack()"
+          style="
+            font-size: 30px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.44);
+            border-radius: 15px;
+            z-index: 999;
+          "
+          name="chevron-back-outline"
+        ></ion-icon>
+      </div>
+      <div>
+        <ion-icon
+          (click)="share()"
+          style="
+            font-size: 22px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.44);
+            border-radius: 50em;
+            padding: 5px;
+            z-index: 999;
+          "
+          name="share-outline"
+        ></ion-icon>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+<ion-content
+  #contentInfo
+  id="contentInfo"
+  [style.visibility]="!flag ? 'hidden': 'visible'"
+>
+  <swiper-container
+    [pagination]="true"
+    [speed]="2000"
+    [loop]="true"
+    [autoplay]="true"
+  >
+    <swiper-slide *ngFor="let image of arrayImages; let i=index;">
+      <div class="slide">
+        <img
+          src="{{image.UrlImage}}"
+          alt="imagen del producto"
+          (click)="zoomImage(arrayImages, i)"
+        />
+      </div>
+    </swiper-slide>
+  </swiper-container>
+
+  <div>
+    <ion-item *ngIf="publication; else emptyPublication">
+      <ion-grid style="padding: 0">
+        <ion-row class="ion-nopadding">
+          <ion-col size="8" style="padding: 0">
+            <h3 style="font-weight: 500; text-align: left; font-size: 20px">
+              {{publication.PublicationName}} 
+            </h3>
+          </ion-col>
+          <ion-col size="4">
+            <h4
+              style="text-align: right; color: #75767763; font-size: 16px"
+              *ngIf="publication.Condition !== ''"
+            >
+              {{publication.Condition}}
+            </h4>
+            <h4
+              style="text-align: right; color: #75767763; font-size: 16px"
+              *ngIf="publication.Condition === ''"
+            >
+            {{ 'NUEVO' | translate }}
+            </h4>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+    <ng-template #emptyPublication>
+      <div style="text-align: center; color: red;">
+        {{ 'NO_INFO_DISPONIBLE' | translate }}
+      </div>
+    </ng-template>
+    <ion-list-header *ngIf="publication">
+      <ion-label
+        style="color: red; font-size: 24px; font-weight: bold"
+        *ngIf="publication.Price"
+      >
+        ${{publication.Price | currency:'2':""}}
+        {{publication.CurrencyAbbreviation}}
+        <s
+          *ngIf="publication.PriceNote"
+          style="font-size: 17px; color: #75767763; margin-left: 10px"
+          >${{publication.PriceNote | currency:'2':""}}
+          {{publication.CurrencyAbbreviation}}</s
+        >
+      </ion-label>
+      <ion-button
+        *ngIf="publication.PublisherId === userId"
+        color="success"
+        expand="block"
+        (click)="presentPopover($event,publication.Status,publication.Id,publication)"
+        >{{ 'OPCIONES' | translate }}
+      </ion-button>
+    </ion-list-header>
+
+    <hr style="border-top: 8px solid #efeeee" />
+
+    <div style="margin: 10px" *ngIf="publication">
+      <p style="margin: 15px 10px 0; font-size: 17px; color: #65676b">
+        <b>{{ 'DESCRIPCION' | translate }}: </b>
+      </p>
+      <div
+        style="
+          font-size: 12px;
+          margin-left: 10px;
+          margin-right: 10px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <p
+          style="
+            display: block;
+            width: 100%;
+            text-align: justify;
+            color: #65676b;
+            white-space: pre-line;
+          "
+        >
+          {{publication.Description}}
+        </p>
+      </div>
+    </div>
+
+    <div
+      style="margin: 10px"
+      [style.visibility]="showStatus ? 'hidden' : 'visible'"
+      *ngIf="publication"
+    >
+      <p style="margin: 15px 10px 0; font-size: 17px; color: #65676b">
+        <b>{{ 'DETALLES_PRODUCTO' | translate }}: </b>
+      </p>
+      <div
+        style="
+          font-size: 13px;
+          margin-left: 10px;
+          margin-right: 10px;
+          margin-bottom: 18px;
+        "
+      >
+        <p
+          style="
+            width: 100%;
+            text-align: justify;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+          "
+        >
+          <ion-icon
+            name="shield-checkmark-outline"
+            style="font-size: 15px; margin-right: 10px"
+          ></ion-icon>
+          {{ 'CONDICION' | translate }}: {{publication.Condition}}
+        </p>
+        <p
+          style="
+            width: 100%;
+            text-align: justify;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+          "
+        >
+          <ion-icon
+            name="rocket-outline"
+            style="font-size: 15px; margin-right: 10px"
+          ></ion-icon>
+          {{ 'ENVIO_GRATIS' | translate }}:
+          <span *ngIf="publication.HasFreeShippment" style="margin-left: 3px">
+            {{ 'SI' | translate }}</span
+          >
+          <span *ngIf="!publication.HasFreeShippment" style="margin-left: 3px">
+            {{ 'NO' | translate }}</span
+          >
+        </p>
+        <p
+          style="
+            width: 100%;
+            text-align: justify;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+          "
+        >
+          <ion-icon
+            name="globe-outline"
+            style="font-size: 15px; margin-right: 10px"
+          ></ion-icon>
+          {{ 'ENVIO_INTERNACIONAL' | translate }}:
+          <span
+            *ngIf="publication.HasInternationalShipping"
+            style="margin-left: 3px"
+          >
+          {{ 'SI' | translate }}</span
+          >
+          <span
+            *ngIf="!publication.HasInternationalShipping"
+            style="margin-left: 3px"
+          >
+          {{ 'NO' | translate }}</span
+          >
+        </p>
+        <p
+          style="
+            width: 100%;
+            text-align: justify;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+          "
+          *ngIf="publication.ShippmentPrice"
+        >
+          <ion-icon
+            name="cash-outline"
+            style="font-size: 15px; margin-right: 10px"
+          ></ion-icon>
+          {{ 'COSTO_ENVIO' | translate }}: ${{publication.ShippmentPrice | currency:'2':""}}
+        </p>
+        <p
+          style="
+            width: 100%;
+            text-align: justify;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+          "
+        >
+          <ion-icon
+            name="bag-check-outline"
+            style="font-size: 15px; margin-right: 10px"
+          ></ion-icon>
+          {{ 'ENTREGA_PERSONAL' | translate }}:
+          <span
+            *ngIf="publication.HasPersonalDelivery"
+            style="margin-left: 3px"
+          >
+          {{ 'SI' | translate }}</span
+          >
+          <span
+            *ngIf="!publication.HasPersonalDelivery"
+            style="margin-left: 3px"
+          >
+          {{ 'NO' | translate }}</span
+          >
+        </p>
+        <p
+          style="
+            width: 100%;
+            text-align: justify;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+          "
+        >
+          <ion-icon
+            name="storefront-outline"
+            style="font-size: 15px; margin-right: 10px"
+          ></ion-icon>
+          {{ 'RECOJO_LOCAL_GRATIS' | translate }}:
+          <span *ngIf="publication.HasPickup" style="margin-left: 3px">{{ 'SI' | translate }}</span>
+          <span *ngIf="!publication.HasPickup" style="margin-left: 3px"
+            >{{ 'NO' | translate }}</span
+          >
+        </p>
+        <p
+          style="
+            width: 100%;
+            text-align: justify;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+          "
+          *ngIf="publication.Weight !== ''"
+        >
+          <ion-icon
+            name="archive-outline"
+            style="font-size: 15px; margin-right: 10px"
+          ></ion-icon>
+          {{ 'PESO' | translate }}: {{publication.Weight}}
+        </p>
+      </div>
+    </div>
+
+    <div
+      style="margin: 10px 10px 20px"
+      *ngIf="publicationAttributes.length > 0"
+    >
+      <div *ngFor="let item of publicationAttributes">
+        <p>
+          <strong
+            style="margin: 15px 5px 0 10px; font-size: 17px; color: #65676b"
+            >{{item.AttributeName}}:</strong
+          >
+          <span style="font-size: 13px; color: #65676b">{{item.Value}}</span>
+        </p>
+      </div>
+    </div>
+
+    <hr style="border-top: 8px solid #efeeee" />
+
+    <div style="margin: 10px; font-size: 16px">
+      <ion-item style="margin-bottom: 10px" lines="none">
+        <ion-label *ngIf="profile">
+          <h3
+            style="
+              font-size: 15px;
+              font-weight: 500;
+              text-transform: capitalize;
+            "
+          >
+            {{profile.FullName}}
+          </h3>
+          <div
+            style="display: flex; align-items: center; margin-top: 2px"
+            class="content-star"
+            [ngStyle]="{'color': reviewCant === 0 ? '#bdbdbd' : '#ffc107' }"
+          >
+            <ion-icon
+              style="display: block; font-size: 12px"
+              name="star"
+            ></ion-icon>
+            <p>{{profileValoration | number : '1.1-1'}}</p>
+            <div>({{reviewCant}})</div>
+          </div>
+        </ion-label>
+        <ion-avatar slot="start" (click)="setProfile()">
+          <img
+            style="
+              border-radius: 100%;
+              object-fit: cover;
+              object-position: center;
+            "
+            alt="avatar usuario"
+            [src]="profile?.UrlImage ? profile.UrlImage : 'assets/avatarassetsimage.png'"
+            referrerpolicy="no-referrer"
+          />
+        </ion-avatar>
+      </ion-item>
+      <div
+        style="padding: 0 10px; position: relative; display: block; width: 100%"
+      >
+        <div #map id="map"></div>
+      </div>
+    </div>
+  </div>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label class="title-label"
+        >{{ 'COMENTARIOS' | translate }} ({{commentArray.length}})</ion-label
+      >
+      <ion-button style="color: #65676b">
+        <ion-icon
+          style="font-size: 20px; display: block; color: #75767763"
+          name="chevron-forward-outline"
+        ></ion-icon>
+      </ion-button>
+    </ion-list-header>
+
+    <ion-item *ngFor="let item of commentShow">
+      <ion-avatar slot="start">
+        <img [src]="item.From.ProfileImage.UrlImage" alt="avatar de comentarista" />
+      </ion-avatar>
+      <ion-label class="text-label">
+        <h2>{{item.From.Name}} {{item.From.LastName}}</h2>
+        <p>{{item.Comment}}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-grid class="ion-padding">
+    <ion-row>
+      <ion-col class="text-likes" (click)="like()">
+        <ion-icon *ngIf="!publicationLiked" name="heart-outline"></ion-icon>
+        <ion-icon
+          *ngIf="publicationLiked"
+          style="color: red"
+          name="heart"
+        ></ion-icon>
+        {{ 'ME_GUSTA' | translate }}
+      </ion-col>
+
+      <ion-col class="text-likes" (click)="bandComment=!bandComment">
+        <ion-icon name="chatbox-outline"></ion-icon>
+        {{ 'COMENTAR' | translate }}
+      </ion-col>
+
+      <ion-col (click)="share()" class="text-likes">
+        <ion-icon name="share-social-outline"></ion-icon>
+        {{ 'COMPARTIR' | translate }}
+      </ion-col>
+    </ion-row>
+
+    <ion-row *ngIf="!bandComment">
+      <ion-col size="12">
+        <br />
+        <!--
+                  <start-rating-component #rating
+                      activeIcon = "star"
+                      defaultIcon = "star-outline"
+                      halfIcon = "star-half-outline"
+                      activeColor = "#fcc700"
+                      defaultColor = "#fcc700"
+                      readonly="false"
+                      halfStar= "false"
+                      rating="0"
+                      fontSize = "25px"
+                      (ratingChanged)="onRatingChange($event)">
+                  </start-rating-component>
+                  -->
+      </ion-col>
+      <ion-col size="10">
+        <ion-input
+          id="coment"
+          placeholder="{{ 'ESCRIBIR_COMENTARIO_PLACEHOLDER' | translate }}"
+          style="
+            background-color: #ecf3ff;
+            border-radius: 20px;
+            font-size: 13px;
+            --padding-start: 15px;
+          "
+          [(ngModel)]="comment"
+        ></ion-input>
+      </ion-col>
+      <ion-col size="2" style="display: flex;align-items: center;">
+        <button
+          style="
+            font-size: 15px;
+            height: 34px;
+            color: white;
+            background: #4cd080;
+            border-radius: 5px;
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          "
+          (click)="sendComment()"
+        >
+          <ion-icon name="send"></ion-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">
+        <!-- Imagen de Seguridad con fondo blanco y bordes redondeados -->
+        <div >
+          <img src="../../../assets/PAGO.png" alt="Seguridad" style="width: 100%; height: auto;">
+        </div>
+        <div style="padding-top: 10px;">
+          <img src="../../../assets/envio.svg" alt="Envio" (click)="mostrarPopupEnvio($event)">
+        </div>
+        <ion-popover [isOpen]="popoverAbierto" [event]="eventoPopover" (didDismiss)="cerrarPopover()">
+          <ng-template>
+            <div class="popover-container">
+              <ion-icon name="close" class="close-icon" (click)="cerrarPopover()"></ion-icon>
+              <img src="../../../assets/infoEnvio.svg" alt="Envio" class="icono-popover">
+              <p class="popover-texto">
+                Elige cómo recibir o entregar tus productos: de forma personal en un punto seguro o a través de nuestros socios logísticos. Tú decides.
+              </p>
+              <ion-button expand="full" class="boton-popover" (click)="cerrarPopover()">Entendido</ion-button>
+            </div>
+          </ng-template>
+        </ion-popover>
+        <!-- Métodos de Pago -->
+        <div style="margin-top: 24px;"> <!-- Más espacio arriba -->
+          <h3 style="font-size: 16px; font-weight: bold;">{{ 'MEDIOS_DE_PAGO' | translate }}</h3>
+    
+          <!-- Tarjeta -->
+          <h4 style="font-size: 16px; font-weight: bold; margin-top: 14px;">{{ 'TARJETA' | translate }}</h4>
+          <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+            <img src="../../../assets/visa.png" alt="Visa" style="height: 28px;">
+            <img src="../../../assets/mastercard.png" alt="Mastercard" style="height: 28px;">
+            <img src="../../../assets/amex.png" alt="American Express" style="height: 28px;">
+          </div>
+    
+          <!-- Efectivo -->
+          <h4 style="font-size: 16px; font-weight: bold; margin-top: 20px;">{{ 'EFECTIVO' | translate }}</h4>
+          <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+            <img src="../../../assets/conekta.png" alt="Conekta" style="height: 28px;">
+            <img src="../../../assets/oxxo.png" alt="OXXO" style="height: 28px;">
+          </div>
+    
+          <!-- Transferencia -->
+          <h4 style="font-size: 16px; font-weight: bold; margin-top: 20px;">{{ 'TRANSFERENCIA' | translate }}</h4>
+          <div style="display: flex; align-items: center; margin-top: 10px;">
+            <img src="../../../assets/spei.png" alt="SPEI" style="height: 28px;">
+          </div>
+        </div>
+    
+        <!-- Imagen de Protección al Comprador (con evento click) -->
+        <div style="margin-top: 24px; ">
+          <img src="../../../assets/proteccion.png" alt="Protección al Comprador" 
+               style="cursor: pointer; width: auto; "
+               (click)="showProtectionAlert()">
+        </div>
+      </ion-col>
+    </ion-row>
+    
+    <!-- Alerta para Protección al Comprador -->
+    <ion-alert
+      [isOpen]="showAlert"
+      header="{{ 'PROTECCION_COMPRADOR_HEADER' | translate }}"
+      message="{{ 'PROTECCION_COMPRADOR_MESSAGE' | translate }}"
+      buttons="OK"
+      (didDismiss)="showAlert = false">
+    </ion-alert>
+    
+    
+  </ion-grid>
+
+  <hr style="border-top: 8px solid #efeeee" />
+
+  <app-virtical-items></app-virtical-items>
+</ion-content>
+
+<ion-footer id="insetBottomDetailP">
+  <ion-grid style="padding: 0">
+    <ion-row style="height: 50px; background-color: white" class="new-grid">
+      <ion-col class="itm-col" size="4">
+        <div (click)="setProfile()">
+          <ion-icon
+            name="storefront-outline"
+            style="font-size: 1.5rem"
+          ></ion-icon>
+          <br />
+          {{ 'PERFIL' | translate }}
+        </div>
+      </ion-col>
+      <ion-col class="itm-col" size="4">
+        <div>
+          <ion-icon
+            style="font-size: 1.5rem"
+            name="heart-outline"
+            *ngIf="!profileFav"
+            (click)="setFav()"
+          ></ion-icon>
+          <ion-icon
+            style="font-size: 1.5rem; color: #f7293a"
+            name="heart"
+            *ngIf="profileFav"
+            (click)="setFav()"
+          ></ion-icon>
+          <br />
+          {{ 'FAVORITO' | translate }}
+        </div>
+      </ion-col>
+      <ion-col class="itm-col" size="4">
+        <div (click)="gotoChatNormal()">
+          <ion-icon
+            name="chatbubble-ellipses-outline"
+            style="font-size: 1.5rem"
+          ></ion-icon>
+          <br />
+          {{ 'CHAT' | translate }}
+        </div>
+      </ion-col>
+      <ion-col class="itm-col" size="4">
+        <div (click)="presentActionSheet()">
+          <ion-icon name="warning-outline" style="font-size: 1.5rem"></ion-icon>
+          <br />
+          {{ 'REPORTAR' | translate }}
+          <!-- <img src="assets/homePage/single-items/1/cc.png"><br> Chat -->
+        </div>
+      </ion-col>
+      <!--ion-col (click)="agregarACarrito(cantidad)" style="background-image: linear-gradient(to right, #ff5000  , #ff7300); color: white; text-align: center; display: flex; align-items: center;justify-content: center; ">
+                <div style="font-size: 14px;">
+                    Añadir al carrito
+                </div>
+            </ion-col-->
+      <ion-col
+        style="
+          background-color: #4cd080;
+          color: white;
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+        (click)="presentAlertSell()"
+      >
+        <div style="font-size: 15px; font-weight: 500">{{ 'COMPRAR' | translate }}</div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-footer>

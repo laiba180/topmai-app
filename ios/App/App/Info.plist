@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Topmai</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb1076925923891722</string>
+				<string>com.googleusercontent.apps.1096192370850-3afnthtt3rcepqu20rphmoj0p0rmbckt</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<true/>
+	<key>FacebookAppID</key>
+	<string>1076925923891722</string>
+	<key>FacebookAutoInitEnabled</key>
+	<true/>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<true/>
+	<key>FacebookClientToken</key>
+	<string>9c9bef9ad748af1e3614f38cd2f84561</string>
+	<key>FacebookDisplayName</key>
+	<string>Topmai</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fbapi</string>
+		<string>fbapi20130214</string>
+		<string>fbapi20130410</string>
+		<string>fbapi20130702</string>
+		<string>fbapi20131010</string>
+		<string>fbapi20131219</string>
+		<string>fbapi20140410</string>
+		<string>fbapi20140116</string>
+		<string>fbapi20150313</string>
+		<string>fbapi20150629</string>
+		<string>fbapi20160328</string>
+		<string>fbauth</string>
+		<string>fb-messenger-share-api</string>
+		<string>fbauth2</string>
+		<string>fbshareextension</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>La aplicación necesita acceder a la cámara para permitir la captura de fotos y videos.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>La aplicación necesita acceso a tus contactos para mejorar la experiencia del usuario al compartir información.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>La aplicación usa tu ubicación para mejorar la experiencia del usuario y mostrar información relevante.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Necesitamos acceder al micrófono para que puedas hablar durante la videollamada.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>La aplicación necesita acceder a la galería para permitir la selección y carga de imágenes.</string>
+
+	<key>NSCalendarsUsageDescription</key>
+	<string>La app podría acceder al calendario si se habilitan funcionalidades relacionadas con eventos.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>La app podría usar el sensor de movimiento para mejorar la experiencia del usuario en funciones futuras.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>La app podría acceder a tu ubicación en segundo plano si se activan funciones basadas en ubicación.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Esta app requiere acceso constante a tu ubicación para funcionar correctamente incluso en segundo plano.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>La app podría usar Bluetooth si se integran dispositivos externos en el futuro.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Esta app requiere acceso a Bluetooth para comunicarse con dispositivos cercanos.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Esta app requiere acceso a los recordatorios para integrarse con tus tareas y eventos.</string>
+
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>armv7</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+</dict>
+</plist>

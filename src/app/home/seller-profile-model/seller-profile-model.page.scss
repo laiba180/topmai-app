@@ -1,0 +1,45 @@
+.color-header {
+  height: 40px;
+}
+
+ion-header::after {
+  background-image: none;
+}
+
+hr{
+  background: #e7e7e7;
+  height: 1px;
+}
+
+.content-star{
+	p{
+		margin: 0px 5px 0px 3px;
+	}	
+    font-size: 15px;
+    color: #ffc107;
+    font-weight: bold;
+}
+
+ion-segment-button{
+  --color-checked: #2DC123 !important; 
+  --indicator-color: #2DC123!important; 
+}
+ion-segment{
+  border-bottom: 1px solid #e7e7e7;
+}
+.action-sheet-class{
+  .action-sheet-container{
+    border-radius: 20px;
+  } 
+}
+#map1{
+  height: 150px;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 150ms ease-in;
+  display: block;
+  border-radius: 10px;
+  &.show-map{
+    opacity: 1;
+  }
+}

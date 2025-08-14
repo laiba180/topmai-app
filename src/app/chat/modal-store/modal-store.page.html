@@ -1,0 +1,21 @@
+<ion-content class="ion-padding">
+  <ion-item lines="none" id="canceltopProduct">
+		<ion-icon name="close" slot="end" (click)="dismiss()" style="font-size: 30px; color: #000"></ion-icon>
+	</ion-item>
+
+  <p style="flex: 1;margin: 0px;padding: 0px 20px 35px;font-weight: bold;">Ingresa saldo a tu Wallet realizando tu pago en efectivo directamente en tiendas Walmart</p>
+
+  <form [formGroup]="uploadUserForm">
+    <div style="width: 100%; margin-right: 10px; font-size: 13px; color: rgb(53, 53, 53);font-weight: 500;display: flex;align-items: center;margin-bottom: 20px;"><span class="badge-title">1</span> 
+        <p style="flex: 1;margin: 0px;padding-right: 20px;">Monto a recargar</p>
+    </div>
+    <ion-item class="item-price" [ngClass]="{'danger': formErrors.total}">
+        <ion-input style="font-size: 22px;text-align: center;font-weight: 500;" formControlName="total" type="number" placeholder="0.00"><span style="font-size: 25px; color: #4cd080;font-weight: bold;">$</span> </ion-input>
+    </ion-item>
+
+    <div style="margin:auto;margin-top: 40px;width: 90%;">
+        <ion-button (click)="sendMovement()" style="--background: #4cd080;--border-radius: 20px;" expand="block">Recargar</ion-button>
+    </div>
+</form>
+
+</ion-content>

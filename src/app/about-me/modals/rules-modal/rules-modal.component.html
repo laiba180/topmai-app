@@ -1,0 +1,34 @@
+<ion-header class="custom-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="closeModal()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="header-title">{{ 'ANTERIOR' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Logo -->
+  <div class="logo-container">
+    <img src="../../../../assets/Logo.png" alt="Topmai Logo" class="logo">
+  </div>
+
+  <!-- Título y Descripción -->
+  <div class="title-card">
+    <h2>{{ 'REGLAS_ORO_TITULO' | translate }}</h2>
+    <p>{{ 'REGLAS_ORO_DESCRIPCION' | translate }}</p>
+  </div>
+
+  <!-- Lista de Reglas -->
+  <ion-list class="rules-list">
+    <ion-item *ngFor="let rule of rules; let i = index">
+      <div class="rule-icon">{{ i + 1 }}</div>
+      <ion-label>
+        <b>{{ rule.title }}</b><br>
+        <span>{{ rule.description }}</span>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

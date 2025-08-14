@@ -1,0 +1,105 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="color-header">
+    <ion-buttons slot="start">
+      <ion-icon
+        (click)="goBack()"
+        slot="start"
+        name="chevron-back-outline"
+        style="font-size: 30px; color: white"
+        class="iconBack"
+      ></ion-icon>
+    </ion-buttons>
+    <ion-title style="color: white"
+      >Mi carrito <ion-badge color="dark">{{items}}</ion-badge></ion-title
+    >
+    <ion-buttons slot="end">
+      <ion-icon
+        (click)="presentPopover($event,idCart)"
+        slot="end"
+        name="ellipsis-vertical-outline"
+        style="font-size: 30px; color: white"
+        class="iconBack"
+      ></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ng-container *ngIf="items === 0">
+    <ion-card>
+      <ion-card-header>
+        <h1>Tu carrito esta vacío <ion-icon name="sad-outline"></ion-icon></h1>
+        <h5>Empieza a llenarlo explorando estas categorías:</h5>
+      </ion-card-header>
+      <ion-list>
+        <ion-item
+          *ngFor="let category of allCategorys"
+          class="items"
+          (click)="goToCategory()"
+        >
+          <ion-icon
+            [name]="category.iconName"
+            style="margin-right: 10px; color: black"
+          ></ion-icon>
+          <ion-label style="font-size: 23px" disable="true"
+            >{{category.name}}</ion-label
+          >
+          <ion-icon
+            item-right
+            name="chevron-forward"
+            style="color: black"
+          ></ion-icon>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+  </ng-container>
+  <ng-container *ngIf="items > 0">
+    <ion-list>
+      <ion-item *ngFor="let publication of arrayItems">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="4">
+              <ng-container
+                *ngIf="publication['publication'].urlPrincipalImage !== null"
+              >
+                <img
+                  src="{{publication['publication'].urlPrincipalImage}}"
+                  alt=""
+                  style="max-height: 50px"
+                />
+              </ng-container>
+              <ng-container
+                *ngIf="publication['publication'].urlPrincipalImage === null"
+              >
+                <img src="{{defaultImg}}" alt="" style="max-height: 50px" />
+              </ng-container>
+            </ion-col>
+            <ion-col size="8" style="text-align: left; margin-top: 5px">
+              {{publication['publication'].name}}
+            </ion-col>
+            <ion-col size="0.25"></ion-col>
+            <ion-col size="3.5" class="font" style="background-color: #ff7300">
+              Precio Unidad: <b>{{publication['publication'].price}}$</b>
+            </ion-col>
+            <ion-col size="0.5"></ion-col>
+            <ion-col size="3.5" class="font" style="background-color: #f7293a">
+              Cantidad: <b>{{publication.amount}}</b>
+            </ion-col>
+            <ion-col size="0.5"></ion-col>
+            <ion-col size="3.5" class="font" style="background-color: #4bb543">
+              Total articulo:
+              <b>{{publication['publication'].price * publication.amount}}$</b>
+            </ion-col>
+            <ion-col size="0.25"></ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+    </ion-list>
+    <div class="barraInferior">
+      <p>total: <b>{{total}}$</b></p>
+      <ion-button color="danger" class="pay">
+        Pagar <ion-icon slot="end" name="card-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </ng-container>
+</ion-content>

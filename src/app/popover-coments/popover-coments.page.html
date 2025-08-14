@@ -1,0 +1,26 @@
+<ion-content *ngIf="data.length > 0">
+  <ion-grid>
+    <ion-row>
+      <ion-item *ngFor="let coment of data" style="width: 100%;">
+        <ion-avatar slot="start" style="width: 25px; height: 25px;">
+          <img class="profilePic" [src]="coment.Profile.image.UrlImage == null || coment.Profile.image.UrlImage == '' ? 'assets/avatarassetsimage.png' : coment.Profile.image.UrlImage">
+        </ion-avatar>
+        <ion-label class="label-user ion-text-wrap">
+            <h2 style="font-size: 13px;">{{coment.Profile.Name}} {{coment.Profile.LastName}}</h2>
+            <div style="font-size: 11px;display: flex;align-items: center;color: #666;">
+              <ion-icon name="chatbubble" style="margin-right: 5px;"></ion-icon> {{coment.Comment}}
+            </div>
+        </ion-label>
+      </ion-item>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+<ion-content *ngIf="data.length == 0">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" style="color: #666; text-align: center;">
+        <h6 style="font-size: 13px;padding: 25px 30px;margin:0px;">No hay comentarios en este post, sé el primero en comentar!</h6>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

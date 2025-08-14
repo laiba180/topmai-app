@@ -1,0 +1,63 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="dismiss()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'RETIRO_DE_SALDO' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="content-price">
+   <p class="title">{{ 'HAS_REALIZADO_RETIRO' | translate }}</p>
+   <p class="price-title">$ {{ price | currency:'2':""}} MXN</p>
+  </div>
+
+<section>
+<div class="step step-check">
+   <div>
+      <div class="circle"></div>
+   </div>
+   <div>
+      <div class="title">{{ 'SOLICITAR_RETIRO' | translate }}</div>
+   </div>
+</div>
+<div class="step step-active">
+   <div>
+      <div class="circle"><ion-icon name="time-outline"></ion-icon></div>
+   </div>
+   <div>
+      <div class="title">{{ 'PROCESANDO_RETIRO' | translate }}</div>
+      <div class="caption">{{ 'TIEMPO_ESTIMADO' | translate }} {{ estimatedDate }}</div>
+   </div>
+</div>
+<div class="step">
+   <div>
+      <div class="circle"></div>
+   </div>
+   <div>
+      <div class="title">{{ 'RECIBIDO_CORRECTO' | translate }}</div>
+   </div>
+</div>
+</section>
+
+<section style="margin-top: 40px;">
+	<div class="content-info">
+		<p class="title-info">{{ 'RECIBIDO_CORRECTO' | translate }}</p>
+		<p class="title-dark">$ {{ price | currency:'2':""}} MXN</p>
+	</div>
+
+	<div class="content-info">
+		<p class="title-info">{{ 'RETIRO_A' | translate }}</p>
+		<p class="title-dark">******* {{viewAccount.numero}}</p>
+	</div>
+
+	<div style="margin-top: 10%;">
+      <ion-button mode='ios' style="--background: #35CA75;--border-radius: 20px;" expand="block" (click)="backMain()">{{ 'LISTO' | translate }}</ion-button>
+	</div>
+</section>
+
+
+
+</ion-content>

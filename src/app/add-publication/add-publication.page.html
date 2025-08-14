@@ -1,0 +1,516 @@
+<ion-header [translucent]="true" mode="ios">
+  <ion-toolbar class="color-header">
+    <ion-buttons slot="start">
+      <ion-icon
+        (click)="goBack()"
+        slot="start"
+        name="chevron-back-outline"
+        style="font-size: 30px; color: black"
+        class="iconBack"
+      ></ion-icon>
+    </ion-buttons> 
+    <ion-title style="color: rgb(0, 0, 0); font-size: 15px; padding-inline: 80px"
+      >{{title}}</ion-title
+    >
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="!next">
+  <ion-list>
+    <ion-item
+      *ngFor="let category of allCategorys"
+      class="items"
+      (click)="selectCategory(category);$event.stopPropagation();"
+    >
+      <ion-icon [name]="category.iconName" class="icon-categories"></ion-icon>
+      <ion-label style="font-size: 16px; color: #444" disable="true"
+        >{{category.translatedName}}</ion-label
+      >
+      <ion-icon
+        name="chevron-forward"
+        style="color: #616161; font-size: 20px"
+      ></ion-icon>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-content *ngIf="next">
+  <div style="height: 8px; background: #efeeee"></div>
+  <ion-label
+    style="
+      padding: 0 15px;
+      width: 100%;
+      margin: 15px 0 0;
+      font-size: 13px;
+      color: rgb(53, 53, 53);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    "
+  >
+    <span class="badge-title">1</span> {{ 'AÑADE_IMAGENES' | translate }}
+  </ion-label>
+  <ion-grid style="margin-top: 5px">
+    <ion-row>
+      <ion-col
+        size="2.4"
+        style="
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 80px;
+          flex-direction: column;
+          padding-top: 0;
+          padding-bottom: 0;
+        "
+        *ngFor="let n of num"
+      >
+        <div
+          *ngIf="!n.select"
+          style="width: 100%"
+          (click)="presentActionSheetPhoto($event, n.index)"
+        >
+          <!-- cuando puede seleccionar una imagen  -->
+          <ion-icon
+            name="image-outline"
+            class="img-photos"
+            size="large"
+          ></ion-icon>
+          <input
+            (change)="takePicture($event,n.index)"
+            id="filesx"
+            name="filesx[]"
+            accept=".png,.jpg,.jpeg"
+            multiple
+            class="input"
+            type="file"
+            style="display: block"
+          />
+        </div>
+        <!--  cuando hay una imagen seleccionada -->
+        <div
+          *ngIf="n.select"
+          style="width: 100%"
+          (click)="presentActionSheet(n.index)"
+        >
+          <ion-icon name="close-circle" class="icon-delete"></ion-icon>
+          <img
+            [src]="photos[n.index]"
+            [style.height]="isChecked ? '80%' : '50px'"
+            alt="una foto de publicacion"
+            style="width: 100%; object-fit: cover; border-radius: 5px"
+          />
+          <!--div *ngIf="isChecked == false">
+            <ion-label style="font-size: 12px;font-weight: 500;">Portada</ion-label>
+            <ion-checkbox [(ngModel)]="isChecked" (ionChange)="onChangeSelectPortada(n.index)"></ion-checkbox>
+          </div-->
+        </div>
+      </ion-col>
+      <!--ion-item *ngIf="isChecked == true" style="width: 100%;">
+        <ng-container>
+          <ion-label style="margin-right: 10px; font-size: 13px;font-weight: 500;color: #444;">Portada Seleccionada</ion-label>
+        <ion-checkbox [(ngModel)]="isChecked" (ionChange)="onChangeUnselectPortada($event)"></ion-checkbox>
+        </ng-container>
+      </ion-item-->
+    </ion-row>
+  </ion-grid>
+  <div style="height: 8px; background: #efeeee"></div>
+  <ion-label
+    style="
+      padding: 0 15px;
+      width: 100%;
+      margin: 15px 0 10px;
+      font-size: 13px;
+      color: rgb(53, 53, 53);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    "
+  >
+    <span class="badge-title">2</span> {{ 'COMPLETA_DETALLE_PRODUCTO' | translate }}
+  </ion-label>
+  <ion-item>
+    <ion-label style="font-size: 14px" position="floating">{{ 'TITULO' | translate }}*</ion-label>
+    <ion-input
+      [(ngModel)]="titleProduct"
+      name="titleProduct"
+      [placeholder]="tituloPlaceholder"
+      required
+    ></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label style="font-size: 14px" position="floating"
+      >{{ 'DESCRIPCION' | translate }} *</ion-label
+    >
+    <ion-textarea
+      style="font-size: 14px"
+      [(ngModel)]="description"
+      name="description"
+      [placeholder]="descripcionPlaceholder"
+      required
+      rows="6"
+      cols="20"
+    ></ion-textarea>
+  </ion-item>
+  <ion-item>
+    <ion-label style="font-size: 14px" position="floating">{{ 'CATEGORIA_' | translate }}</ion-label>
+    <ion-input
+      style="font-size: 14px"
+      [(ngModel)]="categoryName"
+      [name]="categoryName"
+      required
+      [disabled]="next"
+    ></ion-input>
+  </ion-item>
+  <ion-item *ngIf="refreshed">
+    <ion-label style="font-size: 14px">{{ 'SUBCATEGORIA' | translate }} *</ion-label>
+    <ion-select
+      style="font-size: 14px"
+      interface="popover"
+      [placeholder]="seleccionaPlaceholder"
+      multiple="false"
+      [(ngModel)]="subcategory"
+      (ngModelChange)="changeDeliveredDate()"
+    >
+      <ion-select-option
+        *ngFor="let subcategory of allSubCategorys"
+        [value]="subcategory.Id"
+        >{{subcategory.translatedName }}</ion-select-option
+      >
+    </ion-select>
+  </ion-item>
+  <ion-item [style.visibility]="showstatus ? 'hidden' : 'visible'">
+    <ion-label style="font-size: 14px">{{ 'ESTADO_PRODUCTO' | translate }} *</ion-label>
+    <ion-select
+      style="font-size: 14px"
+      [(ngModel)]="statusProduct"
+      interface="popover"
+      [placeholder]="seleccionaPlaceholder"
+    >
+      <ion-select-option value="Nuevo">{{ 'NUEVO' | translate }}</ion-select-option>
+      <ion-select-option value="Restaurado">{{ 'RESTAURADO' | translate }}</ion-select-option>
+      <ion-select-option value="Usado">{{ 'USADO' | translate }}</ion-select-option>
+      <ion-select-option value="Para pieza o no funciona"
+        >{{ 'PARA_PIEZA_O_NO_FUNCIONA' | translate }}</ion-select-option
+      >
+      <ion-select-option value="Sin especificar"
+        >{{ 'SIN_ESPECIFICAR' | translate }}</ion-select-option
+      >
+    </ion-select>
+  </ion-item>
+
+  <ion-item
+    *ngIf="categorySelcted.id === '6db9a349-800a-44cc-bbd8-0b615f96858d' || categorySelcted.id === '1e9e5efd-52c7-406c-87d4-ee507c2f4fcc'"
+  >
+    <ion-label style="font-size: 14px">{{ 'ESTADO_VEHICULO' | translate }} *</ion-label>
+    <ion-select
+      style="font-size: 14px"
+      [(ngModel)]="statusProduct"
+      interface="popover"
+      [placeholder]="seleccionaPlaceholder"
+    >
+      <ion-select-option value="Nuevo">{{ 'NUEVO' | translate }}</ion-select-option>
+      <ion-select-option value="Seminuevo">{{ 'SEMINUEVO' | translate }}</ion-select-option>
+      <ion-select-option value="Segunda mano">{{ 'SEGUNDA_MANO' | translate }}</ion-select-option>
+      <ion-select-option value="Partes y refacciones"
+        >{{ 'PARTES_Y_REFACCIONES' | translate }}</ion-select-option
+      >
+    </ion-select>
+  </ion-item>
+
+  <ion-item
+    *ngIf="categorySelcted.id === '3fc4aedf-8059-4ac6-bb1c-e1816791ffd1' || categorySelcted.id === 'b71f5a38-4b97-4e63-ab1b-dabb94eca366'"
+  >
+    <ion-label style="font-size: 14px">{{ 'TIPO_SERVICIO' | translate }} *</ion-label>
+    <ion-select
+      style="font-size: 14px"
+      [(ngModel)]="statusProduct"
+      interface="popover"
+      [placeholder]="seleccionaPlaceholder"
+    >
+      <ion-select-option value="Solicito">{{ 'SOLICITO' | translate }}</ion-select-option>
+      <ion-select-option value="Ofrezco">{{ 'OFREZCO' | translate }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item *ngFor="let item of atributes; let i = index;">
+    <ion-label style="font-size: 14px" position="floating"
+      >{{item.translatedName }} *</ion-label
+    >
+    <ion-input
+      [(ngModel)]="atributesValue[i]"
+      [type]="item.Type"
+      name="titleProduct"
+      placeholder="{{item.translatedName }} *"
+      [required]="item.Required"
+    ></ion-input>
+  </ion-item>
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <div [style.visibility]="showstatus ? 'hidden' : 'visible'">
+    <ion-label
+      style="
+        padding: 0 15px;
+        width: 100%;
+        margin: 15px 0 10px;
+        font-size: 13px;
+        color: rgb(53, 53, 53);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+      "
+    >
+    <span class="badge-title">3</span> {{ 'SELECCIONA_METODO_ENTREGA' | translate }}
+    <ion-button fill="clear" size="small" (click)="showDefaultInfo()">
+      <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+    </ion-button>
+  </ion-label>
+  <ion-item>
+    <ion-button fill="clear" size="small" (click)="showInfo('Entrega Nacional', 'El tiempo máximo es 15 dias.')">
+      <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+    </ion-button>
+    <ion-label style="font-size: 14px" class="label-with-info">
+      {{ 'ENVIO_NACIONAL' | translate }}
+      
+    </ion-label>
+    <ion-toggle
+      (ionChange)="onChange($event, 'envioNacional')"
+      [(ngModel)]="envioNacional"
+      color="success"
+    ></ion-toggle>
+  </ion-item>
+  <ion-item>
+    <ion-button fill="clear" size="small" (click)="showInfo('Entrega personal', 'El tiempo máximo es 48 horas.')">
+      <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+    </ion-button>
+    <ion-label style="font-size: 14px" class="label-with-info">
+      {{ 'ENTREGA_PERSONAL' | translate }}
+      
+    </ion-label>
+    <ion-toggle
+      (ionChange)="onChange($event, 'meet')"
+      [(ngModel)]="meet"
+      color="success"
+    ></ion-toggle>
+  </ion-item>
+  <ion-item>
+    <ion-button fill="clear" size="small" (click)="showInfo('Pickup', 'El tiempo máximo es 48 horas.')">
+      <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+    </ion-button>
+    <ion-label style="font-size: 14px" class="label-with-info">
+     
+      {{ 'RETIRO_EN_PUERTA' | translate }}
+      
+    </ion-label>
+    <ion-toggle
+      (ionChange)="onChange($event, 'pickup')"
+      [(ngModel)]="pickup"
+      color="success"
+    ></ion-toggle>
+  </ion-item>
+  <ion-item>
+    <ion-button fill="clear" size="small" (click)="showInfo('Envío internacional', 'El tiempo máximo es 30 días.')">
+      <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+    </ion-button>
+    <ion-label style="font-size: 14px" class="label-with-info">
+     
+      {{ 'ENVIO_DROPSHIPPING_AVION' | translate }}
+      
+    </ion-label>
+    <ion-toggle
+      (ionChange)="onChange($event, 'envioInt')"
+      [(ngModel)]="envioInt"
+      color="success"
+    ></ion-toggle>
+  </ion-item>
+  <ion-item>
+    <ion-button fill="clear" size="small" (click)="showInfo('Envío internacional', 'El tiempo máximo es 65 días.')">
+      <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+    </ion-button>
+    <ion-label style="font-size: 14px" class="label-with-info">
+     
+      {{ 'ENVIO_DROPSHIPPING_BARCO' | translate }}
+      
+    </ion-label>
+    <ion-toggle
+      (ionChange)="onChange($event, 'envioIntBarco')"
+      [(ngModel)]="envioIntBarco"
+      color="success"
+    ></ion-toggle>
+  </ion-item>
+  <ion-item>
+   
+    <ion-label style="font-size: 14px" class="label-with-info">
+      {{ 'ENVIO_GRATIS' | translate }}
+      
+    </ion-label>
+    <ion-toggle
+      (ionChange)="onChange($event, 'envio')"
+      [(ngModel)]="envio"
+      color="success"
+    ></ion-toggle>
+  </ion-item>
+  
+    <ion-grid>
+      <ion-row>
+        <ion-col
+          size="12"
+          style="
+            vertical-align: middle;
+            font-size: 13px;
+            text-align: center;
+            color: #666;
+          "
+        >
+          <p class="text">
+            {{ 'ENVIO_GRATIS_DESCRIPCION' | translate }}
+          </p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+    <ion-item *ngIf="!meet && !pickup && (!envio || (envioInt && !envio))">
+      <ion-label style="font-size: 14px">{{ 'PESO_PAQUETE' | translate }}</ion-label>
+      <ion-select
+        style="font-size: 14px"
+        interface="popover"
+        [(ngModel)]="weight"
+        okText="listo"
+        cancelText="cancelar"
+      >
+        <ion-select-option *ngFor="let w of weights" [value]="w"
+          >{{w}}</ion-select-option
+        >
+      </ion-select>
+    </ion-item>
+    <ion-item *ngIf="!meet && !pickup && (!envio || (envioInt && !envio))">
+      <ion-input
+        style="font-size: 14px"
+        type="number"
+        [(ngModel)]="priceEnv"
+        name="priceEnv"
+        [placeholder]="precioEnvioPlaceholder"
+        required
+      ></ion-input>
+    </ion-item>
+  </div>
+
+  <div style="height: 8px; background: #efeeee"></div>
+  <ion-label
+    style="
+      padding: 0 15px;
+      width: 100%;
+      margin: 15px 0 10px;
+      font-size: 13px;
+      color: rgb(53, 53, 53);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    "
+    [style.visibility]="showstatus ? 'hidden' : 'visible'"
+    ><span class="badge-title">4</span> {{ 'ACEPTAR_OFERTAS' | translate }}
+  </ion-label>
+  <ion-label
+    style="
+      padding: 0 15px;
+      width: 100%;
+      margin: 15px 0 10px;
+      font-size: 13px;
+      color: rgb(53, 53, 53);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    "
+    [style.visibility]="!showstatus ? 'hidden' : 'visible'"
+    ><span class="badge-title">3</span> {{ 'ACEPTAR_OFERTAS' | translate }}
+  </ion-label>
+  <ion-item>
+    <ion-label style="font-size: 14px; white-space: normal; margin-bottom: 20px"
+      >{{ 'ACEPTAR_OFERTAS_DESCRIPCION' | translate }}
+    </ion-label>
+    <ion-toggle
+      [(ngModel)]="offerSeller"
+      color="success"
+    ></ion-toggle>
+  </ion-item>
+
+  <div style="height: 8px; background: #efeeee"></div>
+  <ion-label
+    style="
+      padding: 0 15px;
+      width: 100%;
+      margin: 15px 0 10px;
+      font-size: 13px;
+      color: rgb(53, 53, 53);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    "
+    [style.visibility]="showstatus ? 'hidden' : 'visible'"
+    ><span class="badge-title">5</span>{{ 'PRECIO_PRODUCTO' | translate }}
+  </ion-label>
+  <ion-label
+    style="
+      padding: 0 15px;
+      width: 100%;
+      margin: 15px 0 10px;
+      font-size: 13px;
+      color: rgb(53, 53, 53);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    "
+    [style.visibility]="!showstatus ? 'hidden' : 'visible'"
+    ><span class="badge-title">4</span> >{{ 'PRECIO_PRODUCTO' | translate }}
+  </ion-label>
+  <ion-grid style="padding: 0">
+    <ion-row>
+      <ion-col size="6" style="vertical-align: middle; padding: 0">
+        <ion-item>
+          <ion-input
+            style="font-size: 14px"
+            type="number"
+            [(ngModel)]="price"
+            (ionChange)="changePrice()"
+            name="price"
+            [placeholder]="precioProductoPlaceholder"
+            required
+          ></ion-input>
+        </ion-item>
+      </ion-col>
+      <ion-col size="6" style="padding: 0">
+        <ion-item>
+          <!--
+      <span style="font-size: 14px;font-weight: 500;">MXN</span>
+      <ion-input style="font-size: 13px;margin-left: 10px;" [(ngModel)]="currency" name="Peso mexicano" required [disabled]="Next"></ion-input>
+        -->
+          <ion-select
+            style="font-size: 14px"
+            interface="popover"
+            [(ngModel)]="currency"
+            okText="listo"
+            cancelText="cancelar"
+          >
+            <ion-select-option *ngFor="let c of currencies" [value]="c.id"
+              >{{c.Abbreviation}}</ion-select-option
+            >
+          </ion-select>
+
+          <!--
+          <ion-select interface="popover" [(ngModel)]="currencyId" value="currencyId" okText="listo" cancelText="cancelar" placeholder="Moneda">
+           <ion-select-option currencyId *ngFor="let c of currency" value="c.id">{{c.name}}</ion-select-option>
+
+
+          </ion-select>
+          -->
+        </ion-item>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-button (click)="submit()" class="submitButton" expand="block">
+    <span *ngIf="!id"> {{ 'SUBIR_PRODUCTO' | translate }}</span>
+    <span *ngIf="id">{{ 'ACTUALIZAR_PRODUCTO' | translate }}</span>
+  </ion-button>
+</ion-content>

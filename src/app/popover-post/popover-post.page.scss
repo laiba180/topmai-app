@@ -1,0 +1,26 @@
+.content-report {
+    padding: 12px 16px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    color: #000;
+    cursor: pointer;
+  }
+  
+  .content-report ion-icon {
+    margin-right: 8px;
+  }
+  
+  hr {
+    margin: 0;
+    border: none;
+    border-top: 1px solid #e0e0e0;
+  }
+  
+  .delete-option {
+    color: red;
+    font-weight: 500;
+  }
+
+
+  

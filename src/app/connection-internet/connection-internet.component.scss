@@ -1,0 +1,30 @@
+.content-div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+}
+img{
+    width: 70px;
+    height: 70px;
+    margin: 0px auto 20px;
+    display: block;
+}
+.title-text{
+    text-align: center;
+    font-weight: 500;
+    font-size: 14px;
+}
+.desc-text{
+    text-align: center;
+    font-size: 12px;
+    color: rgb(102, 102, 102);
+}
+.btn-text{
+    text-align: center;
+    color: #4cd080;
+    font-weight: 500;
+    font-size: 16px;
+    margin-top: 25px;
+}

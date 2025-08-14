@@ -1,0 +1,146 @@
+<ion-header mode="md">
+  <ion-toolbar>
+    <div style="display: flex; align-items: center; margin-top: 15px;">
+      <div>
+        <ion-icon (click)="goBack()" style="
+            font-size: 30px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.44);
+            border-radius: 15px;
+            z-index: 999;
+            margin-left: 20px;
+            font-weight: bold;
+          " name="chevron-back-outline"></ion-icon>
+      </div>
+      <div>
+        <!-- Título -->
+        <ion-label style="margin-left: 30px;font-size: 20px;">
+          Resumen de compra
+        </ion-label>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Imagen de la publicación -->
+  <div style="display: flex; justify-content: center;">
+    <ng-container *ngIf="publication && publication.UrlPrincipalImage; else noImage">
+      <img [src]="publication.UrlPrincipalImage" alt="Imagen de la publicación"
+        style="max-width: 25%; max-height:50%; margin-top: 100px;">
+    </ng-container>
+    <!-- Mensaje o alternativa cuando no hay imagen -->
+    <ng-template #noImage>
+      <p>No hay imagen disponible para esta publicación.</p>
+    </ng-template>
+  </div>
+  <!-- Contenedor principal con bordes y espacio -->
+  <div style="border-top: 3px solid gainsboro; border-bottom: 3px solid gainsboro; padding: 10px; margin-top: 20px;">
+
+    <!-- Grid de Ionic para estructurar las filas y columnas -->
+    <ion-grid>
+      <ion-row class="ion-align-items-center ion-justify-content-between">
+        <ion-col>Pedido</ion-col>
+        <ion-col class="ion-text-right">{{ pedidoPrecio | currency }}</ion-col>
+      </ion-row>
+
+
+      <ion-row class="ion-align-items-center ion-justify-content-between">
+        <ion-col>
+          Tasa de protección al comprador
+          <ion-icon name="information-circle-outline" (click)="openProtectionInfo()"
+            style="font-size: 18px; color: var(--ion-color-primary); margin-left: 5px; cursor: pointer;"></ion-icon>
+        </ion-col>
+        <ion-col class="ion-text-right">{{ proteccionPrecio | currency }}</ion-col>
+      </ion-row>
+
+      <ion-row class="ion-align-items-center ion-justify-content-between">
+        <ion-col>Envío</ion-col>
+        <ion-col class="ion-text-right">{{ envioPrecio | currency }}</ion-col>
+      </ion-row>
+
+      <ion-row class="ion-align-items-center ion-justify-content-between" style="font-weight: bold;">
+        <ion-col>Total</ion-col>
+        <ion-col class="ion-text-right">{{ totalPrecio | currency }}</ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+  <div style="border-bottom: 3px solid gainsboro; padding: 10px; margin-top: 20px;">
+    <ion-grid>
+      <ion-row class="ion-align-items-center ion-justify-content-between">
+        <ion-col>Dirección</ion-col>
+      </ion-row>
+
+      <!-- Lista de direcciones -->
+      <ion-list>
+        <ion-item *ngFor="let address of addresses" (click)="selectAddress(address)"
+          [class.selected]="address.Id === selectedValue">
+          <ion-label>
+            <h2>{{ address.Street }}, {{ address.Number }}</h2>
+            <p>{{ address.City }}, {{ address.Province }}, {{ address.Country }}</p>
+          </ion-label>
+        </ion-item>
+
+        <!-- Opción para añadir nueva dirección -->
+        <ion-item (click)="presentModal()">
+          <ion-label color="primary">Añadir nueva dirección</ion-label>
+          <ion-icon slot="end" name="add-outline"></ion-icon>
+        </ion-item>
+      </ion-list>
+    </ion-grid>
+  </div>
+  <div style="border-bottom: 3px solid gainsboro; padding: 10px; margin-top: 20px;">
+    <ion-button expand="full" color="primary" (click)="confirmarCompra()">Comprar</ion-button>
+
+
+  </div>
+
+</ion-content>
+
+<ion-modal [isOpen]="showProtectionInfo" (ionModalWillDismiss)="closeProtectionInfo()" class="buyer-protection-modal">
+  <ng-template>
+    <ion-content class="modal-content">
+      <!-- Icono grande del escudo -->
+      <div class="icon-section">
+        <ion-icon name="shield-checkmark-outline" class="icon-large"></ion-icon>
+      </div>
+      
+      <!-- Título principal -->
+      <h2>Protección al comprador</h2>
+      
+      <!-- Enlace de información adicional -->
+      <p class="info-link">
+        <a href="#">Obtén más información sobre cómo calculamos la tasa de protección al comprador</a>.
+      </p>
+      
+      <!-- Párrafo justificado sobre devolución -->
+      <p class="justified-text">
+        Los compradores cubren los gastos de la devolución del artículo, a no ser que se acuerde de otra forma. Consulta más información sobre nuestra <a href="#">política de reembolso</a>.
+      </p>
+      
+      <!-- Sección de Transacciones Seguras -->
+<div class="modal-section aligned-section">
+  <ion-icon name="lock-closed-outline" class="icon"></ion-icon>
+  <div class="text-container">
+    <h3>Transacciones seguras</h3>
+    <p>Tu pago se retendrá de forma segura durante toda la transacción.</p>
+    <p>Los pagos están cifrados por nuestro proveedor de servicios de pago, por lo que el dinero siempre se envía y se recibe de forma segura. <strong>El vendedor nunca verá tus datos de pago.</strong></p>
+  </div>
+</div>
+
+<!-- Sección de Asistencia Dedicada -->
+<div class="modal-section aligned-section">
+  <ion-icon name="chatbubbles-outline" class="icon"></ion-icon>
+  <div class="text-container">
+    <h3>Asistencia dedicada</h3>
+    <p>Ponte en contacto con nuestro equipo de asistencia en cualquier momento; estaremos encantados de ayudarte.</p>
+  </div>
+</div>
+
+      
+      <!-- Botón de cierre -->
+      <ion-button expand="full" color="primary" (click)="closeProtectionInfo()">Entendido</ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+

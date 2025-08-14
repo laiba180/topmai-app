@@ -1,0 +1,22 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="dismiss()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'MI_UBICACION' | translate }}</ion-title>
+    </ion-toolbar>
+    <ion-toolbar style="padding: 15px;">
+        <ion-input  id="places1" (ionInput)="updateSearchResults()"   placeholder="{{ 'INGRESE_DIRECCION' | translate }}" class="chat-input" [(ngModel)]="myPosition.address" ></ion-input>
+    </ion-toolbar>
+</ion-header>
+ 
+<ion-content>
+  <div #mapChat id="mapChat"></div>
+</ion-content>
+
+<ion-footer style="padding: 15px;">
+	<ion-button
+     (click)="setPosition()" style="--background: #4cd080;--border-radius: 20px;" expand='block'>
+     {{ 'ENVIAR_UBICACION' | translate }}
+    </ion-button>
+</ion-footer>

@@ -1,0 +1,87 @@
+<ion-header mode='ios'>
+  <ion-toolbar>
+    <ion-buttons slot="start" (click)="dismiss()">
+      <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+    <ion-title>{{ 'TRANSFERIR_DINERO' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!--
+  <hr style="border-top: 8px solid #efeeee;">
+  <div style="margin: 15px 10px;" (click)="scanQR()">
+      <div style="font-size: 15px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center; font-weight: bold;">
+          <ion-icon name="qr-code-outline" style="font-size: 35px;color: #666;"></ion-icon>
+          <div style="padding-left: 15px;flex: 1;">
+              <p style="display: block; width: 90%; margin: 0px; font-size: 16px; font-weight: 500;">Escanear
+              </p>
+              <p style="margin: 0px; font-size: 10px; font-weight: normal; color: #666;margin-top: 3px;">Escanear tarjeta de contacto con código QR</p>
+          </div>
+          <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+      </div>
+  </div>
+  -->
+
+  <div class="content-transfer">
+    <ion-searchbar mode='ios' style="margin-top: 0;font-size: 14px;" color='light' [placeholder]="searchPlaceholder"
+                   [(ngModel)]="searchInput"
+                   (ionChange)="searchContact($event)"
+    ></ion-searchbar>
+    <img src="assets/homePage/scanIcon.png" style="width: 22px" alt="icono indica escanear QR" (click)="scanQR()"/>
+  </div>
+
+
+  <ion-list>
+    <ion-list-header style="font-weight: 500;font-size: 16px;">
+      {{ 'CONTACTO' | translate }}
+    </ion-list-header>
+    <ion-item style="font-size: 14px;" *ngFor="let item of contacts">
+      <ion-avatar slot="start">
+        <img class="profilePic" alt="foto avatar"
+             [src]="item.UrlImage ? item.UrlImage : 'assets/avatarassetsimage.png'"
+             referrerpolicy="no-referrer">
+      </ion-avatar>
+      <ion-label class="label-user">
+        <h2>{{item.FullName}}</h2>
+        <p>ID Topmai: {{item.ProfileUrl}}</p>
+      </ion-label>
+      <ion-button slot="end" style="--background: #4cd080;--border-radius: 20px;font-size: 12px;"
+                  (click)="transfer(item.ContactProfileId)">
+        {{ 'TRANSFERIR' | translate }}
+      </ion-button>
+    </ion-item>
+
+  </ion-list>
+  <ion-list>
+    <ion-list-header *ngIf="profiles !== null && profiles.length>0" style="font-weight: 500;font-size: 16px;padding: 10px 20px 15px;">
+      {{ 'USUIARIOS_EN_LISTA' | translate }}
+    </ion-list-header>
+
+    <ion-item style="font-size: 14px;" *ngFor="let item of profiles">
+      <ion-avatar slot="start">
+        <img class="profilePic" [src]="item.urlImage == null || item.urlImage == '' ? 'assets/avatarassetsimage.png' : item.urlImage"
+             referrerpolicy="no-referrer">
+      </ion-avatar>
+      <ion-label class="label-user">
+        <h2>{{item.name}} {{item.lastName}}</h2>
+        <p>ID Topmai: {{item.profileUrl}}</p>
+      </ion-label>
+      <ion-button slot="end" style="--background: #4cd080;--border-radius: 20px;font-size: 12px;" (click)="transfer(item.id)">
+        {{ 'TRANSFERIR' | translate }}
+      </ion-button>
+    </ion-item>
+
+    <!--div style="text-align: center;margin-top: 60px;color:#999;padding: 0px 40px;" *ngIf="showEmpty">
+        <ion-icon name="people-outline" style="font-size: 35px"></ion-icon>
+        <p style="font-size: 13px; margin-top: 5px;">Busca contactos por Nombre, ID Topmai ó Teléfono</p>
+    </div>
+
+    <div style="text-align: center;margin-top: 60px;color:#999;padding: 0px 40px;" *ngIf="showEmpty1">
+        <ion-icon name="search-outline" style="font-size: 35px"></ion-icon>
+        <p style="font-size: 13px; margin-top: 5px;">No se han encontrado coincidencias</p>
+    </div-->
+  </ion-list>
+
+</ion-content>

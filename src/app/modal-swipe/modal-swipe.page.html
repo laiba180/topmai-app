@@ -1,0 +1,17 @@
+<ion-content>
+  <ion-item lines="none" style="height: 54px" id="canceltopSwipe">
+    <ion-icon
+      name="close"
+      slot="end"
+      (click)="close()"
+      style="font-size: 30px; color: #000"
+    ></ion-icon>
+  </ion-item>
+  <swiper-container [zoom]="true" [loop]="true" #swiperContainer>
+    <swiper-slide *ngFor="let img of images">
+      <div class="swiper-zoom-container">
+        <img [src]="img.Image.UrlImage" />
+      </div>
+    </swiper-slide>
+  </swiper-container>
+</ion-content>

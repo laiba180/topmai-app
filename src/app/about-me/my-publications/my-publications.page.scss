@@ -1,0 +1,73 @@
+.color-header{
+    --background: #fff;
+    --color: #000;
+    --border-width: 0px !important;
+}
+.toolbar-title{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.badge-title{
+	color: rgb(76, 208, 128);
+    background-color: rgb(230, 249, 243);
+    font-weight: bold;
+	width: 23px;
+	height: 23px; 
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: 10px;
+	font-size: 12px;
+    border-radius: 50em;
+}
+
+.iconBack{
+    cursor: pointer;
+}
+
+.items :focus{
+    --background: #595858;
+}
+
+ion-select{
+    justify-content: center;
+    color: black; 
+    background-color: #fafafa;
+    border-radius: 25px;
+    width: 100%;
+    font-size: 14px;
+    padding-right: 10px;
+}
+.img-item{
+	border-radius: 3px;
+    height: 105px;
+    width: 115px;
+    object-fit: cover;
+}
+.name-publi{
+	margin: 0px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+.status-publi{
+	font-size: 14px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #666;
+    ion-icon{
+    	margin-right: 5px;
+    }
+}
+.price-publi{
+	margin: 5px 0px;
+	font-size: 20px;
+	font-weight: bold;
+	color: #F7293A;
+}
+ion-checkbox{
+    --background-checked: #4cb6e9;
+    --border-color-checked: #4cb6e9;
+}

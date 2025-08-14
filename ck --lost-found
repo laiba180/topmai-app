@@ -1,0 +1,32 @@
+[33mc67c23e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{0}: reset: moving to c67c23e2596aee6d7d9d6ce60f1b272c51738f83
+[33md768f3b[m HEAD@{1}: commit: ya
+[33mc67c23e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{2}: commit: arreglado
+[33m3a2a805[m HEAD@{3}: commit (merge): Merge branch 'main' of https://github.com/Topmai2021/app
+[33m8844c44[m HEAD@{4}: reset: moving to HEAD
+[33m8844c44[m HEAD@{5}: commit: idioma
+[33mc157d8e[m HEAD@{6}: commit: cambios tab
+[33m264a0ad[m HEAD@{7}: merge dev-fatima: Merge made by the 'ort' strategy.
+[33med69fb3[m HEAD@{8}: checkout: moving from dev-fatima to main
+[33m5136d5b[m[33m ([m[1;31morigin/dev-fatima[m[33m, [m[1;32mdev-fatima[m[33m)[m HEAD@{9}: reset: moving to HEAD
+[33m5136d5b[m[33m ([m[1;31morigin/dev-fatima[m[33m, [m[1;32mdev-fatima[m[33m)[m HEAD@{10}: checkout: moving from main to dev-fatima
+[33med69fb3[m HEAD@{11}: commit: version 95
+[33m585ffcb[m HEAD@{12}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m45c4c11[m HEAD@{13}: commit: version 94
+[33m14655f3[m HEAD@{14}: commit: ultima version
+[33m7d4dcfb[m HEAD@{15}: commit: chat
+[33m1ad075d[m HEAD@{16}: commit: cambios
+[33m3fa2e52[m HEAD@{17}: commit: nuevos
+[33mc8c28ce[m HEAD@{18}: commit: compras y envios
+[33m5b15fa0[m HEAD@{19}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m5f409a2[m HEAD@{20}: commit: id
+[33m51872ca[m HEAD@{21}: commit: OFERTAS
+[33m0096133[m HEAD@{22}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m14aef08[m HEAD@{23}: reset: moving to HEAD
+[33m14aef08[m HEAD@{24}: commit: paqueterias
+[33m736d29a[m HEAD@{25}: commit: rastreo
+[33m4200bfc[m HEAD@{26}: commit: aaa
+[33md4e1503[m HEAD@{27}: commit: hioy
+[33m163b216[m HEAD@{28}: commit: logica publicacion
+[33mdd385d8[m HEAD@{29}: commit: subur
+[33m8401316[m HEAD@{30}: commit: cambios registro telefono
+[33m3b9dcb9[m HEAD@{31}: clone: from https://github.com/Topmai2021/app.git

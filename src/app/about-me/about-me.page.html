@@ -1,0 +1,523 @@
+<ion-content>
+  <ion-grid *ngIf="profile" style="margin-top: 30px" id="insetTopAbout1">
+    <ion-row>
+      <ion-col size="3" style="display: flex; align-items: center; justify-content: center">
+        <img style="
+    border-radius: 50em;
+    width: 50px;
+    height: 50px;
+    display: block;
+    object-fit: cover;
+  " alt="imagen de avatar del perfil"
+          [src]="getAvatarUrl(profile)"/>
+
+      </ion-col>
+      <ion-col size="8" style="
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        ">
+        <div style="margin-bottom: 2px; color: #000;">
+          <!-- Full Name -->
+          <a style="color: #000; font-weight: 500;">{{ profile.FullName }}</a>
+        </div>
+
+        <div style="display: flex; align-items: center;">
+          <!-- Profile URL with copy button -->
+          <a style="color: #999; font-size: 0.8rem; margin-right: 8px;">Id: {{ profile.ProfileUrl }}</a>
+          <ion-button fill="clear" size="small" (click)="copyToClipboard(profile.ProfileUrl)">
+            <ion-icon name="copy-outline" style="color: #999;"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-col>
+
+      <ion-col size="1" style="display: flex; align-items: center; ">
+        <ion-button style="height: 30px;" size="large" fill="clear" [disabled]="clickedopenmodal === 'off'"
+          (click)="openProfileModal()">
+          <ion-icon style="color: #666" name="settings-outline"></ion-icon>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+
+  <ion-button (click)="goToAuthentication()" style="margin: 10px 15px; --background: #4cd080; --border-radius: 20px"
+    expand="block">
+    {{ 'GESTIONAR' | translate }}
+  </ion-button>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="3" (click)="openMyprofile()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon style="width: 30px; height: 30px; color: #666666" name="person-outline"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'MI-PERFIL' | translate }}
+        </div>
+      </ion-col>
+
+      <ion-col size="3" style="height: 70px" (click)="openMyQR()">
+        <div style="text-align: center">
+          <!--img style="width: 30px; height: 30px; color: #666666;" src="assets/about-me/1x/notificaciones.png"-->
+          <ion-icon name="qr-code-outline" style="font-size: 30px; color: #666; height: 30px"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'QR' | translate }}
+        </div>
+      </ion-col>
+
+      <ion-col (click)="goToContacts()" size="3" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon name="people-outline" style="width: 30px; height: 30px; color: #666666; height: 30px"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'CONTACTOS' | translate }}
+        </div>
+      </ion-col>
+
+      <ion-col size="3" style="height: 70px" (click)="goMyFavorites()">
+        <div style="text-align: center">
+          <ion-icon name="heart-outline" style="width: 30px; height: 30px; color: #666666"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'FAVORITOS' | translate }}
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="3" style="height: 70px" (click)="wallet()">
+        <div style="text-align: center">
+          <ion-icon name="wallet-outline" style="width: 30px; height: 30px; color: #666666"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'MONEDERO' | translate }}
+        </div>
+      </ion-col>
+      <!--ion-col size="3" style="height: 70px" (click)="transfer()">
+        <div style="text-align: center">
+          <ion-icon
+            name="repeat-outline"
+            style="width: 30px; height: 30px; color: #666666"
+          ></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          Transferir
+        </div>
+      </ion-col-->
+      <ion-col size="3" style="height: 70px" (click)="recargar()">
+        <div style="text-align: center">
+          <ion-icon name="push-outline" style="width: 30px; height: 30px; color: #666666"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'RECARGAR' | translate }}
+        </div>
+      </ion-col>
+      <ion-col size="3" style="height: 70px" (click)="presentModal()">
+        <div style="text-align: center">
+          <ion-icon name="location-outline" style="width: 30px; height: 30px; color: #666666"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'DIRECCION-ENTREGA' | translate }}
+        </div>
+      </ion-col>
+      <ion-col size="3" (click)="goBuyOffers()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon style="width: 30px; height: 30px; color: #666666" name="reader-outline"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'OFERTAS-E' | translate }}
+        </div>
+      </ion-col>
+      <ion-col size="3" (click)="goSellOffers()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon style="width: 30px; height: 30px; color: #666666" name="download-outline"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'OFERTAS-R' | translate }}
+        </div>
+      </ion-col>
+
+      <ion-col size="3" (click)="goSells()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon style="width: 30px; height: 30px; color: #666666" name="bag-handle-outline"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'VENTAS' | translate }}
+        </div>
+      </ion-col>
+
+
+      <!--ion-col size="3" (click)="goOrderWizard()" style="height: 70px;">
+                <div style="text-align: center">
+                    <ion-icon style="width: 30px; height: 30px;color: #666666;" name="download-outline"></ion-icon>
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Envíos
+                </div>
+            </ion-col-->
+
+    </ion-row>
+  </ion-grid>
+
+
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="3" style="height: 70px" (click)="chatSupport()">
+        <div style="text-align: center">
+          <ion-icon name="headset-outline" style="font-size: 30px; color: #666; height: 30px"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'SOPORTE' | translate }}
+        </div>
+      </ion-col>
+      <ion-col (click)="openPolitics(0)" size="3" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon name="alert-circle-outline"
+            style="width: 30px; height: 30px; color: #666666; height: 30px"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'TERMINOS' | translate }}
+        </div>
+      </ion-col>
+
+      <ion-col size="3" (click)="openPolitics(1)" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon style="width: 30px; height: 30px; color: #666666" name="document-text-outline"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'POLITICAS' | translate }}
+        </div>
+      </ion-col>
+
+      <ion-col size="3" (click)="openAbout()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon style="width: 30px; height: 30px; color: #666666" name="globe-outline"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'ACERCA' | translate }}
+        </div>
+      </ion-col>
+
+      <ion-col size="3" (click)="openPlaystore()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon style="width: 30px; height: 30px; color: #666666" name="star-outline"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'CALIFICAR' | translate }}
+        </div>
+      </ion-col>
+
+
+
+      <ion-col size="3" (click)="openLanguageModal()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon [name]="languageIcon" style="width: 30px; height: 30px; color: #666666"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'CAMBIAR_IDIOMA' | translate }}
+        </div>
+      </ion-col>
+
+      <ion-col size="3" (click)="openProtectionModal()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon name="wallet-outline" style="width: 30px; height: 30px; color: #666666"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'PROTECCION_COMPRADOR_TITULO' | translate }}
+        </div>
+      </ion-col>
+      <ion-col size="3" (click)="openRulesModal()" style="height: 70px">
+        <div style="text-align: center">
+          <ion-icon name="star-outline" style="width: 30px; height: 30px; color: #666666"></ion-icon>
+        </div>
+        <div style="font-size: 11px; text-align: center; color: #666666">
+          {{ 'REGLA_COMPRA_VENTA' | translate }}
+        </div>
+      </ion-col>
+      <ion-modal [isOpen]="showLanguageModal" (didDismiss)="showLanguageModal = false">
+        <ng-template>
+          <ion-header>
+            <ion-toolbar>
+              <ion-title>{{ 'SELECCIONA_IDIOMA' | translate }}</ion-title>
+              <ion-buttons slot="end">
+                <ion-button (click)="showLanguageModal = false">{{ 'CERRAR' | translate }}</ion-button>
+              </ion-buttons>
+            </ion-toolbar>
+          </ion-header>
+          <ion-content>
+            <ion-list>
+              <ion-item button (click)="changeLanguage('es')">
+                <ion-label>🇪🇸 {{ 'ESPANOL' | translate }}</ion-label>
+              </ion-item>
+              <ion-item button (click)="changeLanguage('en')">
+                <ion-label>🇺🇸 {{ 'INGLES' | translate }}</ion-label>
+              </ion-item>
+              <ion-item button (click)="changeLanguage('pt')">
+                <ion-label>🇧🇷 {{ 'PORTUGUES' | translate }}</ion-label>
+              </ion-item>
+            </ion-list>
+          </ion-content>
+        </ng-template>
+      </ion-modal>
+
+
+    </ion-row>
+  </ion-grid>
+
+  <!--
+        <div style="height: 8px;background: #efeeee"></div>
+        <ion-row>
+            <ion-col size="8" style="display: flex;align-items: flex-start;font-size: 14px;padding: 10px 12px 0px;font-weight: 500;">
+                <div>
+                    Mis pedidos
+                </div>
+            </ion-col>
+            <ion-col size="4" style="color:#a5a4a4;align-items:center;text-align: right; display: flex; justify-content:flex-end;flex-direction: row;font-size: 13px;padding: 10px 12px 0px;">
+                <div>
+                    Ver todos
+                </div>
+                 <ion-icon style="font-size: 14px" name="chevron-forward-outline"></ion-icon>
+            </ion-col>
+        </ion-row>
+
+
+        <ion-grid style="padding: 10px">
+            <ion-row>
+                <ion-col size="3" style="height: 70px;">
+                    <div style="text-align: center">
+                        <img style="width: 30px; height: 30px; color: #666666;" src="assets/cart3.svg">
+                         <ion-icon style="width: 30px; height: 30px" name="documents-outline"></ion-icon>
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Mi carrito
+                </div>
+            </ion-col>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/pendiente_pago.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Pendiente de pago
+                </div>
+            </ion-col>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/productos_comprados_resientes.png">
+                </div>
+                <div (click)="goMyFavorites()" style="font-size: 11px;text-align: center; color: #666666">
+                    Pendiente de envío
+                </div>
+            </ion-col>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/e_nviado.png">
+                </div>
+                <div  style="font-size: 11px;text-align: center; color: #666666">
+                    Enviado
+                </div>
+            </ion-col>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/pendiente_valoracion.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Pendiente de valoración
+                </div>
+            </ion-col>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/monedero.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Monedero
+                </div>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+
+    <div style="height: 8px;background: #efeeee"></div>
+    <ion-row>
+        <ion-col size="8" style="display: flex;align-items: flex-start;font-size: 14px;padding: 10px 12px 0px;font-weight: 500;">
+            <div>
+                Servicios
+            </div>
+        </ion-col>
+        <ion-col size="4" style="color:#a5a4a4;align-items:center;text-align: right; display: flex; justify-content:flex-end;flex-direction: row;font-size: 13px;padding: 10px 12px 0px;">
+            <div>
+                Ver todos
+            </div>
+             <ion-icon style="font-size: 14px" name="chevron-forward-outline"></ion-icon>
+        </ion-col>
+    </ion-row>
+
+    <ion-grid style="padding: 10px">
+        <ion-row>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/direccion_entrega.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Dirección de entrega
+                </div>
+            </ion-col>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/7.png">
+                </div>
+                <div (click)="goMyFavorites()" style="font-size: 11px;text-align: center; color: #666666">
+                    Monedero
+                </div>
+            </ion-col>
+
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/centro_ayuda.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Centro de ayuda
+                </div>
+            </ion-col>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/preguntas.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Preguntas y respuestas
+                </div>
+            </ion-col>
+            <ion-col size="3" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/sujerencias.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Sugerencias
+                </div>
+            </ion-col>
+            <ion-col size="3"(click)="presentModal()" style="height: 70px;">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/centro_ayuda.png">
+                </div>
+                <div  style="font-size: 11px;text-align: center; color: #666666">
+                    Dirección de entregado
+                </div>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+
+-->
+  <!----------   <div style="height: 10px;background: #efeeee"></div>
+
+    <ion-grid style="padding: 10px">
+        <ion-row>
+            <ion-col size="2" (click)="gotoEnvios()">
+                <div style="text-align: center">
+                    <ion-icon style="font-size: 2rem; " name="compass-outline"></ion-icon>
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Envíos
+                </div>
+            </ion-col>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/11.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Gratis
+                </div>
+            </ion-col>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/11.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Dirección de envíos
+                </div>
+            </ion-col>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/11.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Atención al cliente
+                </div>
+            </ion-col>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/ajustes.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    Configurar
+                </div>
+            </ion-col>
+        </ion-row>
+
+
+         <ion-row>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/productos_comprados_resientes.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    los productos comprados resientemente
+                </div>
+            </ion-col>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/tarjeta_credito.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    tarjetas de credito
+                </div>
+            </ion-col>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/verificando_pago.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666" (click)="presentModal()">
+                    verificacion de pago
+                </div>
+            </ion-col>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/gana_cupones.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    gana cupones
+                </div>
+            </ion-col>
+            <ion-col size="2">
+                <div style="text-align: center">
+                    <img style="width: 30px; height: 30px" src="assets/about-me/1x/contactenos.png">
+                </div>
+                <div style="font-size: 11px;text-align: center; color: #666666">
+                    contactenos
+                </div>
+            </ion-col>
+        </ion-row> x
+    </ion-grid>----------->
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <!--ion-grid>
+        <ion-row>
+            <ion-col style="display: flex; align-items: center; justify-content: center;flex-direction: row;">
+                <img style="width: 20px; height: 20px" src="assets/about-me/1x/destacado2.png">
+                <div style="margin-left: 8px; color: #9e0101">
+                    Destacados
+                </div>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+    <app-items-list></app-items-list-->
+  <app-virtical-items></app-virtical-items>
+</ion-content>

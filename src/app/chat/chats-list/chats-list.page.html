@@ -1,0 +1,102 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar color="red">
+        <ion-buttons slot="start" (click)="goBack()">
+            <ion-icon style="font-size: 30px; color: white;" name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <!-- ion-buttons slot="end" (click)="goQR()">
+            <ion-icon style="color: white;font-size: 25px;margin-right: 5px;" name="qr-code-outline"></ion-icon>
+        </ion-buttons -->
+        <ion-title class="font-mai" style="text-align: center; color: white;font-size: 1.5rem;">topmai</ion-title>
+        <ion-buttons
+        slot="end"
+        [style.visibility]="showMenu ? 'hidden' : 'visible'"
+      ><ion-icon 
+      style="font-size: 22px; color: white; margin-right: 28px;" 
+      name="search-outline"
+      (click)="onSearchClick()">
+    </ion-icon>
+    
+    <ion-icon 
+      style="font-size: 22px; color: white; margin-right: 28px;" 
+      name="qr-code-outline"
+      (click)="goQR()">
+    </ion-icon>
+        <img src="assets/homePage/scanIcon.png" style="width: 22px"  (click)="scanQR()"/>
+      </ion-buttons>
+    </ion-toolbar>
+
+    <ion-searchbar *ngIf="busqueda" mode='ios' style="margin-top: 0;" color='light' 
+    [placeholder]="searchPlaceholder"
+    (ionInput)="onInput($event)" 
+    [(ngModel)]="myInput">
+    </ion-searchbar>
+   
+  </ion-header>
+  <ion-content>
+      <div style="text-align: center;margin-top: 15vh;color:#999;" *ngIf="showEmpty">
+          <ion-icon name="chatbox-ellipses-outline" style="font-size: 35px"></ion-icon>
+          <p style="font-size: 14px;margin: 5px 95px;line-height: 20px;">{{ 'SIN-CONTACTO' | translate }}</p>
+      </div>
+    
+      <div *ngFor="let item of items">
+          <ion-item-sliding>
+              <ion-item (click)="goChat(item)">
+                  <ion-avatar slot="start">
+                      <img class="profilePic" [src]="getAvatarUrl(item)" referrerpolicy="no-referrer">
+                  </ion-avatar>
+                  <ion-label class="label-user">
+                      <h2>{{item.names}}</h2>
+                      
+                      <!-- Truncar el contenido del último mensaje -->
+                     <p *ngIf="item.LastMessageContent && item.LastMessageTypeId == 5" style="white-space: nowrap;">
+                        {{ sanitizeMessage(item.LastMessageContent).length > 35 
+                            ? (sanitizeMessage(item.LastMessageContent) | slice:0:30) + '...' 
+                            : sanitizeMessage(item.LastMessageContent) }}
+                        </p>
+
+                      
+                      <p *ngIf="item.LastMessageContent && item.LastMessageTypeId == 4" style="display: flex;align-items: center;">
+                          <!-- Verifica si el contenido del mensaje termina en 'f' o 'F' -->
+                          <span style="display: flex; align-items:center;" *ngIf="item.LastMessageContent[item.LastMessageContent.length - 1] === 'f' || item.LastMessageContent[item.LastMessageContent.length - 1] === 'F' ">
+                              <ion-icon name="videocam" style="margin-right: 5px;"></ion-icon> GIF
+                          </span>
+                          <span style="display: flex; align-items:center;" *ngIf="item.LastMessageContent[item.LastMessageContent.length - 1] !== 'f' && item.LastMessageContent[item.LastMessageContent.length - 1] !== 'F' ">
+                              <ion-icon name="camera" style="margin-right: 5px;"></ion-icon> Foto
+                          </span>
+                      </p>
+                      
+                      <p *ngIf="item.LastMessageContent && item.LastMessageTypeId == 6" style="white-space: nowrap;">¡Hola! Te escribo por la publicación...</p>
+                      <p *ngIf="item.LastMessageContent && item.LastMessageTypeId == 7" style="white-space: nowrap;">Nueva oferta...</p>
+                      <p *ngIf="item.LastMessageContent && item.LastMessageTypeId == 10" style="white-space: nowrap;">Nuevo movimiento de dinero...</p >
+                      
+                      <!-- Mensaje predeterminado si no hay LastMessageContent -->
+                      <p *ngIf="!item.LastMessageContent || !item.LastMessageContent">{{ 'SIN-MENSAJE' | translate }}</p>
+                  </ion-label>
+                  
+                  <div slot="end">
+                      <!-- Mostrar la fecha del último mensaje si existe -->
+                      <div *ngIf="item.LastMessageContent && item.LastMessageDate">
+                          <div *ngIf="item.bandDate" class="item-date">
+                              {{item.LastMessageDate | date: 'h:mm a'}}
+                          </div>
+                          <div *ngIf="!item.bandDate" class="item-date">
+                              {{item.LastMessageDate | date: 'dd/MM/yyyy'}}
+                          </div>
+                      </div>
+                      
+                      <div class="content-msg">
+                          <ion-badge *ngIf="item.UnreadMessages > 0" color="danger" mode="ios" style="font-size: 10px;">{{item.UnreadMessages}}</ion-badge>
+                          <ion-icon style="font-size: 16px; margin-left: 10px; color:#444;" *ngIf="item.Silenced === true" name="volume-mute-outline"></ion-icon>
+                      </div>
+                  </div>
+              </ion-item>
+    
+              <ion-item-options side="end">
+                  <ion-item-option color="danger" (click)="editConfig(item)">
+                      <ion-icon slot="icon-only" name="trash"></ion-icon>
+                  </ion-item-option>
+              </ion-item-options>
+          </ion-item-sliding>
+      </div>
+    </ion-content>
+    

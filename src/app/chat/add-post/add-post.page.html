@@ -1,0 +1,79 @@
+<ion-header [translucent]="true" mode="ios">
+  <ion-toolbar class="color-header">
+    <ion-buttons slot="start">
+      <ion-icon (click)="goBack()" slot="start" name="chevron-back-outline" style="font-size: 30px; color: black;" class="iconBack"></ion-icon>
+  </ion-buttons>
+  <ion-title style="color:black; font-size: 15px; padding-inline: 80px;">{{ 'NUEVO_POST' | translate }}</ion-title>
+  <ion-buttons slot="end">
+    <ion-button size="small" style="border-radius: 20px;padding: 0px 5px;background-color: #4cd080;" (click)="submit()">
+      <p style="color: white; font-size: 13px;margin: 0px;font-weight: bold;">{{ 'NUEVO_POST' | translate }}</p>
+    </ion-button>
+  </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content >
+  <div style="height: 8px;background: #efeeee"></div>
+  <ion-grid style="margin-top: 25px;padding: 0px;">
+    <ion-row>
+      <ion-label style="padding-left: 20px; width: 100%; margin-right: 10px; font-size: 13px; color: rgb(53, 53, 53);font-weight: 500;display: flex;align-items: center;"><span class="badge-title">1</span>{{ 'NUEVO_POST' | translate }}</ion-label>
+      <ion-col size="12">
+        <ion-item>
+          <ion-textarea [(ngModel)]="content" rows="4" cols="20" [placeholder]="'ESCRIBE_TEXTO' | translate" style="font-size: 14px;"></ion-textarea>
+        </ion-item>
+      </ion-col>
+      <div style="height: 8px;background: #efeeee;width: 100%;margin: 10px 0px;"></div>
+      <ion-label style="padding-left: 20px; width: 100%; margin-top: 10px; font-size: 13px; color: rgb(53, 53, 53);font-weight: 500;display: flex;align-items: center;"><span class="badge-title">2</span>{{ 'SELECCIONA_IMAGENES' | translate }}</ion-label>
+      <ion-col size="12">
+      </ion-col>
+      <!-- <ion-col *ngIf="num[5].select == false" size="4" style="margin-top: 15px; text-align: center;display: flex;align-items: center;justify-content: center; height: 80px;flex-direction: column;">
+        
+      </ion-col> -->
+      <!-- <ng-container AQUI EL FOR> -->
+        <!-- <ng-container *ngIf="n.index == 0"> -->
+          <ion-col size="4" style="margin-top: 5px;text-align: center;display: flex;align-items: center;justify-content: center; height: 80px;flex-direction: column;" *ngFor="let n of num">
+            <div *ngIf="n.select == false" (click)="presentActionSheetPhoto($event, n.index)">
+              <ion-icon *ngIf="n.select == false" name="image-outline" class="img-photos" size="large"></ion-icon>
+              <input (change)=takePicture2($event,n.index) accept=".png,.jpg,.jpeg" class="input" type="file" id="filesx2" name="filesx2[]" multiple> 
+            </div>
+            <div *ngIf="n.select == true" (click)="presentActionSheet(n.index)">
+              <ion-icon name="close-circle" class="icon-delete"></ion-icon>
+              <img [src]="photos[n.index]" style="width: 80px; height: 80px; object-fit: cover;border-radius: 5px;">
+            </div>
+          </ion-col>
+        <!-- </ng-container> ESTAS VALIDACIONES SON PARA QUE MUESTRE SOLO UN ICONO DE AGREGAR IMAGENES -->
+        <!-- <ng-container *ngIf="n.index != 0 && num[n.index -1].select == true">
+          <ion-col size="4" style="margin-top: 15px;text-align: center;display: flex;align-items: center;justify-content: center; height: 80px;flex-direction: column;" >
+            <ng-container *ngIf="n.select == false">
+              <input (change)=takePicture($event,n.index) class="input" type="file" id="input">
+            </ng-container>
+            <ng-container *ngIf="n.select == true">
+              <img [src]="photos[n.index]" style.height="80px" style="width: 80px; max-height: 80px; object-fit: cover;border-radius: 5px;">
+            </ng-container>
+          </ion-col>
+        </ng-container> -->
+      <!-- </ng-container> -->
+      <div style="height: 8px;background: #efeeee;width: 100%;margin: 15px 0px;"></div>
+      <ion-label style="padding-left: 20px; width: 100%; margin-top: 10px; font-size: 13px; color: rgb(53, 53, 53);font-weight: 500;display: flex;align-items: center;"><span class="badge-title">2</span>{{ 'SELECCIONA_IMAGENES' | translate }}</ion-label>
+      <ion-col size="12" style="margin-top: 10px;">
+        <!-- <ion-item>
+          <ion-label><ion-icon style="margin-left: 80%;" name="earth-outline"></ion-icon></ion-label>
+          <ion-select style="width: 200px;" placeholder="Selecciona con quien deseas compartir tu post" [(ngModel)]="visibility">
+            <ion-select-option [value]="1">Publico</ion-select-option>
+            <ion-select-option [value]="2">Solo amigos</ion-select-option>
+            <ion-select-option [value]="3">Privado</ion-select-option>
+          </ion-select>
+        </ion-item> -->
+                
+          <ion-item lines="none">
+            <ion-label style="display: flex;align-items: center;font-size: 14px;color:#444;padding-left: 5px;font-weight: 500;"><ion-icon name="earth-outline" style="margin-right: 10px;"></ion-icon>{{ 'COMPARTIR_CON' | translate }}: </ion-label>
+            <ion-select interface="popover" placeholder="Selecciona" [(ngModel)]="visibility" style="font-size: 14px;font-weight: 500;">
+              <ion-select-option [value]="0">{{ 'PUBLICO' | translate }}</ion-select-option>
+              <ion-select-option [value]="2">{{ 'SOLO_AMIGOS' | translate }}</ion-select-option>
+              <ion-select-option [value]="1">{{ 'PRIVADO' | translate }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

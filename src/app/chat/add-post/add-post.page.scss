@@ -1,0 +1,47 @@
+.color-header{
+    --background: #fff;
+    --color: #000;
+    --border-width: 0px !important;
+}
+
+.input{
+    visibility: hidden;
+    position: absolute;
+}
+
+.img-photos{
+    color: #4cd080;
+    border: 1px solid #4cd080;
+    border-radius: 15px;
+    padding: 8px;
+    width: 35.5px;
+    height: 35.5px;
+}
+
+.texto-imagenes{
+    text-align: center;
+    padding: 5px;
+}
+.badge-title{
+    color: rgb(76, 208, 128);
+    background-color: rgb(230, 249, 243);
+    font-weight: bold;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 15px;
+    border-radius: 50em;
+    line-height: 15px;
+}
+.icon-delete{
+    position: absolute;
+    top: -5px;
+    right: 10px;
+    font-size: 22px;
+    color: #4cd080;
+    background-color: #fff;
+    border-radius: 50em;
+}

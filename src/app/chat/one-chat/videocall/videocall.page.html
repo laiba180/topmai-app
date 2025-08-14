@@ -1,0 +1,65 @@
+<ion-content fullscreen class="videocall-content">
+  <div class="video-container">
+    <div class="audio-background" *ngIf="isAudioOnly"></div>
+
+    <!-- Video remoto -->
+    <video #remoteVideo id="remoteVideo" autoplay playsinline class="remote-video"
+      [class.remote-video-fullscreen]="!isSwapped" [class.remote-video-float]="isSwapped" [hidden]="!isRemoteConnected || isAudioOnly"
+      (click)="swapVideos()">
+    </video>
+    <img
+    *ngIf="isAudioOnly"
+    [src]="userAvatarUrl || 'assets/avatarassetsimage.png'"
+    class="audio-avatar"
+  />
+    <!-- Video local -->
+    <video #localVideo  id="localVideo" autoplay muted playsinline
+      [class.local-video-float]="!isSwapped && isRemoteConnected"
+      [class.local-video-fullscreen]="!isRemoteConnected || isSwapped"  [hidden]="isAudioOnly" (click)="swapVideos()">
+    </video>
+
+
+    <!-- Encabezado -->
+    <div class="header-info">
+      <div class="username">{{name}}</div>
+      <div class="encryption">
+        <ion-icon name="lock-closed-outline"></ion-icon> Cifrado de extremo a extremo
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <!-- Controles inferiores -->
+    <div class="control-buttons">
+      <ion-button *ngIf="!isAudioOnly" fill="solid" shape="round" size="large" [ngClass]="isCameraOff ? 'btn-off' : 'btn-on'"
+        (click)="toggleCamera()" >
+        <img
+          [src]="!isCameraOff ? 'assets/chat/one-chat/video-camara-alt 1.svg' : 'assets/chat/one-chat/Copia de video-camara-alt 1.png'"
+          class="svg-icon" />
+      </ion-button>
+
+
+      <ion-button fill="solid" shape="round" size="large" [ngClass]="isMuted ? 'btn-off' : 'btn-on'"
+        (click)="toggleMute()">
+        <img
+          [src]="!isMuted ? 'assets/chat/one-chat/forma-de-microfono-negro 1.png' : 'assets/chat/one-chat/Copia de forma-de-microfono-negro 1.svg'"
+          alt="Mic" class="icon-svg" />
+      </ion-button>
+
+      <ion-button fill="solid" shape="round" size="large" [ngClass]="isSpeakerOff ? 'btn-off' : 'btn-on'"
+        (click)="toggleSpeaker()">
+        <img
+          [src]="!isSpeakerOff ? 'assets/chat/one-chat/volumen 1.png' : 'assets/chat/one-chat/Copia de volumen 1.svg'"
+          alt="Speaker" class="icon-svg" />
+      </ion-button>
+
+
+      <ion-button fill="solid" shape="round" size="large" color="danger" (click)="endCall()">
+        <img src="assets/chat/one-chat/voltear-el-telefono 1.png" alt="End" class="icon-svg" />
+      </ion-button>
+    </div>
+
+
+
+   
+  </div>
+</ion-content>

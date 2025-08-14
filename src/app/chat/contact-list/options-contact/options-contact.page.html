@@ -1,0 +1,10 @@
+<ion-content>
+  <ion-list lines="none">
+    <ion-item (click)="addContact()">
+      <ion-icon slot="start" style="margin-right: 20px;" name="person-add-outline"></ion-icon>{{ 'AGREGAR-CONTACTO' | translate }}
+    </ion-item>
+    <ion-item (click)="codeQR()">
+      <ion-icon slot="start" style="margin-right: 20px;" name="qr-code-outline"></ion-icon>{{ 'MI-QR' | translate }}
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,116 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="red">
+    <ion-buttons slot="start" (click)="goBack()">
+      <ion-icon
+        style="font-size: 30px; color: white"
+        name="chevron-back-outline"
+      ></ion-icon>
+    </ion-buttons>
+    <ion-buttons
+      slot="end"
+      (click)="goQR()"
+      [style.visibility]="showMenu ? 'hidden' : 'visible'"
+    >
+      <img src="assets/homePage/scanIcon.png" style="width: 22px" />
+    </ion-buttons>
+    <ion-buttons
+      slot="end"
+      (click)="presentPopover($event)"
+      [style.visibility]="showMenu ? 'hidden' : 'visible'"
+    >
+      <ion-icon
+        style="color: white; font-size: 25px; margin-left: 10px"
+        name="ellipsis-vertical"
+      ></ion-icon>
+    </ion-buttons>
+
+    <ion-title style="text-align: center; color: white">{{ 'CONTACTO' | translate }}</ion-title>
+  </ion-toolbar>
+
+  <ion-searchbar
+    mode="ios"
+    style="margin-top: 0"
+    color="light"
+    [placeholder]="searchPlaceholder"
+    [(ngModel)]="myInput"
+  ></ion-searchbar>
+</ion-header>
+
+<ion-content [scrollEvents]="true">
+  <!--ion-grid>
+        <ion-row (click)="gotoNewContact()">
+            <ion-col size="2" style="display: flex; align-items: center">
+                <div>
+                    <img style="width: 40px; border-radius: 50px;" src="assets/chat/contacts/agregar.png">
+                </div>
+            </ion-col>
+            <ion-col style="display: flex; align-items: center; border-bottom: 1px solid rgba(217,215,215,0.38)">
+                <div>
+                    Agregar Contacto
+                </div>
+            </ion-col>
+        </ion-row>
+
+        <ion-row>
+            <ion-col size="2" style="display: flex; align-items: center">
+                <div>
+                    <img style="width: 40px;border-radius: 50px;" src="assets/chat/contacts/etiqueta.png">
+                </div>
+            </ion-col>
+            <ion-col style="display: flex; align-items: center">
+                <div>
+                    Etiqueta
+                </div>
+            </ion-col>
+        </ion-row>
+    </ion-grid-->
+
+  <div
+    style="text-align: center; margin-top: 15vh; color: #999"
+    *ngIf="showEmpty"
+  >
+    <ion-icon name="people-outline" style="font-size: 35px"></ion-icon>
+    <p style="font-size: 14px; margin: 5px 95px; line-height: 20px">
+      {{ 'SIN-CONTACTO' | translate }}
+    </p>
+  </div>
+
+  <div class="ion-alpha-scroll" scrollX="false" scrollY="true">
+    <ion-item-group class="ion-alpha-list-outer">
+      <div
+        *ngFor="let iten of items | mapToIterable:sortedItems | myfilter:myInput; trackBy:trackBySortedItems"
+      >
+        <ion-item-divider
+          mode="ios"
+          id="scroll-letter-{{iten.key}}"
+          style="background-color: #efeeee"
+        >
+          <p style="width: 100%; text-align: center; font-size: 12px">
+            {{iten.key}}
+          </p>
+        </ion-item-divider>
+        <div *ngFor="let item of iten.value">
+          <ion-item style="font-size: 14px" (click)="viewContact(item)">
+            <ion-avatar slot="start">
+              <img
+                class="profilePic"
+                [src]="getAvatarUrl(item.$implicit)"
+                
+                referrerpolicy="no-referrer"
+              />
+            </ion-avatar>
+            <ion-label class="label-user">
+              <h2>{{item.$implicit.Name}} {{item.$implicit.LastName}}</h2>
+            </ion-label>
+          </ion-item>
+        </div>
+      </div>
+    </ion-item-group>
+  </div>
+
+  <!--ul class="ion-alpha-sidebar">
+      <li *ngFor="let letter of alphabet" tappable (click)="alphaScrollGoToList(letter)">
+        <a id="sidebar-letter-{{letter}}">{{letter}}</a>
+      </li>
+    </ul-->
+</ion-content>

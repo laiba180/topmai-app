@@ -1,0 +1,120 @@
+<ion-content class="ion-padding-horizontal ion-text-center">
+  <section style="padding: 0 15px">
+    <ion-row class="row ion-no-padding" style="margin-bottom: 10px">
+      <ion-col class="ion-justify-content-center">
+        <img src="assets/topmai.svg" class="img-logo" alt="logo topmai" height="150" width="150" />
+      </ion-col>
+    </ion-row>
+    <p>Inicia sesión o regístrate en Topmai</p>
+
+    <!-- FORMULARIO TELÉFONO O CORREO (Solo si no se ha verificado el usuario) -->
+    <div *ngIf="!showPasswordField && !showRegisterFields">
+      <div *ngIf="usePhoneLogin" class="login__user-group">
+        <!-- Selección de país -->
+        <div class="login__block">
+          <label class="login__label">País o región</label>
+          <ion-select class="login__select" [(ngModel)]="userPhoneCode" (ionChange)="updatePhonePrefix()"
+            interface="popover">
+            <ion-select-option *ngFor="let phoneCode of phoneCodes" [value]="phoneCode.dialCode">
+              {{ phoneCode.name }} ({{ phoneCode.dialCode }})
+            </ion-select-option>
+          </ion-select>
+        </div>
+
+        <!-- Campo de número telefónico -->
+        <div class="login__block">
+          <label class="login__label">Número telefónico</label>
+          <div class="login__phone-container">
+            <span class="login__prefix">{{ userPhoneCode }}</span>
+            <ion-input [(ngModel)]="userPhoneNumber" type="tel" class="login__input"></ion-input>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORMULARIO CORREO ELECTRÓNICO -->
+      <div *ngIf="!usePhoneLogin" class="login__user">
+        <ion-input [(ngModel)]="userLogin" placeholder="Correo electrónico" type="email"></ion-input>
+      </div>
+
+      <!-- Botón para verificar usuario -->
+      <ion-button (click)="showingData()" style="--background: #0583F2; margin-bottom: 15px" expand="block">
+        Continúa
+      </ion-button>
+
+      <!-- Opciones de inicio de sesión -->
+      <div class="login__or">
+        <div class="login__or--line"></div>
+        <ion-text class="login__or--text">O bien</ion-text>
+        <div class="login__or--line"></div>
+      </div>
+
+      <ion-grid class="ion-no-padding ion-padding-vertical">
+        <ion-row class="ion-justify-content-center">
+          <!-- Alternar entre Teléfono y Correo -->
+          <ion-col size="12">
+            <ion-button class="login__button login__button--email" (click)="toggleLoginMethod()">
+              <img *ngIf="usePhoneLogin" src="assets/mail-outline.png" alt="Correo" class="login__icon" />
+              <img *ngIf="!usePhoneLogin" src="assets/phone-portrait-outline.png" alt="Teléfono" class="login__icon" />
+              <div class="login__button--label">
+                {{ usePhoneLogin ? 'Iniciar sesión con un correo electrónico' : 'Continuar con un Teléfono' }}
+              </div>
+            </ion-button>
+          </ion-col>
+
+          <!-- Google Login -->
+          <ion-col size="12">
+            <ion-button class="login__button login__button--google" (click)="googleSignIn()">
+              <img src="assets/logo-google.png" alt="Google" class="login__icon" />
+              <div class="login__button--label">Continuar con Google</div>
+            </ion-button>
+          </ion-col>
+
+          <!-- Facebook Login -->
+          <!--ion-col size="12">
+            <ion-button class="login__button login__button--facebook" (click)="facebookSignIn()">
+              <img src="assets/logo-facebook.png" alt="Facebook" class="login__icon" />
+              <div class="login__button--label">Continuar con Facebook</div>
+            </ion-button>
+          </ion-col-->
+
+          <!-- Apple Login -->
+          <!--ion-col size="12" *ngIf="iphone">
+            <ion-button class="login__button login__button--apple" (click)="appleSignIn()">
+              <img src="assets/logo-apple.png" alt="Apple" class="login__icon" />
+              <div class="login__button--label">Continuar con Apple</div>
+            </ion-button>
+          </ion-col-->
+          
+
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <!-- FORMULARIO DE CONTRASEÑA SI EL USUARIO EXISTE -->
+    <div *ngIf="showPasswordField" class="login__password-container">
+
+      <div class="login__user" style="padding-left: 10px; padding-right: 10px;">
+        <label class="login__label">Contraseña</label>
+        <div class="login__phone-container">
+          <ion-input [(ngModel)]="userPassword" class="login__input" placeholder="Contraseña"
+            [type]="isShowingPassword ? 'text' : 'password'"></ion-input>
+        </div>
+      </div>
+      <ion-button (click)="login()" style="--background: #0583F2; margin-bottom: 15px" expand="block">
+        Ingresar
+      </ion-button>
+      <a (click)="goToForgetPassword()" class="forgot-password">¿Olvidaste tu contraseña?</a>
+    </div>
+
+
+    <!-- FORMULARIO DE REGISTRO (Si el usuario no existe) -->
+    <div *ngIf="showRegisterFields" class="register__user">
+      <ion-input [(ngModel)]="userName" placeholder="Nombre" type="text"></ion-input>
+      <ion-input [(ngModel)]="userPassword" placeholder="Contraseña" type="password"></ion-input>
+      <ion-button (click)="register()" style="--background: #0583F2; margin-top: 15px" expand="block">
+        Registrarse
+      </ion-button>
+    </div>
+
+  </section>
+</ion-content>

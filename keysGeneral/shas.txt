@@ -1,0 +1,11 @@
+         SHA1: B2:5C:14:65:57:1E:2A:92:0E:AE:5C:DC:63:9D:DE:1D:42:BA:57:82
+         SHA256: E0:72:64:38:61:5B:E7:8B:9A:B0:EC:5C:9E:2D:0C:DC:DE:74:AC:B4:EE:74:AE:08:25:C4:CF:19:BC:D6:F3:ED
+
+
+para el hash (cuando social networks):
+
+C:\Program Files\Java\jre1.8.0_311\bin>keytool -exportcert -alias topmai -keystore C:\keystorepassHello123aliastopmai.jks | C:\openssl\openssl.exe sha1 -binary | C:\openssl\openssl.exe base64
+Introduzca la contraseña del almacén de claves:  Hello123
+slwUZVceKpIOrlzcY53eHUK6V4I=
+
+C:\Program Files\Java\jre1.8.0_311\bin>

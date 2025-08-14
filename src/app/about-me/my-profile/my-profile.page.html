@@ -1,0 +1,547 @@
+<!--ion-header [translucent]="false" mode="ios">
+  <ion-toolbar class="color-header" style="margin-top: 10px" id="insetTopAbout">
+    <ion-buttons slot="start">
+      <ion-icon
+        (click)="goBack()"
+        slot="start"
+        name="arrow-back-outline"
+        style="font-size: 30px; color: #000"
+        class="iconBack"
+      ></ion-icon>
+    </ion-buttons>
+    <ion-title style="color: black; font-size: 15px; padding-inline: 80px">
+      <div style="display: flex; align-items: center; justify-content: center">
+        <p>Mi Perfill</p>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header-->
+<ion-header mode='md'>
+  <ion-toolbar>
+    <div style="display: flex; justify-content: space-between;align-items: center;" id="insetTopAbout">
+      <div>
+        <ion-icon (click)="goBack()" style="display: block; font-size: 30px;" name="chevron-back-outline"></ion-icon>
+      </div>
+      <ion-buttons slot="end" (click)="goToCreatePublication()"  class="btn-sell">
+        <ion-icon
+          name="add-circle-outline"
+          style="font-size: 30px; color: #000000"
+        ></ion-icon>
+        <p>{{ 'VENDER' | translate }}
+        </p>
+      </ion-buttons>
+      
+    </div> 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid style="margin-top: 15px" *ngIf="profile">
+    <ion-row>
+      <ion-col size="3">
+        <img
+          style="
+            border-radius: 100%;
+            display: block;
+            height: 70px;
+            width: 70px;
+            object-fit: cover;
+            object-position: center;
+          "
+          [src]="getAvatarUrl(profile)"
+          referrerpolicy="no-referrer"
+        />
+      </ion-col>
+      <ion-col style="display: flex; align-items: center">
+        <div>
+          <div
+            style="
+              font-size: 19px;
+              font-weight: bold;
+              text-transform: capitalize;
+            "
+          >
+            {{profile.FullName}}
+          </div>
+          <div
+            style="display: flex; align-items: center; margin-top: 2px"
+            class="content-star"
+            [ngStyle]="{'color': reviewCant === 0 ? '#bdbdbd' : '#ffc107' }"
+          >
+            <ion-icon
+              style="display: block; font-size: 12px"
+              name="star"
+            ></ion-icon>
+            <p>{{profile.Valoration}}</p>
+            <div>({{reviewCant}})</div>
+          </div>
+        </div>
+      </ion-col>
+      <ion-col size="12" style="color: #000; font-size: 13px; margin-top: 10px">
+        <div style="display: flex; align-items: center">
+          <ion-icon
+            style="
+              display: block;
+              margin-right: 5px;
+              color: #9e9e9e;
+              font-size: 15px;
+            "
+            name="stats-chart-outline"
+          ></ion-icon>
+          <div style="margin-right: 5px"><b>{{sellCant}}</b> {{ 'VENTAS_' | translate }}</div>
+          <div style="margin-right: 5px"><b>{{buyCant}}</b> {{ 'COMPRAS' | translate }}</div>
+        </div>
+        <div style="display: flex; margin-top: 10px">
+          <ion-icon
+            style="
+              display: block;
+              margin-right: 5px;
+              color: #9e9e9e;
+              font-size: 15px;
+            "
+            name="cube-outline"
+          ></ion-icon>
+          <div style="margin-right: 5px">{{shipCant}} {{ 'ENVIOS' | translate }}</div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-segment
+    value="option"
+    mode="md"
+    [(ngModel)]="viewSeg"
+    (ionChange)="segmentChanged($event)"
+    style="margin-top: 10px"
+  >
+    <ion-segment-button value="buy">
+      <div
+        style="
+          margin-top: 3px;
+          font-size: 14px;
+          margin-bottom: 5px;
+          text-transform: capitalize;
+        "
+      >
+      {{ 'PUBLICACIONES' | translate }}
+      </div>
+    </ion-segment-button>
+    <ion-segment-button value="option">
+      <div
+        style="
+          margin-top: 3px;
+          font-size: 14px;
+          margin-bottom: 5px;
+          text-transform: capitalize;
+        "
+      >
+      {{ 'OPINIONES' | translate }}
+      </div>
+    </ion-segment-button>
+    <ion-segment-button value="info">
+      <div
+        style="
+          margin-top: 3px;
+          font-size: 14px;
+          margin-bottom: 5px;
+          text-transform: capitalize;
+        "
+      >
+      {{ 'SOBRE_MI' | translate }}
+      </div>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div *ngIf="viewSeg === 'option'">
+    <ion-grid *ngIf="valorationArray.length > 0">
+      <ion-row style="margin-top: 15px">
+        <ion-col
+          size="8"
+          style="
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+          "
+        >
+          <p style="margin: 0px">{{ 'CALIFICACION_GENERAL' | translate }}</p>
+        </ion-col>
+        <ion-col
+          style="display: flex; justify-content: flex-end; align-items: center"
+        >
+          <div
+            style="display: flex; align-items: center; margin-top: 2px"
+            class="content-star"
+          >
+            <ion-icon
+              style="display: block; font-size: 18px; margin-right: 5px"
+              name="star"
+              [ngStyle]="{'color': valorationGlobal.valoration === 0 ? '#bdbdbd' : '#ffc107' }"
+            ></ion-icon>
+            <p
+              style="margin: 0px; font-size: 18px"
+              [ngStyle]="{'color': valorationGlobal.valoration === 0 ? '#bdbdbd' : '#000' }"
+            >
+              {{valorationGlobal.valoration | number : '1.1-1'}}
+            </p>
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row *ngFor="let item of valorationArray;">
+        <ion-col size="8" style="display: flex; align-items: center">
+          <p style="margin: 0px; font-size: 14px">{{item.name}}</p>
+        </ion-col>
+        <ion-col
+          style="display: flex; justify-content: flex-end; align-items: center"
+        >
+          <div
+            style="display: flex; align-items: center; margin-top: 2px"
+            class="content-star"
+          >
+            <ion-icon
+              style="display: block; font-size: 15px; margin-right: 5px"
+              name="star"
+              [ngStyle]="{'color': item.valoration === 0 ? '#bdbdbd' : '#ffc107' }"
+            ></ion-icon>
+            <p
+              style="margin: 0px; font-size: 15px"
+              [ngStyle]="{'color': item.valoration === 0 ? '#bdbdbd' : '#000' }"
+            >
+              {{item.valoration | number : '1.1-1'}}
+            </p>
+          </div>
+        </ion-col>
+      </ion-row>
+      <hr />
+    </ion-grid>
+
+    <ion-grid>
+      <div
+        *ngIf="showEmptyVal"
+        style="
+          display: flex;
+          flex-direction: column;
+          margin-top: 10vh;
+          align-items: center;
+        "
+      >
+        <ion-icon
+          name="star-outline"
+          style="color: #e0e0e0; font-size: 30px"
+        ></ion-icon>
+        <p
+          style="
+            font-size: 14px;
+            margin: 5px 95px;
+            text-align: center;
+            line-height: 20px;
+          "
+        >
+        {{ 'AUN_NO_HAS_RECIBIDO_VALORACIONES' | translate }}
+        </p>
+      </div>
+
+      <ion-row
+        style="display: flex; align-items: center"
+        *ngIf="reviewsArray.length > 0"
+      >
+        <ion-col>
+          <p style="margin: 0px; font-size: 13px; font-weight: 500">
+            {{ 'FILTRAR_POR' | translate }}
+          </p>
+        </ion-col>
+        <ion-col size="4">
+          <p
+            style="
+              color: #f7293a;
+              font-weight: 700;
+              margin: 0px;
+              font-size: 12px;
+              text-align: right;
+            "
+            (click)="presentActionSheet()"
+          >
+          {{ 'MAS_RECIENTE' | translate }}
+          </p>
+        </ion-col>
+      </ion-row>
+      <ion-row *ngFor="let item of reviewsArray">
+        <ion-col size="2" style="padding: 10px">
+          <img
+            style="border-radius: 100%; display: block"
+            [src]="item.From.image.UrlImage === null || item.From.image.UrlImage === '' ? 'assets/avatarassetsimage.png' : item.From.image.UrlImage"
+          />
+        </ion-col>
+        <ion-col style="color: grey; font-size: 11px">
+          <!--div>Vendió</div-->
+
+          <!--div style="color: black; font-size: 14px; font-weight: 500; margin-top: 1px">Caja Tag Heuer</div-->
+
+          <div style="margin-top: 5px; font-size: 13px; color: black">
+            {{item.Content}}
+          </div>
+          <div style="margin-bottom: 5px; font-size: 10px; font-weight: 500">
+            Por {{item.From.Name}} {{item.From.LastName}}
+          </div>
+        </ion-col>
+        <ion-col
+          size="3"
+          style="display: flex; flex-direction: column; justify-content: center"
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              margin-bottom: 5px;
+              justify-content: flex-end;
+            "
+            class="content-star"
+          >
+            <ion-icon
+              style="display: block; color: #ffc107; font-size: 12px"
+              name="star"
+            ></ion-icon>
+            <p style="margin-right: 0px">
+              {{item.Valoration | number : '1.1-2'}}
+            </p>
+          </div>
+          <div style="color: grey; font-size: 12px; text-align: right">
+            {{item.DateTime | date:'dd MMM, yyyy'}}
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div *ngIf="viewSeg === 'buy'">
+    <div
+      *ngIf="showEmptyPub"
+      style="
+        display: flex;
+        flex-direction: column;
+        margin-top: 16vh;
+        align-items: center;
+      "
+    >
+      <p style="font-size: 14px; text-align: center; padding: 0px 50px">
+        {{ 'AUN_NO_TIENES_PUBLICACIONES_ACTIVAS' | translate }}
+      </p>
+    </div>
+    <ion-grid
+      class="ion-gridanother"
+      style="padding: 0px; margin-top: 5px"
+      id="gridCdk"
+      #gridCdk
+    >
+      <ion-row>
+        <ion-col
+          (click)="openSellerProfileModel(item.Id)"
+          style="font-size: 12px"
+          *ngFor="let item of publiArray;"
+          size="6"
+        >
+          <img
+            [src]="item.UrlPrincipalImage === null || item.UrlPrincipalImage === '' ? 'assets/nodisponible.png' : item.UrlPrincipalImage"
+            class="img-pub"
+          />
+          <ion-row style="min-height: 70px">
+            <ion-col style="padding-bottom: 0px; text-align: left">
+              <span
+                style="
+                  font-size: 13px;
+                  overflow: hidden;
+                  display: -webkit-box;
+                  -webkit-line-clamp: 1;
+                  -webkit-box-orient: vertical;
+                  font-weight: 500;
+                  margin-bottom: 5px;
+                "
+                >{{item.Name}}
+              </span>
+              <p
+                style="color: #4cd080; font-size: 11px; margin: 0px"
+                *ngIf="item.HasFreeShippment"
+              >
+              {{ 'ENVIO_GRATIS' | translate }}
+              </p>
+              <p
+                style="color: #444; font-size: 11px; margin: 0px"
+                *ngIf="item.ShippmentPrice !== null"
+              >
+              {{ 'ENVIO' | translate }}: ${{item.ShippmentPrice | currency:'2':""}}
+              </p>
+              <p
+                style="color: #a5a5a5; font-size: 11px; margin: 3px 0px"
+                *ngIf="item.Condition !== 'Sin especificar' && item.Condition !== ''"
+              >
+                {{item.Condition}}
+              </p>
+              <p
+                style="color: #444; font-size: 11px; margin: 0px"
+                *ngIf="item !== null"
+              >
+                <span *ngIf="item.City !== null"
+                  >{{item.City}}</span
+                ><span *ngIf="item.State !== null"
+                  >, {{item.State}}</span
+                >
+              </p>
+            </ion-col>
+          </ion-row>
+          <ion-row
+            style="
+              display: flex;
+              justify-content: space-between;
+              padding: 0px 5px;
+              align-items: center;
+            "
+          >
+            <div style="color: #6a7586">
+              <span
+                style="
+                  color: #df2e24;
+                  margin-right: 5px;
+                  font-size: 15px;
+                  font-weight: bold;
+                "
+                >${{item.Price | currency:'2':""}}</span
+              >
+              <span style="margin-left: 5px" *ngIf="item.PriceNote"
+                ><s>${{item.PriceNote | currency:'2':""}}</s></span
+              >
+            </div>
+            <p
+              style="
+                color: #6a7586;
+                display: flex;
+                align-items: center;
+                font-size: 10px;
+                margin: 3px 0px;
+              "
+              *ngIf="item.Visits !== null"
+            >
+              <ion-icon name="eye-outline" style="margin-right: 5px"></ion-icon>
+              ({{item.Visits}})
+            </p>
+          </ion-row>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div *ngIf="viewSeg === 'info'">
+    <ion-grid>
+      <ion-row style="font-size: 13px; margin: 15px 0px 0px">
+        <ion-button (click)="changeLocation()" style="width: 100%;">{{ 'CAMBIAR_UBICACION' | translate }}</ion-button>
+        <ion-col size="12">
+          <div #map1 id="map1"></div>
+        </ion-col>
+        <ion-col size="12">
+          <p
+            style="
+              font-size: 18px;
+              font-weight: 500;
+              margin-top: 10px;
+              margin-bottom: 0px;
+            "
+          >
+          {{ 'INFORMACION_DEL_USUARIO' | translate }}
+          </p>
+        </ion-col>
+      </ion-row>
+      <ion-row style="margin-top: 5px">
+        <ion-col
+          size="2"
+          style="display: flex; align-items: center; justify-content: center"
+        >
+          <ion-icon
+            style="color: #9e9e9e; font-size: 25px"
+            name="medal-outline"
+          ></ion-icon>
+        </ion-col>
+        <ion-col size="10">
+          <p
+            style="
+              margin: 0px;
+              color: #9e9e9e;
+              font-size: 12px;
+              font-weight: 500;
+            "
+          >
+          {{ 'NIVEL_DEL_VENDEDOR' | translate }}
+          </p>
+          <p style="margin: 0px; font-size: 14px"><b>{{levelUser}}</b></p>
+        </ion-col>
+      </ion-row>
+      <ion-row style="margin-top: 10px">
+        <ion-col
+          size="2"
+          style="display: flex; align-items: center; justify-content: center"
+        >
+          <ion-icon
+            style="color: #9e9e9e; font-size: 25px"
+            name="person-outline"
+          ></ion-icon>
+        </ion-col>
+        <ion-col size="10">
+          <p
+            style="
+              margin: 0px;
+              color: #9e9e9e;
+              font-size: 12px;
+              font-weight: 500;
+            "
+          >
+          {{ 'MIEMBRO_DESDE' | translate }}
+          </p>
+          <p style="margin: 0px; font-size: 14px; text-transform: capitalize">
+            <b>{{profile.createdAt | date:'MMMM, yyyy': 'es'}}</b>
+          </p>
+        </ion-col>
+      </ion-row>
+      <!--ion-row style="margin-top: 10px">
+        <ion-col
+          size="2"
+          style="display: flex; align-items: center; justify-content: center"
+        >
+          <ion-icon
+            style="color: #9e9e9e; font-size: 25px"
+            name="language-outline"
+          ></ion-icon>
+        </ion-col>
+        <ion-col size="10">
+          <p
+            style="
+              margin: 0px;
+              color: #9e9e9e;
+              font-size: 12px;
+              font-weight: 500;
+            "
+          >
+            Idiomas
+          </p>
+          <p style="margin: 0px; font-size: 14px">
+            <b>{{profile.Lenguages}}</b>
+          </p>
+        </ion-col>
+      </ion-row-->
+      <ion-row style="font-size: 13px; margin: 0px 0px 40px">
+        <ion-col size="12">
+          <p
+            style="
+              font-size: 18px;
+              font-weight: 500;
+              margin-top: 10px;
+              margin-bottom: 5px;
+            "
+          >
+          {{ 'DESCRIPCION' | translate }}
+          </p>
+        </ion-col>
+        <ion-col size="12">
+          <p style="font-size: 13px; margin: 0px">{{profile.Description}}</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

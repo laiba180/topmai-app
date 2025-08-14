@@ -1,0 +1,255 @@
+<ion-header mode="ios">
+  <ion-toolbar>
+    <ion-buttons slot="start" (click)="goBack()">
+      <ion-icon style="font-size: 30px" name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+    <ion-title>Topmai Pay</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="green-card">
+    <div
+      class="right-border"
+      style="margin-top: 10px; margin-bottom: 10px; width: 33%"
+      (click)="gotoTransferencia()"
+    >
+      <div>
+        <img style="width: 30px" src="assets/chat/wallet/transfer.png" />
+      </div>
+      <span style="margin-top: 5px; font-size: 14px; display: inline-block"
+        >{{ 'PAGOS' | translate }}</span
+      >
+    </div>
+
+    <div
+      class="right-border"
+      style="margin-top: 10px; margin-bottom: 10px; width: 33%"
+      (click)="gotoMonedero()"
+    >
+      <div style="margin-top: 21px">
+        <img style="width: 30px" src="assets/chat/wallet/card.png" />
+      </div>
+      <span style="margin-top: 5px; font-size: 14px; display: block"
+        >{{ 'MONEDERO' | translate }}</span
+      >
+      <span
+        style="
+          font-weight: bold;
+          font-size: 15px;
+          margin-top: 3px;
+          display: inline-block;
+        "
+        >${{balance | number : '1.2-2'}}</span
+      >
+    </div>
+
+    <div
+      style="margin-top: 10px; margin-bottom: 10px; width: 33%"
+      (click)="gotoHistory()"
+    >
+      <div>
+        <img style="width: 30px" src="assets/chat/wallet/time.png" />
+      </div>
+      <span style="margin-top: 5px; font-size: 14px; display: inline-block"
+        >{{ 'HISTORIAL' | translate }}</span
+      >
+    </div>
+  </div>
+
+  <div class="content-wallet">
+        <img src="assets/wallet.png" style="height: 150px;">
+    </div>
+
+  <!--div
+    style="
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-top: 20px;
+      font-weight: bold;
+    "
+  >
+    Lista de opciones
+  </div-->
+
+  <!--div style="color:#808080; font-size:15px; display: flex; justify-content: space-around; padding-left: 10px;padding-right: 10px; margin-top: 20px;text-align: center">
+        <div style="width: 25%">
+            <img class="img-card" src="assets/chat/wallet/icons/1.png" />
+            <div>Electricidad</div>
+        </div>
+        <div style="width: 25%">
+            <img class="img-card" src="assets/chat/wallet/icons/2.png" />
+            <div>Internet</div>
+        </div>
+        <div style="width: 25%">
+            <img class="img-card" src="assets/chat/wallet/icons/3.png" />
+            <div>Vales</div>
+        </div>
+        <div style="width: 25%">
+            <img class="img-card" src="assets/chat/wallet/icons/4.png" />
+            <div>Seguros</div>
+        </div>
+    </div-->
+
+  <!--div
+    style="
+      color: #808080;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-around;
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-top: 25px;
+      text-align: center;
+    "
+  >
+    <div style="width: 25%" (click)="goSells(1)">
+      <div class="img-card">
+        <img src="assets/chat/wallet/icons/5.png" />
+      </div>
+
+      <div>Compras</div>
+    </div>
+    <div style="width: 25%" (click)="goSells(2)">
+      <div class="img-card">
+        <ion-icon name="bag-check" color="warning"></ion-icon>
+      </div>
+
+      <div>Ventas</div>
+    </div>
+
+    <div style="width: 25%" (click)="goBuyOffers()">
+      <div class="img-card">
+        <ion-icon name="bag-handle" style="color: #ff5722"></ion-icon>
+      </div>
+
+      <div>Ofertas</div>
+    </div>
+  </div-->
+
+  <!--div
+    style="
+      color: #808080;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-around;
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-top: 25px;
+      text-align: center;
+    "
+  >
+    nooo <div style="width: 25%" (click)="presentModalRet()">
+            <div class="img-card" >
+                <ion-icon name="download-outline" style="color: red;"></ion-icon>
+            </div>
+            
+            <div>Retirar</div>
+        </div>
+
+    <div style="width: 25%" (click)="gotoBankAccount()">
+      <div class="img-card">
+        <ion-icon name="id-card" style="color: #e91e63"></ion-icon>
+      </div>
+
+      <div>Cuentas bancarias</div>
+    </div>
+
+    <div style="width: 25%" (click)="recargar()">
+      <div class="img-card">
+        <ion-icon name="push-outline" style="color: #2196f3"></ion-icon>
+      </div>
+
+      <div>Recargar</div>
+    </div>
+
+    <div style="width: 25%" (click)="goToTransfer()">
+      <div class="img-card">
+        <ion-icon
+          name="swap-horizontal-outline"
+          style="color: #3f51b5"
+        ></ion-icon>
+      </div>
+
+      <div>Transferir</div>
+    </div>
+  </div-->
+
+  <!--div
+    style="
+      color: #808080;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-around;
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-top: 25px;
+      text-align: center;
+    "
+  >
+    no<div style="width: 25%" (click)="goToRequestStore()">
+            <div class="img-card" >
+                <ion-icon name="cash-outline" style="color: #00bcd4;"></ion-icon>
+            </div>
+            
+            <div>Depósitos efectivo</div>
+        </div>
+
+        <div style="width: 25%" (click)="gotoAddcard()">
+            <div class="img-card" >
+                <ion-icon name="card" style="color: #8bc34a;"></ion-icon>
+            </div>
+            
+            <div>Tarjetas</div>
+        </div>
+    no
+    <div style="width: 25%" (click)="presentModalDir()">
+      <div class="img-card">
+        <ion-icon name="location-outline" style="color: #ff5722"></ion-icon>
+      </div>
+
+      <div>Direcciones</div>
+    </div>
+
+    <div style="width: 25%" (click)="goToContacts()">
+      <div class="img-card">
+        <ion-icon name="people" style="color: #2196f3"></ion-icon>
+      </div>
+
+      <div>Contactos</div>
+    </div>
+
+    <div style="width: 25%" (click)="chatSupport()">
+      <div class="img-card">
+        <ion-icon name="headset-outline" style="color: #673ab7"></ion-icon>
+      </div>
+
+      <div>Chat Soporte</div>
+    </div>
+  </div-->
+
+  <!--div style="color:#808080; font-size:13px; display: flex; justify-content: start; padding-left: 25px;padding-right: 10px; margin-top: 25px;text-align: center">
+
+        
+       
+    </div-->
+
+  <!--div style="padding-left: 10px;padding-right: 10px; margin-top: 20px; font-weight: bold;justify-content: space-between; display: flex">
+        <div>Promociones & descuentos</div>
+        <div style="color: #274b35">Ver más</div>
+    </div>
+
+    <swiper-container [pagination]="true">
+        <swiper-slide *ngFor="let item of slidesItems">
+            <ion-grid style="margin-top: 10px; text-align: center; color: #787878; font-size: 12px">
+                <ion-row class="ion-justify-content-around">
+                    <ion-col>
+                        <div>
+                            <img style="width: 95%; margin-bottom: 20px " [src]="item" />
+                        </div>
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+        </swiper-slide>
+    </swiper-container-->
+</ion-content>

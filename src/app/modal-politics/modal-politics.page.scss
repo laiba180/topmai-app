@@ -1,0 +1,63 @@
+/* Estilos existentes */
+.content-frame {
+	height: calc(100% - 55px); /* Ajusta la altura del contenedor para dejar espacio para la barra superior */
+	-webkit-overflow-scrolling: touch;
+	overflow-y: scroll;
+	background-color: #000; /* Fondo negro para igualar el iframe */
+	border-radius: 5px;
+	padding: 10px 16px;
+  }
+  
+  /* Estilo para los ion-labels */
+  ion-label {
+	font-weight: bold;
+	color: #fff; /* Color blanco para igualar el texto del iframe */
+  }
+  
+  /* Nuevos estilos para el texto adicional */
+  .additional-text {
+	padding: 20px; /* Espaciado interno */
+	font-size: 16px; /* Tamaño de fuente para el texto */
+	color: #fff; /* Color blanco para igualar el texto del iframe */
+	background-color: #000; /* Fondo negro para igualar el iframe */
+	text-align: left; /* Alineación del texto */
+  
+	/* Estilo para el encabezado */
+	h3 {
+	  font-size: 18px; /* Tamaño de fuente para el encabezado */
+	  font-weight: bold; /* Peso de la fuente */
+	  margin-top: 20px; /* Margen superior */
+	  margin-bottom: 10px; /* Margen inferior */
+	  color: #4cd080; /* Color para hacer que el título resalte */
+	}
+  
+	/* Estilo para los párrafos */
+	p {
+	  margin: 10px 0; /* Margen superior e inferior */
+	}
+  
+	/* Estilo para las listas */
+	ul {
+	  list-style-type: disc; /* Tipo de lista de discos */
+	  margin: 10px 0 10px 20px; /* Margen superior e inferior, con espacio a la izquierda */
+	  padding: 0;
+  
+	  /* Estilo para los elementos de la lista */
+	  li {
+		margin-bottom: 5px; /* Margen inferior */
+	  }
+	}
+  }
+  
+  /* Adaptación para dispositivos pequeños */
+  @media (max-width: 600px) {
+	.additional-text {
+	  padding: 15px; /* Reducir el padding en dispositivos pequeños */
+	  font-size: 14px; /* Reducir el tamaño de fuente */
+	}
+  
+	.additional-text h3 {
+	  font-size: 16px; /* Reducir el tamaño del encabezado */
+	}
+  }
+  

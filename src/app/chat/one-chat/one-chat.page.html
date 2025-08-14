@@ -1,0 +1,1064 @@
+<ion-header class="ion-no-border color-header">
+  <ion-toolbar color="red" mode="md">
+    <ion-buttons slot="start" (click)="goBack()">
+      <ion-icon style="font-size: 30px; color: white" name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+    <ion-title>
+      <div style="
+          color: white;
+          font-size: 16px;
+          text-transform: capitalize;
+          font-weight: bold;
+          display: flex;
+          align-items: center;
+        ">
+        <img class="user-img1"
+          [src]="usuario2.avatar === null || usuario2.avatar === '' ? 'assets/avatarassetsimage.png' : usuario2.avatar"
+          referrerpolicy="no-referrer" />
+        {{usuario2.name}}
+        <ion-icon *ngIf="hasAutoEnable" name="timer-outline"></ion-icon>
+
+      </div>
+    </ion-title>
+    <!--ion-buttons slot="end" (click)="videocam()">
+      <ion-icon style="color: white; font-size: 25px; margin-left: 10px" name="videocam"></ion-icon>
+    </ion-buttons>
+    <ion-buttons slot="end" (click)="audio()">
+      <ion-icon style="color: white; font-size: 25px; margin-left: 10px" name="phone"></ion-icon>
+    </ion-buttons-->
+
+    <ion-buttons slot="end" (click)="setConfig()">
+      <ion-icon style="color: white; font-size: 25px; margin-left: 10px" name="ellipsis-vertical"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar color="red" *ngIf="showSearch" mode="md">
+    <ion-searchbar mode="ios" style="margin-top: 0" color="light" placeholder="{{ 'BUSCAR_MENSAJE' | translate }}"
+      [(ngModel)]="word" (ionInput)="searchString($event)"></ion-searchbar>
+    <ion-buttons slot="end" style="margin-bottom: 15px">
+      <ion-button fill="clear" class="btn-search" (click)="showSearch=!showSearch;word=''"
+        style="font-size: 13px; color: #fff">
+        {{ 'CANCELAR' | translate }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [style.--background]="showBack">
+  <div class="content-cif">
+    <ion-icon name="lock-closed-outline"></ion-icon> {{ 'MENSAJES_SEGUROS' | translate }}
+  </div>
+  <ion-button (click)="showMore()" fill="block" *ngIf="showMoreMsg" class="more-msg" size="small">
+    {{ 'MENSAJES_ANTERIORES' | translate }}
+  </ion-button>
+  <div class="message-wrap" id="target-elements">
+    <div *ngFor="let msg of msgList" class="message" [class.left]=" msg.FromId === toUser.uid "
+      [class.right]="msg.FromId === usuario.uid"
+      [class.send]=" msg.FromId === usuario.uid &&  msg.MessageName === 'Pago'"
+      [class.received]=" msg.FromId === toUser.uid && msg.MessageName === 'Pago' && msg.msgJSON !== 'undefined' && msg.msgJSON?.type !== 'Transferencia' && msg.msgJSON?.type !== 'Retiro' && msg.msgJSON?.type !== 'Recarga'">
+
+      @if (msg.Status !== 1) {
+      <ng-container *ngIf="msgList | formatDate:msg as formattedDate">
+        <p class="date-info">{{ formattedDate }}</p>
+      </ng-container>
+      }
+
+      <img class="user-img"
+        [src]="msg.UserAvatar === null || msg.UserAvatar === '' ? 'assets/avatarassetsimage.png' : msg.UserAvatar"
+        *ngIf="msg.MessageName !== 'Venta' && msg.MessageName !== 'Oferta' && msg.msgJSON !== 'undefined' "
+        (click)="onImageClick()" />
+
+      <div class="msg-detail"
+        [class.detailPay]="msg.MessageName === 'Pago' && msg.msgJSON !== 'undefined' && msg.msgJSON?.type === 'Transferencia'"
+        *ngIf="msg.MessageName !== 'Venta' && msg.MessageName !== 'Oferta' ">
+        <div class="msg-content" (touchstart)="startPress($event, msg)"
+        (touchend)="cancelPress()"
+        (touchmove)="cancelPress()"
+        (touchcancel)="cancelPress()"
+          [class.contentPay]="msg.MessageName === 'Pago' && msg.msgJSON !== 'undefined' && msg.msgJSON?.type === 'Transferencia'"
+          [ngClass]="{
+            'emoji-only': msg.isEmojiOnly,
+            'contentPayTransparent': msg.MessageName === 'Pago' && msg.msgJSON !== 'undefined' && msg.msgJSON?.type === 'Transferencia' && msg.Clicked === true,
+            'white-background': msg.MessageName === 'Pago' && msg.msgJSON?.type === 'Transferencia' && msg.FromId === '615E64DA-0A96-4C81-886D-025E821BC3E2'
+          }" [ngStyle]="{
+            'padding': (msg.MessageName === 'Imagen' || msg.MessageName === 'Localizacion') ? '4px 4px 1px 4px' : '8px',
+            'padding-top':'0px'
+          }" [ngStyle]="{'justify-content': msg.FromId === usuario.uid ? 'flex-end' : 'flex-start'}">
+
+          <span class="triangle" *ngIf="msg.msgJSON !== 'undefined' && msg.msgJSON?.type !== 'Transferencia'"></span>
+
+
+          <!-- Text -->
+          <div id="JSONContainer" [innerHTML]="msg.Content | highlight: word " class="line-breaker"
+            *ngIf="msg.MessageName === 'Normal'">
+          </div>
+          <div *ngIf="msg.MessageName === 'Archivo'" class="pdf-preview-container">
+            <a [href]="msg.Content" target="_blank" rel="noopener noreferrer">
+              <app-pdf-thumbnail [pdfUrl]="msg.Content"></app-pdf-thumbnail>
+            </a>
+          
+            <div class="file-info">
+              <div class="file-name">{{ getFilename(msg.Content) }}</div>
+              <a [href]="'https://api1.topmai.app/api/image/downloadDocument?path=' + getPath(msg.Content)">
+                <ion-icon name="download-outline" class="download-icon"></ion-icon>
+              </a>
+            </div>
+          </div>
+          
+          
+          
+          
+          
+          
+          <div *ngIf="msg.MessageName === 'Pago' && msg.msgJSON !== 'undefined'  ">
+            <span
+              *ngIf="msg.msgJSON?.type == 'Transferencia' && msg.msgJSON?.type !== 'Retiro' && msg.msgJSON?.type !== 'Recarga' && msg.FromId !== '615E64DA-0A96-4C81-886D-025E821BC3E2'">
+              <!--b
+            style="font-size: 13px; margin: 0px 10px"
+            *ngIf="msg.FromId === usuario.uid"
+            >Transferencia enviada</b
+               >
+              <b
+                style="font-size: 13px; margin: 0px 10px"
+                *ngIf="msg.FromId === toUser.uid"
+                >Transferencia recibida</b
+                  -->
+              <div
+                style="flex: 1; display: flex; flex-direction: column; margin-top: 0.4rem; background-color: transparent; border-radius: 10px;">
+
+                <!-- Primera Fila: Contenido Principal -->
+                <div style="display: flex; align-items: center;">
+
+                  <!-- Primera Columna: Logo -->
+                  <div
+                    style="display: flex; justify-content: center; align-items: center; width: 37px; height: 37px; border-radius: 50%; border: 2px solid; margin-right:0.5rem;"
+                    [ngClass]="{'white-text':true}">
+                    <ion-icon name="logo-usd" style="font-size: 28px;"></ion-icon>
+                  </div>
+
+                  <!-- Segunda Columna: Texto -->
+                  <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <h3 style="margin: 0;" [ngClass]="{'white-text':true}">
+                      <b>${{msg.Content | number : '1.2-2'}}</b>
+                    </h3>
+                    <b style="font-size: 11px; margin: 0px;" [ngClass]="{ 'white-text': true }">
+                      {{ msg.Clicked === null ? 'Ha hecho una transferencia' : 'Aceptada' }}
+                    </b>
+
+                  </div>
+
+                </div>
+
+                <!-- Segunda Fila: Detalle -->
+                <div (click)="goToTransferDetail(msg.msgJSON)"
+                  style="font-size: 10px; margin-top: 10px;  display: flex; justify-content: space-between; align-items: center; background-color: transparent; padding: 0; border-radius: 0 0 10px 10px; cursor: pointer;"
+                  [ngClass]="{'white-text':true}">
+                  <span>Topmai Pay</span>
+                </div>
+
+              </div>
+
+
+
+            </span>
+
+            <span
+              *ngIf="msg.msgJSON?.type === 'Transferencia' && msg.FromId === '615E64DA-0A96-4C81-886D-025E821BC3E2'">
+              <div *ngIf="msg.msgJSON?.from === profileUrl; else receivedTransfer"
+                style="color: #000000;text-align: center; margin-top: 10px;">
+                <b align="center">{{ 'TRANSFERENCIA_ENVIADA' | translate }}</b>
+              </div>
+              <ng-template #receivedTransfer>
+                <div style="color: #000000; text-align: center;margin-top: 10px;">
+                  <b align="center">{{ 'TRANSFERENCIA_RECIBIDA' | translate }}</b>
+                </div>
+              </ng-template>
+
+              <br />
+
+              <h3 align="center" color="primary" style="margin: 10px 0px 25px">
+                <b>{{msg.msgJSON.amount | number : '1.2-2'}} MXN </b>
+              </h3>
+
+              <p class="item-trans">
+                <span style="color: #a5a5a5">{{ 'PAGADO_POR' | translate }}</span>
+                {{msg.msgJSON.from}}
+              </p>
+              <p class="item-trans">
+                <span style="color: #a5a5a5">{{ 'FECHA_DE_CREACION' | translate }}</span>
+                {{msg.msgJSON.date | date:'dd/MM/yyyy hh:mm'}}
+              </p>
+              <p class="item-trans">
+                <span style="color: #a5a5a5">{{ 'FECHA_DE_ACREDITACION' | translate }}</span>
+                {{msg.msgJSON.receiptDate | date:'dd/MM/yyyy hh:mm'}}
+              </p>
+
+              <div (click)="goToTransferDetail(msg.msgJSON)" style="
+                  font-size: 12px;
+                  margin-top: 10px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                ">
+                &nbsp;
+                <ion-icon style="
+                    width: 10%;
+                    font-size: 20px;
+                    display: block;
+                    color: #666;
+                  " name="chevron-forward-outline"></ion-icon>
+              </div>
+            </span>
+
+            <span *ngIf="msg.msgJSON?.type === 'Recarga'">
+              <b>{{ 'RECARGA_APROBADA' | translate }}</b>
+              <br />
+              <br />
+              <h3 align="center">
+                <b>{{msg.msgJSON.amount}} {{msg.msgJSON.currency}} </b>
+              </h3>
+
+              <p>
+                <span style="color: #a5a5a5">{{ 'FECHA_DE_CREACION' | translate }}</span> &nbsp;
+                {{msg.msgJSON.date | date:'dd/MM/yyyy hh:mm'}}
+              </p>
+              <p>
+                <span style="color: #a5a5a5">{{ 'FECHA_DE_ACREDITACION' | translate }}</span> &nbsp;
+                {{msg.msgJSON.receiptDate | date:'dd/MM/yyyy hh:mm'}}
+              </p>
+              <br />
+              <br />
+              <div (click)="goToMovementDetail(msg.msgJSON)" style="
+                  font-size: 12px;
+                  margin-top: 10px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                ">
+                &nbsp;
+                <ion-icon style="
+                    width: 10%;
+                    font-size: 20px;
+                    display: block;
+                    color: #75767763;
+                  " name="chevron-forward-outline"></ion-icon>
+              </div>
+            </span>
+
+            <span *ngIf="msg.msgJSON?.type === 'Retiro'">
+              <b>{{ 'RETIRO_APROBADO' | translate }}</b>
+              <br />
+              <br />
+              <h3 align="center">
+                <b>{{msg.msgJSON.amount}} {{msg.msgJSON.currency}} </b>
+              </h3>
+
+              <p>
+                <span style="color: #a5a5a5">Fecha de creación</span> &nbsp;
+                {{msg.msgJSON.date | date:'dd/MM/yyyy hh:mm'}}
+              </p>
+              <p>
+                <span style="color: #a5a5a5">Fecha de acreditación</span> &nbsp;
+                {{msg.msgJSON.receiptDate | date:'dd/MM/yyyy hh:mm'}}
+              </p>
+              <br />
+              <br />
+
+              <div (click)="goToMovementDetail(msg.msgJSON)" style="
+                  font-size: 12px;
+                  margin-top: 10px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                ">
+                &nbsp;
+                <ion-icon style="
+                    width: 10%;
+                    font-size: 20px;
+                    display: block;
+                    color: #75767763;
+                  " name="chevron-forward-outline"></ion-icon>
+              </div>
+            </span>
+          </div>
+
+          <!-- Image -->
+          @if (msg.MessageName === 'Imagen') {
+          <img class="line-breaker img-msg" [src]="msg.Content" (click)="zoomImage(msg.Content)" />
+          }
+
+          <!-- Audio -->
+          @if (msg.MessageName === 'Audio') {
+            <app-audio-player
+              [audioUrl]="msg.Content"
+              (playStart)="onAudioPlayStart(msg.id)"
+            ></app-audio-player>
+          }
+
+          <!-- Location -->
+          <iframe *ngIf="msg.MessageName === 'Localizacion'" height="160px" width="160px" [src]="msg.Content"
+            name="iframe_a" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+
+          <!-- Time Send -->
+          @if (msg.FromId === usuario.uid) {
+          <div class="container-loading">
+            <span class="hour-chat"> {{msg.CreatedAt | date: 'h:mm a' }}</span>
+            @if (msg.statusend === 2) {
+            <ion-icon name="checkmark-done-outline"></ion-icon>
+            } @else {
+            <ion-spinner name="lines"></ion-spinner>
+            }
+          </div>
+          }
+          <!-- Time Received -->
+          @if (msg.FromId !== usuario.uid) {
+          <div class="hour-chat-container">
+            <span class="hour-chat">{{ msg.CreatedAt | date: 'h:mm a' }}</span>
+          </div>
+          }
+
+
+        </div>
+      </div>
+
+      <div class="msg-detail1" *ngIf="msg.MessageName === 'Venta'">
+        <div class="msg-content" style="width: 250px" (click)="gotoPublication(msg)">
+          <div *ngIf="msg.MessageName === 'Venta' && msg.publication">
+            <img class="imgPublic" [src]="msg.publication.urlPrincipalImage" />
+            <span style="
+                color: #df2e24;
+                float: right;
+                font-size: 16px;
+                font-weight: bold;
+              ">${{msg.publication.price}} MXN</span>
+            <span style="
+                font-size: 13px;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                -webkit-box-orient: vertical;
+                font-weight: 500;
+                margin-bottom: 5px;
+                width: 200px;
+              ">{{msg.publication.name}}
+            </span>
+            <p style="color: #4cd080; font-size: 11px; margin: 0px" *ngIf="msg.publication.hasFreeShippment">
+              {{ 'ENVIO_GRATIS' | translate }}
+            </p>
+            <p style="color: #444; font-size: 11px; margin: 0px" *ngIf="msg.publication.shippmentPrice !== null">
+              {{ 'ENVIO' | translate }}: ${{msg.publication.shippmentPrice}} MXN
+            </p>
+            <p style="color: #a5a5a5; font-size: 11px; margin: 3px 0px"
+              *ngIf="msg.publication.condition !== 'Sin especificar' && msg.publication.condition !== ''">
+              {{msg.publication.condition}}
+            </p>
+            <p style="
+                color: rgb(52 52 52);
+                font-size: 14px;
+                margin: 10px 0px 5px;
+                background-color: rgb(250 250 250);
+                padding: 10px;
+              ">
+              {{ 'HOLA_PUBLICACION' | translate }}
+              <strong>{{msg.publication.name}}</strong>
+            </p>
+            <!--div *ngIf="usuario.uid == msg.publication.publisherId">            
+                            <ion-button (click)="openProfileModal()" size="small" style="display: block;width: 95%;margin: auto;--border-radius: 20px;margin-top: 15px;--background: #4cd080;font-weight: bold;min-height: 30px;">Aceptar</ion-button>
+                            <ion-button (click)="openProfileModal()" size="small" style="display: block;width: 95%;margin: auto;--border-radius: 20px;margin-top: 15px;--background: #eee;margin-bottom: 10px;color: #212121;min-height: 30px;">Rechazar</ion-button>
+                        </div-->
+          </div>
+        </div>
+      </div>
+
+      <div class="msg-detail1" *ngIf="msg.MessageName === 'Oferta'">
+        <div class="msg-content" style="width: 260px">
+
+          <div *ngIf="!msg.sellRequest.publication">
+            <p><strong>{{ 'PUBLICACION_ELIMINADA' | translate }}</strong></p>
+          </div>
+
+          <div *ngIf="msg.sellRequest.publication">
+            <img class="imgPublic" [src]="msg.sellRequest.publication.UrlPrincipalImage" />
+            <span style="
+                color: #df2e24;
+                float: right;
+                font-size: 16px;
+                font-weight: bold;
+              ">${{msg.sellRequest.publication.Price}} MXN</span>
+            <p>{{ 'OFERTA' | translate }}</p>
+            <span style="
+                font-size: 13px;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                -webkit-box-orient: vertical;
+                font-weight: 500;
+                margin-bottom: 5px;
+                width: 200px;
+              ">{{msg.sellRequest.publication.Name}}
+            </span>
+            <p style="color: #4cd080; font-size: 11px; margin: 0px"
+              *ngIf="msg.sellRequest.publication.HasFreeShippment">
+              {{ 'ENVIO_GRATIS' | translate }}
+            </p>
+            <p style="color: #444; font-size: 11px; margin: 0px"
+              *ngIf="msg.sellRequest.publication.ShippmentPrice !== null">
+              {{ 'ENVIO' | translate }}: ${{msg.sellRequest.publication.ShippmentPrice}} MXN
+            </p>
+            <p style="color: #a5a5a5; font-size: 11px; margin: 3px 0px"
+              *ngIf="msg.sellRequest.publication.Condition !== 'Sin especificar' && msg.sellRequest.publication.condition !== ''">
+              {{msg.sellRequest.publication.Condition}}
+            </p>
+            <p style="
+                color: rgb(52 52 52);
+                font-size: 14px;
+                margin: 10px 0px 5px;
+                background-color: rgb(250 250 250);
+                padding: 10px;
+              ">
+              {{ 'NUEVA_OFERTA_POR' | translate }}
+              <strong>{{msg.sellRequest.publication.Name}}</strong> <br /><br />
+              <span style="font-size: 12px"><ion-icon name="bag" style="font-size: 10px; margin-right: 5px"></ion-icon>
+                {{ 'CANTIDAD_' | translate }}: {{msg.sellRequest.Amount}}</span>
+              <br />
+              <span style="font-size: 12px"><ion-icon name="logo-usd"
+                  style="font-size: 11px; margin-right: 5px"></ion-icon>
+                {{ 'OFERTA' | translate }}: ${{msg.sellRequest.Total}}</span>
+            </p>
+            <div
+              *ngIf="usuario.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.status.Name === 'Pendiente'">
+              <ion-button (click)="acceptOffer(msg.sellRequest,msg)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  --background: #4cd080;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'ACEPTAR' | translate }}</ion-button>
+              <ion-button (click)="declineSellOffer(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  --background: #eee;
+                  margin-bottom: 10px;
+                  color: #212121;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'RECHAZAR' | translate }}</ion-button>
+              <div *ngIf="!countdowns[msg.sellRequest.Id]?.expired" class="countdown-container">
+                <div class="countdown-column">
+                  <span class="title">{{ 'DIAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.days }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'HORAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.hours }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'MINUTOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.minutes }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'SEGUNDOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.seconds }}</span>
+                </div>
+              </div>
+              <div *ngIf="countdowns[msg.sellRequest.Id]?.expired" class="expired-message">
+                {{ 'OFERTA_EXPIRADA' | translate }}
+              </div>
+              <div *ngIf="msg.sellRequest.status.Name== 'Rechazada'">
+                {{ 'OFERTA_CANCELADA' | translate }}
+              </div>
+            </div>
+            <div
+              *ngIf="toUser.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.status.Name === 'Pendiente'">
+              <p style="
+                  padding: 10px;
+                  font-size: 14px;
+                  color: rgb(62, 62, 62);
+                  font-weight: bold;
+                  display: flex;
+                ">
+                <ion-icon name="time-outline" style="font-size: 30px; margin-right: 10px"></ion-icon>
+                {{ 'ESPERA_VENDEDOR' | translate }}
+              </p>
+              <br>
+              <div *ngIf="!countdowns[msg.sellRequest.Id]?.expired" class="countdown-container">
+                <div class="countdown-column">
+                  <span class="title">{{ 'DIAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.days }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'HORAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.hours }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'MINUTOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.minutes }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'SEGUNDOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.seconds }}</span>
+                </div>
+              </div>
+              <div *ngIf="countdowns[msg.sellRequest.Id]?.expired" class="expired-message">
+                {{ 'OFERTA_EXPIRADA' | translate }}
+              </div>
+              <div *ngIf="msg.sellRequest.status.Name== 'Rechazada'">
+                {{ 'OFERTA_CANCELADA' | translate }}
+              </div>
+            </div>
+            <div
+              *ngIf="usuario.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.status.Name === 'Aceptada'">
+              <p style="
+                  padding: 10px;
+                  font-size: 14px;
+                  color: rgb(62, 62, 62);
+                  font-weight: bold;
+                  display: flex;
+                ">
+                <ion-icon name="time-outline" style="font-size: 30px; margin-right: 10px"></ion-icon>
+                {{ 'ESPERA_CLIENTE_PAGO' | translate }}
+              </p>
+              <span style="display: block; text-align: center; font-weight: bold;">Oferta expira en</span>
+              <div *ngIf="!countdowns[msg.sellRequest.Id]?.expired" class="countdown-container">
+                <div class="countdown-column">
+                  <span class="title">{{ 'DIAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.days }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'HORAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.hours }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'MINUTOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.minutes }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'SEGUNDOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.seconds }}</span>
+                </div>
+              </div>
+              <div *ngIf="countdowns[msg.sellRequest.Id]?.expired" class="expired-message">
+                {{ 'OFERTA_EXPIRADA' | translate }}
+              </div>
+              <div *ngIf="msg.sellRequest.status.Name== 'Rechazada'">
+                {{ 'OFERTA_CANCELADA' | translate }}
+              </div>
+            </div>
+            <ion-button *ngIf="msg.sellRequest.sell !== null" (click)="goDetail(msg.sellRequest)" size="small"
+              fill="outline" style="
+                display: block;
+                width: 95%;
+                margin: auto;
+                --border-radius: 20px;
+                margin-top: 20px;
+                margin-bottom: 15px;
+                font-weight: bold;
+                min-height: 35px;
+                font-size: 14px;
+                --border-color: #4cd080;
+                color: #4cd080;
+              ">{{ 'VER_PEDIDO' | translate }}
+            </ion-button>
+
+            <div
+              *ngIf="msg.sellRequest.sell !== null && msg.sellRequest.sell.status.Name === 'Enviada' && msg.sellRequest.WithShippment">
+              <ion-button (click)="getTracking(msg.sellRequest)" size="small" fill="outline" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 20px;
+                  margin-bottom: 15px;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'RASTREAR_PEDIDO' | translate }}
+              </ion-button>
+            </div>
+
+            <div
+              *ngIf="msg.sellRequest.sell !== null && msg.sellRequest.sell.status.Name === 'Recibida' && msg.sellRequest.Calificate === false && msg.sellRequest.sell.Devolution === null">
+              <ion-button (click)="calificationUser(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  margin-bottom: 10px;
+                  --background: #4cd080;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'CALIFICAR_' | translate }}</ion-button>
+            </div>
+
+            <div
+              *ngIf="msg.sellRequest.sell !== null && usuario.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.sell.status.Name === 'Enviada'">
+              <p style="
+                  padding: 10px;
+                  font-size: 14px;
+                  color: rgb(62, 62, 62);
+                  font-weight: bold;
+                  display: flex;
+                ">
+                <ion-icon name="time-outline" style="font-size: 30px; margin-right: 10px"></ion-icon>
+                {{ 'ESPERA_CLIENTE_RECIBIDO' | translate }}
+              </p>
+            </div>
+
+            <div
+              *ngIf="msg.sellRequest.sell !== null && msg.sellRequest.sell.Devolution !== null && usuario.uid === msg.sellRequest.sell.Devolution[0].CreatedById && msg.sellRequest.sell.Devolution[0]?.Status?.Name === 'En disputa'">
+              <p style="
+                  padding: 10px;
+                  font-size: 14px;
+                  color: red;
+                  font-weight: bold;
+                  display: flex;
+                ">
+                <ion-icon name="time-outline" style="font-size: 30px; margin-right: 10px"></ion-icon>
+                {{ 'ESPERA_DEVOLUCION' | translate }}
+              </p>
+            </div>
+
+            <div
+              *ngIf="msg.sellRequest.sell !== null && msg.sellRequest.sell.Devolution !== null && usuario.uid === msg.sellRequest.sell.Devolution.CreatedById && (msg.sellRequest.sell.Devolution[0]?.Status?.Name === 'En disputa' || msg.sellRequest.sell.Devolution[0]?.Status?.Name === 'Pendiente')">
+              <ion-button (click)="cancelDev(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  margin-bottom: 10px;
+                  --background: #4cd080;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'CANCELAR_DEVOLUCION' | translate }}</ion-button>
+            </div>
+
+            <div *ngIf="msg.sellRequest.sell !== null && msg.sellRequest.sell.Devolution !== null && msg.sellRequest.sell.Devolution.length > 0 
+              && msg.sellRequest.sell.Devolution[0]?.Status?.Name === 'Pendiente'">
+              <p style="
+                  padding: 10px;
+                  font-size: 14px;
+                  color: #fff;
+                  background-color: #ffb300;
+                  border-radius: 5px;
+                  font-weight: bold;
+                  display: flex;
+                ">
+                <ion-icon name="time-outline" style="font-size: 45px; margin-right: 10px"></ion-icon>
+                {{ 'SOLICITUD_DEVOLUCION_REVISION' | translate }}
+              </p>
+            </div>
+
+            <div
+              *ngIf="msg.sellRequest.sell !== null && msg.sellRequest.sell.Devolution !== null && msg.sellRequest.sell.Devolution[0]?.Status?.Name === 'Aceptada'">
+              <p style="
+                  padding: 10px;
+                  font-size: 14px;
+                  color: #fff;
+                  background-color: #4cd080;
+                  border-radius: 5px;
+                  font-weight: bold;
+                  display: flex;
+                ">
+                <ion-icon name="time-outline" style="font-size: 45px; margin-right: 10px"></ion-icon>
+                {{ 'SOLICITUD_DEVOLUCION_ACEPTADA' | translate }}
+              </p>
+            </div>
+
+            <div
+              *ngIf="toUser.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.status.Name === 'Aceptada'">
+              <span style="display: block; text-align: center; font-weight: bold;">{{ 'OFERTA_EXPIRA_EN' | translate
+                }}</span>
+
+              <div *ngIf="!countdowns[msg.sellRequest.Id]?.expired" class="countdown-container">
+                <div class="countdown-column">
+                  <span class="title">{{ 'DIAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.days }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'HORAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.hours }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'MINUTOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.minutes }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'SEGUNDOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.seconds }}</span>
+                </div>
+              </div>
+              <div *ngIf="countdowns[msg.sellRequest.Id]?.expired" class="expired-message">
+                {{ 'OFERTA_EXPIRADA' | translate }}
+              </div>
+              <div *ngIf="msg.sellRequest.status.Name== 'Rechazada'">
+                {{ 'OFERTA_CANCELADA' | translate }}
+              </div>
+              <ion-button (click)="confirmOffer(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  --background: #4cd080;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'CONFIRMAR' | translate }}</ion-button>
+              <ion-button (click)="declineSellOffer(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  --background: #eee;
+                  margin-bottom: 10px;
+                  color: #212121;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'RECHAZAR' | translate }}</ion-button>
+
+            </div>
+            <div
+              *ngIf="usuario.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.status.Name === 'Confirmada' && msg.sellRequest.WithShippment && msg.sellRequest.sell.status.Name === 'Aceptada' && msg.sellRequest.sell.Devolution === null">
+              <ion-button (click)="sendOrder(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  margin-bottom: 10px;
+                  --background: #4cd080;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'MARCAR_COMO_ENVIADO' | translate }}</ion-button>
+              <span style="display: block; text-align: center; font-weight: bold;">{{ 'MARCAR_ENVIADO_CODIGO' |
+                translate }}</span>
+
+              <div *ngIf="!countdowns[msg.sellRequest.Id]?.expired" class="countdown-container">
+                <div class="countdown-column">
+                  <span class="title">{{ 'DIAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.days }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'HORAS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.hours }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'MINUTOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.minutes }}</span>
+                </div>
+                <div class="countdown-column">
+                  <span class="title">{{ 'SEGUNDOS' | translate }}</span>
+                  <span>{{ countdowns[msg.sellRequest.Id]?.seconds }}</span>
+                </div>
+              </div>
+              <div *ngIf="countdowns[msg.sellRequest.Id]?.expired" class="expired-message">
+                {{ 'VENTA_CANCELADA' | translate }}
+              </div>
+            </div>
+
+            <div
+              *ngIf="toUser.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.sell !== null && msg.sellRequest.sell.status.Name === 'Enviada' && msg.sellRequest.sell.Devolution === null">
+              <p class="text-rec">
+                {{ 'RECIBISTE_PEDIDO' | translate }}
+              </p>
+              <ion-button (click)="receivedOrder(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  margin-bottom: 10px;
+                  --background: #4cd080;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'SI_RECIBIDO' | translate }}
+              </ion-button>
+            </div>
+
+            <div
+              *ngIf="usuario.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.status.Name === 'Confirmada' && !msg.sellRequest.WithShippment && msg.sellRequest.sell.status.Name === 'Aceptada' && msg.sellRequest.sell.Devolution === null">
+
+
+              <ion-button (click)="sendOrderPerson(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  margin-bottom: 10px;
+                  --background: #4cd080;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'MARCAR_COMO_ENTREGADO' | translate }}</ion-button>
+            </div>
+
+            <div
+              *ngIf="toUser.uid === msg.sellRequest.publication.PublisherId && msg.sellRequest.sell !== null && msg.sellRequest.sell.Devolution === null && msg.sellRequest.WithShippment">
+              <ion-button (click)="devOrder(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  margin-bottom: 10px;
+                  --background: #eee;
+                  color: #212121;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'SOLICITAR_DEVOLUCION' | translate }}
+              </ion-button>
+            </div>
+
+            <div
+              *ngIf="msg.sellRequest.sell !== null && msg.sellRequest.sell.Devolution !== null && usuario.uid !== msg.sellRequest.sell.Devolution[0].CreatedById && msg.sellRequest.sell.Devolution[0]?.Status?.Name === 'En disputa'">
+              <p class="text-rec" style="color: #df2e24">
+                {{ 'SOLICITUD_DEVOLUCION_CONTRAPARTE' | translate }}
+              </p>
+
+              <ion-button (click)="acceptDevolution(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  --background: #4cd080;
+                  font-weight: bold;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'ACEPTAR' | translate }}</ion-button>
+              <ion-button (click)="declineDevolution(msg.sellRequest)" size="small" style="
+                  display: block;
+                  width: 95%;
+                  margin: auto;
+                  --border-radius: 20px;
+                  margin-top: 15px;
+                  --background: #eee;
+                  margin-bottom: 10px;
+                  color: #212121;
+                  min-height: 35px;
+                  font-size: 14px;
+                ">{{ 'RECHAZAR' | translate }}</ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer id="insetBottomChat">
+  <ion-toolbar class="search-bar" no-border-top style="--min-height: 40px" *ngIf="showSearch">
+    <ion-buttons slot="start">
+      <ion-button fill="clear" class="btn-search" (click)="showCurrentMark('prev')">
+        <ion-icon name="chevron-up-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" (click)="showCurrentMark('next')">
+        <ion-icon name="chevron-down-outline"></ion-icon>
+      </ion-button>
+
+    </ion-buttons>
+    <ion-title style="font-size: 13px"
+      [style.visibility]="markResults.length === 0 ? 'hidden' : 'visible'">{{currMarkIndx2}} de {{markResults.length}}
+      resultados</ion-title>
+    <ion-title style="font-size: 13px" [style.visibility]="markResults.length > 0 ? 'hidden' : 'visible'">{{
+      'NO_RESULTADOS' | translate }}</ion-title>
+  </ion-toolbar>
+
+  <ion-grid *ngIf="!showSearch">
+    <ion-row class="footer-row">
+      @if (isRecording) {
+        <ion-col size="2" class="icon-mic-container">
+          <div
+            class="mic-animation-wrapper"
+            [class.mic-up]="showMicAnimation"
+            [class.mic-flip]="flipMic"
+            [class.mic-down]="micToTrash"
+          >
+            <ion-icon name="mic" color="danger"></ion-icon>
+          </div>
+          <ion-icon
+            name="trash-outline"
+            class="trash-icon"
+            [class.show-trash]="showTrashIcon"
+          ></ion-icon>
+        </ion-col>
+        <ion-col size="4">
+          {{durationDisplay}}
+        </ion-col>
+        <ion-col class="text-cancel-container">
+          <ion-label
+            class="text-cancel text-cancel-slide"
+            [class.hidden]="hideCancelText"
+            [style.transform]="'translateX(' + currentTranslateX + 'px)'"
+          >
+            desliza para cancelar <
+          </ion-label>
+        </ion-col>
+      } @else { 
+        <ion-col size="2" class="icon-footer-bar">
+          <ion-icon (click)="mostrar = !mostrar; mostrarr = false" style="display: block; color: #444"
+            name="happy-outline"></ion-icon>
+        </ion-col>
+
+        <ion-col>
+          <div class="chat-input" contenteditable="true" (input)="onEditorInput($event)" (keyup.enter)="sendMessage()"
+            (focusin)="onFocus()" #editorDiv>
+          </div>
+        </ion-col> 
+
+        <ion-col size="2" class="icon-footer-bar">
+          <ion-icon (click)="mostrarr = !mostrarr; mostrar = false" style="display: block; color: #444"
+            name="add-circle-outline"></ion-icon>
+          <input (change)="takePicture($event)" class="input-file" type="file" id="input" />
+        </ion-col>
+      }
+
+      <ion-col class="ion-no-padding" size="auto">
+      <button
+  type="button"
+  class="icon-footer-bar icon-mic-button"
+  [class.active-mic]="isButtonActive"
+  expand="block"
+  fill="clear"
+  #micButton
+  id="micButton">
+  <ion-icon style="display: block; color: #444" name="mic"></ion-icon>
+</button>
+      </ion-col>
+    
+
+      <ion-col size="2" *ngIf="editorMsg.length > 0" class="icon-footer-bar" (click)="sendMessage()">
+        <ion-icon style="display: block; color: #444" name="send-outline"></ion-icon>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+
+  <div *ngIf="mostrar">
+ <!-- Selector de pestañas -->
+  <ion-segment [(ngModel)]="modoActual" value="emojis">
+    <ion-segment-button value="emojis">
+      <ion-label>Emojis</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="gifs">
+      <ion-label>GIFs</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+  <ion-content pager="false" style="height: 250px;text-align: center;" *ngIf="modoActual === 'emojis'">
+
+    <emoji-mart [custom]="customEmojis" [include]="['custom']" (emojiSelect)="addEmoji($event)" [enableSearch]="false"
+      [showPreview]="false" [style]="{ width: '100%'}"></emoji-mart>
+
+  </ion-content>
+   <!-- GIFs -->
+  <ion-content pager="false" style="height: 250px; text-align: center;" *ngIf="modoActual === 'gifs'">
+    <ion-searchbar placeholder="Buscar gifs" (ionInput)="buscarGif($event)"></ion-searchbar>
+    <ion-grid style="--ion-grid-columns: 10; padding: 0px; margin-top: 10px; width: 100%;">
+      <ion-row>
+        <ion-col 
+          style="font-size: 12px" 
+          size="5" 
+          *ngFor="let gif of gifs" 
+          (click)="sendGif(gif.media[0].gif.url)">
+          <img class="img-gif" [src]="gif.media[0].gif.url" />
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-content>
+  </div>
+
+  <swiper-container [pagination]-[enabled]="false" *ngIf="mostrarr && !mostrar">
+    <swiper-slide>
+      <ion-grid style="margin-bottom: 20px">
+        <ion-row style="text-align: center; font-size: 12px">
+          <ion-col size="5" style="padding: 20px 20px 0px" (click)="takeCamera()">
+            <label for="input">
+              <img style="width: 40px" src="assets/chat/one-chat/1.png" />
+              {{ 'CAMARA' | translate }}
+            </label>
+          </ion-col>
+
+          <!--ion-col size="5" style="padding: 20px 20px 0px">
+                        <img style="width: 40px;" src="assets/chat/one-chat/2.png" /> Contacto
+                    </ion-col-->
+
+          <ion-col size="5" style="padding: 20px 20px 0px" (click)="takePhoto()">
+            <img style="margin-bottom: 3px; width: 40px" src="assets/chat/one-chat/6.png" />
+            {{ 'FOTOS' | translate }}
+          </ion-col>
+
+          <!--ion-col size="5" style="padding: 20px 20px 0px" (click)="transfer()">
+            <img style="width: 40px" src="assets/chat/one-chat/8.png" />
+            Transferir
+          </ion-col-->
+
+          <ion-col size="5" style="padding: 20px 20px 0px" (click)="presentLocation()">
+            <img style="width: 40px" src="assets/chat/one-chat/5.png" />
+            {{ 'LOCACION' | translate }}
+          </ion-col>
+
+          <ion-col size="5" style="padding: 20px 20px 0px" (click)="transfer()">
+            <img style="margin-bottom: 3px;width: 40px;" src="assets/chat/one-chat/8.png" /> {{ 'TRANSFERIR' | translate
+            }}
+          </ion-col> 
+          <!--ion-col size="5" style="padding: 20px 20px 0px" (click)="goToPage('chat/resolve-center')">
+                        <img style="margin-bottom: 3px;width: 40px;" src="assets/chat/one-chat/4.png" /> Archivos
+                    </ion-col-->
+        </ion-row>
+        <ion-row style="text-align:center; font-size:12px">
+          <ion-col size="5" style="padding: 20px 20px 0px" (click)="fileInput.click()">
+            <input type="file" (change)="onFileSelected($event)" accept=".pdf" style="display: none;" #fileInput />
+            <img style="margin-bottom: 3px;width: 40px;" src="assets/chat/one-chat/4.png" />
+            Archivos
+          </ion-col>
+
+          <!--ion-col size="5" style="padding: 20px 20px 0px">
+                        <img style="margin-bottom: 3px;width: 40px;" src="assets/chat/one-chat/6.png" /> Audio
+                    </ion-col>
+          <ion-col size="5" style="padding: 20px 20px 0px">
+                        <img style="margin-bottom: 3px;width: 40px;" src="assets/chat/one-chat/7.png" /> Audio
+                    </ion-col>
+                    <ion-col size="5" style="padding: 20px 20px 0px">
+                        <img style="margin-bottom: 3px;width: 40px;" src="assets/chat/one-chat/9.png" /> Regalo
+                    </ion-col-->
+
+        </ion-row>
+      </ion-grid>
+    </swiper-slide>
+    <!--swiper-slide>
+      <ion-content pager="false" style="height: 250px;text-align: center;" >  
+        <emoji-mart set="google" [darkMode]="false" 
+        [i18n]="{ search: 'Buscar', categories: { search: 'Resultado de búsqueda', recent: 'Recientes', people: 'Emoticones y personas', nature: 'Animales y Naturaleza', foods: 'Comida y bebida', activity: 'Actividad', places: 'Viajes y lugares', objects: 'Objetos', symbols: 'Símbolos', flags: 'Banderas'}}"
+        (emojiClick)="handleSelection($event)"></emoji-mart>
+    </ion-content>
+    </swiper-slide-->
+    <!--swiper-slide>
+      <ion-grid style="margin-top: 3px">
+        <ion-row>
+          <ion-col size="5" style="padding: 10px 10px 0px">
+            <img
+              style="margin-bottom: 3px; width: 40px"
+              src="assets/chat/one-chat/1x/ofertar.png"
+            />ofertar
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </swiper-slide-->
+  </swiper-container>
+</ion-footer>

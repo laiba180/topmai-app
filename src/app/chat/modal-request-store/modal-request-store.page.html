@@ -1,0 +1,19 @@
+<ion-header mode='ios'>
+  <ion-toolbar>
+      <ion-buttons slot="end" (click)="dismiss()">
+          <ion-icon name="close" style="font-size: 30px; color: #000"></ion-icon>
+      </ion-buttons>
+      <ion-title>Depósito Efectivo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div *ngIf="data" class="content-barcode">
+    <p class="item-price">${{data.amount | number : '1.2-2'}}</p>
+    <p class="item-text">Escanee el código de barra en una tienda Walmart para acreditar el pago</p>
+    <img [src]="data.barCodeUrl" alt="barcode">
+    <p>{{data.reference}}</p>
+  </div>
+
+</ion-content>

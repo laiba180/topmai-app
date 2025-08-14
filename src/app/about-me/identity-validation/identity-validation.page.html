@@ -1,0 +1,121 @@
+<ion-header [translucent]="true" mode="ios">
+  <ion-toolbar class="color-header">
+    <ion-buttons slot="start">
+      <ion-icon
+        (click)="goBack()"
+        slot="start"
+        name="chevron-back-outline"
+        style="font-size: 30px; color: black"
+        class="iconBack"
+      ></ion-icon>
+    </ion-buttons>
+    <ion-title style="color: black; font-size: 15px; padding-inline: 80px"
+      >Validación de identidad</ion-title
+    >
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div style="height: 8px; background: #efeeee"></div>
+  <ion-label
+    style="
+      padding: 0px 15px;
+      width: 100%;
+      margin: 15px 0px 0px;
+      font-size: 13px;
+      color: rgb(53, 53, 53);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    "
+    ><span class="badge-title">1</span> Añade imagenes para validar tu
+    identidad</ion-label
+  >
+  <ion-grid style="margin-top: 5px">
+    <ion-row>
+      <ion-col
+        size="5.5"
+        style="
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 80px;
+          flex-direction: column;
+          padding-top: 0px;
+          padding-bottom: 0px;
+        "
+        *ngFor="let n of num"
+      >
+        <div
+          *ngIf="n.select === false"
+          style="width: 100%"
+          (click)="presentActionSheetPhoto($event, n.index)"
+        >
+          <ion-icon name="image-outline" class="img-photos" size="large">
+          </ion-icon>
+          <input
+            (change)="takePicture($event,n.index)"
+            id="filesx"
+            name="filesx[]"
+            accept=".png,.jpg,.jpeg"
+            multiple
+            class="input"
+            type="file"
+            style="display: block"
+          />
+        </div>
+        <div
+          *ngIf="n.select === true"
+          style="width: 100%"
+          (click)="presentActionSheet(n.index)"
+        >
+          <ion-icon name="close-circle" class="icon-delete"></ion-icon>
+          <img
+            [src]="photos[n.index]"
+            [style.height]="isChecked ? '80%' : '60px'"
+            style="width: 100%; object-fit: cover; border-radius: 5px"
+          />
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-card color="light">
+    <ion-card-content>
+      Añade hasta 4 imagenes donde podamos validar tu identidad, ya sea foto de
+      pasaporte, documento nacional de identidad, carnet de conducir, etc. Donde
+      se vea claramente nombre, apellido e imagen de perfil
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 
+  <ion-item>
+    <ion-label position="floating" type="text" >Hashtags</ion-label>
+    <ion-input [(ngModel)]="hashtags" name="hashtags" placeholder="#hashtags" required></ion-input>
+  </ion-item>
+  -->
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <div style="height: 8px; background: #efeeee"></div>
+  <ion-label
+    style="
+      padding: 0px 15px;
+      width: 100%;
+      margin: 15px 0px 10px;
+      font-size: 13px;
+      color: rgb(53, 53, 53);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    "
+    [style.visibility]="showstatus ? 'hidden' : 'visible'"
+    ><span class="badge-title">2</span> Revisa las imagenes y envia la solicitud
+  </ion-label>
+
+  <ion-button (click)="submit()" class="submitButton" expand="block">
+    <span *ngIf="id === null"> Enviar solicitud</span>
+    <span *ngIf="id !== null"> Actualizar solicitud</span>
+  </ion-button>
+</ion-content>

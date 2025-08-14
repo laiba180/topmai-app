@@ -1,0 +1,23 @@
+<ion-content>
+	<ion-item lines="none" id="canceltopProduct">
+		<ion-label>
+			<p class="title-text">Tracking de envío</p>
+		</ion-label>
+		<ion-icon name="close" slot="end" (click)="dismiss()" style="font-size: 30px; color: #000"></ion-icon>
+	</ion-item>
+	<p style="padding: 10px 20px;font-size: 14px;text-align: center;">Ingresa el tracking de envío para que el cliente pueda hacer seguimiento de su pedido:</p>
+	<ion-item lines="none">
+		<ion-input [(ngModel)]="tracking" type="text" class="pin-input"></ion-input>
+	</ion-item>
+	<ion-item lines="none">
+        <ion-label>Selecciona el courier</ion-label>
+        <ion-select [(ngModel)]="selectedOption"  >
+            <ion-select-option *ngFor="let option of trackingOptions" [value]="option.courier_code">
+                {{ option.courier_name }}
+            </ion-select-option>
+        </ion-select>
+    </ion-item>
+	<div style="margin-top: 10px;padding-left: 10px; padding-right: 10px;">
+	    <ion-button mode='ios' style="--background: #35CA75;--border-radius: 20px;" expand="block" (click)="editSell()">Confirmar</ion-button>
+	</div>
+</ion-content>

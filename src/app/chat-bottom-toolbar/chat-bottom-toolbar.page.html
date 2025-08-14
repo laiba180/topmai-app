@@ -1,0 +1,30 @@
+<ion-tabs>
+    <ion-tab-bar slot="bottom" *ngIf="showTabs">
+        <ion-tab-button tab="contact-list">
+            <ion-icon style="font-size: 1.8rem;height: 28px;" name="people-circle-outline"></ion-icon>
+            <ion-label>{{ 'CONTACTO' | translate }}</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="chat-list">
+            <ion-icon style="position:relative;font-size: 1.6rem;height: 28px;" name="chatbubble-outline"></ion-icon>
+            <!--ion-badge style="position: absolute;top: 5px;font-size: 12px;width: 23px;border-radius: 9px" id="notifications-badge" color="danger">10</ion-badge-->
+            <ion-label>{{ 'CHATS' | translate }}</ion-label>
+        </ion-tab-button>
+
+        <ion-tab-button (click)="gotoHome()">
+            <ion-icon style="font-size: 3rem;" src="assets/topmai.svg"></ion-icon>
+        </ion-tab-button>
+
+        <ion-tab-button (click)="gotoDiscover()">
+            <!-- <ion-icon (click)="gotoDiscover()" style="font-size: 2rem;" src="assets/descubrir.svg"></ion-icon> -->
+            <ion-icon style="font-size: 2.1rem;height: 28px;" src="assets/descubrir.svg"></ion-icon>
+            <ion-label>{{ 'MI-ALBUM' | translate }}</ion-label>
+        </ion-tab-button>
+
+        <ion-tab-button tab="wallet">
+            <!--ion-icon style="font-size: 1.9rem;height: 28px;" name="business-outline"></ion-icon-->
+            <ion-icon style="font-size: 2rem;height: 28px;" src="assets/bank.svg"></ion-icon>
+            <ion-label>{{ 'MONEDERO' | translate }}</ion-label>
+        </ion-tab-button>
+        
+    </ion-tab-bar>
+</ion-tabs> 

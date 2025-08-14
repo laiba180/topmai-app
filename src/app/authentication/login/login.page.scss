@@ -1,0 +1,266 @@
+.login {
+    &__user {
+        border: 1px solid #dddfe2;
+        border-radius: 15px;
+        margin-bottom: 10px;
+
+        &--phone {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+
+            & ion-select {
+                padding: 0 20px; 
+                font-size: 15px;
+            }
+
+            & ion-input {
+                text-align: start;
+            }
+        }
+
+        & ion-input {
+            border: none; 
+            margin-bottom: 0;
+        }
+    }
+
+    &__or {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  
+      &--line {
+        flex-grow: 1;
+        height: 1px;
+        background-color: #dad9d5;
+        margin: 0;
+  
+        &:first-child {
+          margin-right: 10px;
+        }
+  
+        &:last-child {
+          margin-left: 10px;
+        }
+      }
+  
+      &--text {
+        font-size: 18px;
+        font-weight: 600;
+        color: #000;
+      }
+    }
+  
+    &__button {
+      
+      border-radius: 6px;
+      justify-content: space-between;
+      border: 1px solid transparent;
+  
+      width: 250px;
+      height: 40px;
+      font-size: 13px;
+  
+      --background: white;
+  
+      &--google {
+        color: black;
+      }
+  
+      &--apple {
+        color: white;
+        --background: white; // Sobrescribir la variable de fondo para asegurar el color negro.
+
+      }
+  
+      &--facebook {
+        color: white;
+      }
+  
+      &--label {
+        font-size: 12px;
+        font-weight: 600;
+        color:#212121;
+        margin-left: 5px;
+      }
+    }
+    &__button {
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Mantiene el texto centrado */
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: 1px solid #dddfe2;
+      width: 100%;
+      height: 50px;
+      font-size: 14px;
+      background-color: white;
+      position: relative; /* Para ayudar en la alineación del icono */
+  }
+
+  .login__icon {
+      width: 20px; /* Tamaño del icono */
+      height: 20px;
+      position: absolute;
+      left: 15px; /* Ajusta el icono a la izquierda del botón */
+  }
+
+  &__button--label {
+      flex-grow: 1;
+      text-align: center; /* Centra el texto dentro del botón */
+      font-size: 14px;
+      font-weight: 600;
+      color: #212121;
+  }
+
+  }
+
+  .sc-ion-input-md-h {
+    min-height: 45px !important;
+  }
+  ion-button.login__button--apple {
+    --background: white !important;
+    background-color: white !important;
+  }
+
+  ion-button.login__button--apple::part(native) {
+    background-color: white !important;
+  }
+  ion-button {
+    box-shadow: none !important; /* Elimina cualquier sombra predeterminada */
+    --box-shadow: none !important; /* Algunas versiones de Ionic usan esta variable */
+    filter: none !important; /* En caso de que haya algún otro efecto */
+}
+.login__user-group { 
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #dddfe2;
+  border-radius: 8px;
+  background-color: white;
+  width: 100%;
+  overflow: hidden;
+}
+
+.login__block {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 10px;  /* Se redujo el padding */
+  border-bottom: 1px solid #dddfe2;
+}
+
+.login__block:last-child {
+  border-bottom: none;
+}
+
+.login__label {
+  font-size: 12px; /* Más compacto */
+  font-weight: bold;
+  color: #212121;
+  margin-bottom: 2px;
+  text-align: left;
+}
+
+.login__phone-container {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 0;
+  border: none !important; /* Quita cualquier borde */
+  background: white;
+  height: 32px; /* Reduce el alto */
+}
+
+.login__prefix {
+  font-size: 13px;
+  font-weight: bold;
+  color: #000;
+  margin-right: 5px;
+}
+
+.login__input {
+  flex-grow: 1;
+  font-size: 13px !important;
+  color: #212121 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 4px 0 !important; /* Ajustado para ser más compacto */
+  outline: none !important;
+  text-align: left;
+}
+
+/* Ajuste para la línea indicadora */
+.login__input::part(native) {
+  border-bottom: 1px solid #4caf50 !important; /* Línea inferior más delgada */
+  padding-left: 5px !important;
+  text-align: left !important;
+}
+// Contenedor del campo de contraseña
+.login__password-container {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 15px;
+}
+
+// Input de contraseña con icono
+.password-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: white;
+  position: relative;
+  padding-left: 12px;
+  padding-right: 12px;
+
+}
+
+// Label dentro del contenedor
+.password-wrapper .login__label {
+  font-size: 14px;
+  color: #555;
+  position: absolute;
+  top: -12px;
+  left: 10px;
+  background: white;
+  padding: 0 5px;
+}
+
+// Input de contraseña
+.password-input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding-right: 40px; // Espacio para el botón de "ver contraseña"
+}
+
+// Botón de mostrar contraseña
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+// Botón de inicio de sesión (SIN afectar a los otros botones)
+.password-login-button {
+  width: 100%;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+// Enlace de olvidar contraseña alineado a la izquierda
+.forgot-password {
+  display: block;
+  text-align: left;
+  color: #0583F2;
+  font-size: 14px;
+  margin-top: 8px;
+}

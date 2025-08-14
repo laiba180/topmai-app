@@ -1,0 +1,19 @@
+<div class="custom-audio-player">
+  <audio #audioElement [src]="audioUrl" hidden></audio>
+
+  <ion-button fill="clear" size="small" (click)="togglePlayPause($event)">
+    <ion-icon [name]="isPlaying ? 'pause' : 'play'"></ion-icon>
+  </ion-button>
+
+  <div class="progress-container">
+    <input
+      type="range"
+      min="0"
+      [max]="audioDuration"
+      [value]="audioCurrentTime"
+      (input)="seekAudio($event)"
+      (click)="stopPropagationForSlider($event)"
+    />
+    <span class="time-display">{{ audioCurrentTimeDisplay }} / {{ audioDurationDisplay }}</span>
+  </div>
+</div>

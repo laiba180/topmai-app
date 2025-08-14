@@ -1,0 +1,73 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="goBack()">
+
+            <ion-icon style="font-size: 30px; color: #000;" name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title class="font-mai">topmai pay</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+    <div class="card ion-padding ion-text-center">
+        <div class="img-holder">
+            <!-- <img src="assets/imgs/sheild.png" alt=""> -->
+            <!--ion-icon style="color: #2fdf75;font-size: 80px;" name="checkmark-circle"></ion-icon-->
+        </div>
+        <p class="ion-text-wrap" style="font-size: 12px;margin-top: 30px; margin-bottom: 30px;">
+            {{ 'RECIBE-PAGOS' | translate }}
+        </p>
+
+        <div class="btns-holder ion-text-center">
+            <!--<ion-button expand="block" id="first">
+               
+            </ion-button>--->
+
+
+            <!--img id="barcode" #barcode-->
+
+            <qr-code [value]="codeGenerate" size="220" errorCorrectionLevel="M"></qr-code>
+
+            <p *ngIf="infoperfiltoview" style="margin-top: 20px;font-weight: bold;margin-bottom: 10px;">{{infoperfiltoview.FullName}}</p>
+            <p *ngIf="infoperfiltoview" style="margin-top: 0px;font-size: 13px;margin-bottom: 30px;">Topmai ID: {{infoperfiltoview.ProfileUrl}}</p>
+
+            <!-- <ion-button expand="block" id="second">
+                Ver detalles
+            </ion-button> -->
+        </div>
+    </div>
+
+    <br>
+    <div class="next-card">
+        
+        <ion-item lines="none" (click)="presentModal()"> 
+            <ion-icon name="cash-outline" style="font-size: 22px; color: #666; margin-right: 15px;" alt="">
+            </ion-icon>
+            <ion-label>{{ 'RECIBIR-DINERO' | translate }}</ion-label>
+            <ion-icon slot="end" style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </ion-item>
+
+        <br>
+       
+        <ion-item lines="none" (click)="sendTransfer()">
+            <ion-icon name="card-outline" style="font-size: 22px; color: #666;margin-right: 15px;" alt=""></ion-icon>
+            <ion-label>{{ 'ENVIAR-DINERO' | translate }}</ion-label>
+            <ion-icon slot="end" style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </ion-item>
+
+        <br>
+
+        <ion-item lines="none" (click)="sendQR()">
+            <ion-icon name="scan-circle-outline" style="font-size: 22px; color: #666;margin-right: 15px;" alt=""></ion-icon>
+            <ion-label>{{ 'ENVIAR-QR' | translate }}</ion-label>
+            <ion-icon slot="end" style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </ion-item>
+
+
+
+        <!--ion-item (click)="presentModal()" lines="none">
+            <img src="assets/imgs/SVG/dinero.svg" style="font-size: 30px;" alt="">
+            <ion-label class="ion-text-wrap">Transferir a tarjeta bancana/nro de movil</ion-label>
+        </ion-item-->
+    </div> 
+</ion-content>

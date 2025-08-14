@@ -1,0 +1,60 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="dismiss()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons> 
+        <ion-title>{{ 'AGREGAR_CUENTA' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+	<form [formGroup]="uploadBankForm">
+
+	    <ion-list lines="full" class="ion-no-margin">
+	        <ion-list-header class="ion-text-center">
+	            <ion-label style="font-weight: bold;">
+	                {{ 'AGREGAR_CUENTA_B' | translate }}
+	            </ion-label>
+	        </ion-list-header>
+	        <ion-item lines="none">
+                <ion-label style="max-width: 23%;font-weight: 500;" [ngClass]="{'danger': formErrors.bankId}">{{ 'BANCO' | translate }}: </ion-label>
+                <ion-select style="max-width: 77%;padding-left: 0px;width: 100%;" interface="popover" okText="Ok" cancelText="Cancelar" formControlName="bankId">
+                    <ion-select-option *ngFor="let item of banks" value="{{item.Id}}">{{item.Name}}</ion-select-option>
+                </ion-select>
+            </ion-item>
+	        <ion-item>
+                <ion-label position="stacked" style="font-weight: 500;text-transform: capitalize;" [ngClass]="{'danger': formErrors.accountHolder}">{{ 'TITULAR' | translate }}:</ion-label>
+                <ion-input formControlName="accountHolder" type="text" style="text-transform: capitalize;" [placeholder]="searchPlaceholder1"></ion-input>
+            </ion-item>
+	        <ion-item>
+                <ion-label position="stacked" style="font-weight: 500;text-transform: capitalize;" [ngClass]="{'danger': formErrors.accountNumber}">{{ 'NUMERO_CUENTA' | translate }}:</ion-label>
+                <ion-input formControlName="accountNumber" type="number" style="text-transform: capitalize;" [placeholder]="searchPlaceholder2"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label position="stacked" style="font-weight: 500;text-transform: capitalize;" [ngClass]="{'danger': formErrors.alias}">{{ 'ALIAS' | translate }}:</ion-label>
+                <ion-input formControlName="alias" type="text" style="text-transform: capitalize;" [placeholder]="searchPlaceholder3"></ion-input>
+            </ion-item>
+
+            <ion-row style="margin-top: 20px">
+                <ion-col size="12" style="display: flex;align-items: center">
+                  <ion-item lines="none">
+                    <ion-label style="font-size: 14px;">{{ 'PREDETERMINADA' | translate }}</ion-label>
+                    <ion-toggle formControlName="active" color="success"></ion-toggle>
+                  </ion-item>
+                </ion-col>
+            </ion-row>
+
+	    </ion-list>
+
+	    <div style="margin-top: 10%;">
+	        <ion-button mode='ios' style="--background: #35CA75;--border-radius: 20px;" expand="block" (click)="createBankAccount()">{{ 'GUARDAR' | translate }}</ion-button>
+	    </div>
+
+	</form>
+    <ion-footer class="ion-no-border ion-text-center">
+        <ion-toolbar>
+            <ion-title style="font-size: 11px; color: grey;">{{ 'PROPORCIONADO_POR' | translate }} Topmaipay</ion-title>
+        </ion-toolbar>
+    </ion-footer>
+</ion-content>

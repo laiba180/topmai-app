@@ -1,0 +1,24 @@
+<ion-header mode='ios'>
+  <ion-toolbar>
+      <ion-buttons slot="start" (click)="dismiss()">
+          <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+      </ion-buttons>
+      <ion-title>{{ 'QR' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+<div class="conten-qr">
+  <div class="card-qr">
+    <img class="profilePic" [src]="imageProfile == null || imageProfile == '' ? 'assets/avatarassetsimage.png' : imageProfile">
+    <ion-item lines="none">
+            <ion-label class="label-user" *ngIf="infoperfiltoview" style="margin-bottom: 0px;text-align: center;margin-top: 0px;">
+              <h2 style="font-size: 12px;color: #666;margin-top: 3px;">{{infoperfiltoview.Country}}</h2>
+              <h2 style="font-size: 15px;font-weight: 500;display: flex;align-items: center;justify-content: center;">{{infoperfiltoview.Name}} {{infoperfiltoview.LastName}}</h2>     
+            </ion-label>
+        </ion-item>
+        <qr-code [value]="codeGenerate" size="220" centerImageSrc="{{imageProfile}}" centerImageSize="40" errorCorrectionLevel="M"></qr-code>
+        <p class="text-qr">{{ 'ESCANEE-QR' | translate }}</p>
+  </div>
+</div>
+</ion-content>

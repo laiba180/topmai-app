@@ -1,0 +1,66 @@
+.color-header {
+  height: 50px;
+}
+
+ion-header::after {
+  background-image: none;
+}
+
+ion-toolbar{
+    --background: transparent; 
+    --border-width: 0px !important;
+}
+
+hr{
+  height: 1px;
+  background: #e5e5e5;
+}
+
+ion-segment{
+    justify-content: initial;
+    overflow-x: scroll;
+    height: 45px;
+}
+ion-segment-button{
+    font-size: 11px;
+    min-width: auto;
+    --color: #000;
+    --indicator-color: #000;
+    --color-checked: #000;
+    --background-focused: none;
+    color: #000;
+    min-height: 40px;
+    height: 40px;
+    --ion-color-base: #000;
+}
+
+.top-item-slider {
+  overflow: auto;
+  white-space: nowrap;
+  display: flex;
+  -webkit-overflow-scrolling: touch;
+  justify-content: space-between;
+  margin-left: 10px;
+}
+.top-item-slider::-webkit-scrollbar {
+  display: none;
+}
+.one-item{
+  font-size: 14px;
+  background: #efefef;
+  padding: 5px 10px;
+  border-radius: 15px;
+  margin-left:10px;
+}
+.selected-one-item{
+  font-size: 14px;
+  background: #e1e6fd;
+  padding: 5px 10px;
+  border-radius: 15px;
+  margin-left:10px;
+}
+.content-name{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

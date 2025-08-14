@@ -1,0 +1,231 @@
+<ion-header mode="ios">
+  <ion-toolbar>
+    <ion-buttons slot="start" (click)="dismiss()">
+      <ion-icon style="font-size: 30px" name="chevron-back-outline"></ion-icon>
+    </ion-buttons>
+    <ion-title>{{ 'SEGURIDAD_PAGOS' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content ion-padding>
+  <div class="stepper-wrapper">
+    <div class="stepper-item completed">
+      <div class="step-counter" (click)="pin = '';pinR = ''">1</div>
+      <div class="step-name">{{ 'CREAR_PIN' | translate }}</div>
+    </div>
+    <div class="stepper-item" [ngClass]="{'completed': pin.length > 5}">
+      <div class="step-counter">2</div>
+      <div class="step-name">{{ 'CONFIRMAR_PIN' | translate }}</div>
+    </div>
+    <div class="stepper-item">
+      <div class="step-counter">3</div>
+      <div class="step-name">{{ 'PREGUNTAS_SEGURIDAD' | translate }}</div>
+    </div>
+  </div>
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <div *ngIf="pin.length < 6 ">
+    <p class="title-pin">
+      {{ 'TXT_CREAR_PIN' | translate }}
+    </p>
+
+    <div class="item-radio">
+      <ion-icon
+        [name]="pin.length > 0 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pin.length > 1 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pin.length > 2 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pin.length > 3 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pin.length > 4 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pin.length > 5 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+    </div>
+    <ion-grid
+      style="
+        margin-top: 10px;
+        text-align: center;
+        color: #787878;
+        font-size: 15px;
+        padding: 10px 30px;
+      "
+    >
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(1)"><p>1</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(2)"><p>2</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(3)"><p>3</p></ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(4)"><p>4</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(5)"><p>5</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(6)"><p>6</p></ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(7)"><p>7</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(8)"><p>8</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(9)"><p>9</p></ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="4"> </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addC(0)"><p>0</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-icon
+            style="font-size: 30px"
+            name="backspace"
+            (click)="deleteC()"
+          ></ion-icon>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+  <div *ngIf="pin.length > 5 && !showQuestion">
+    <p class="title-pin">{{ 'REPITE_PIN' | translate }}</p>
+
+    <div class="item-radio">
+      <ion-icon
+        [name]="pinR.length > 0 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pinR.length > 1 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pinR.length > 2 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pinR.length > 3 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pinR.length > 4 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+      <ion-icon
+        [name]="pinR.length > 5 ? 'radio-button-on-outline' : 'radio-button-off-outline'"
+      ></ion-icon>
+    </div>
+    <ion-grid
+      style="
+        margin-top: 10px;
+        text-align: center;
+        color: #787878;
+        font-size: 15px;
+        padding: 10px 30px;
+      "
+    >
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(1)"><p>1</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(2)"><p>2</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(3)"><p>3</p></ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(4)"><p>4</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(5)"><p>5</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(6)"><p>6</p></ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(7)"><p>7</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(8)"><p>8</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(9)"><p>9</p></ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="4"> </ion-col>
+        <ion-col size="4">
+          <ion-button fill="clear" (click)="addCR(0)"><p>0</p></ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-icon
+            style="font-size: 30px"
+            name="backspace"
+            (click)="deleteCR()"
+          ></ion-icon>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div *ngIf="showQuestion">  
+    <p class="title-pin">{{ 'RESPONDE_PREGUNTAS' | translate }}</p>
+
+    <div class="content-select" *ngFor="let itemR of questionsR">
+      <ion-select
+        interface="action-sheet"
+        [(ngModel)]="itemR.id"
+        (click)="selectQuestion()"
+        disabled
+
+        style="max-width: 100%; padding-left: 0px; width: 100%"
+      >
+        <ion-select-option *ngFor="let item of questionsA" value="{{item.Id}}"
+          >{{item.Description}}</ion-select-option
+        >
+      </ion-select>
+      <ion-input
+        class="input-answer"
+        [(ngModel)]="itemR.answer"
+        [ngClass]="{'bred' : itemR.error }"
+      ></ion-input>
+    </div>
+
+    <ion-button
+      (click)="createQuestion()"
+      size="small"
+      style="
+        display: block;
+        width: 95%;
+        margin: auto;
+        --border-radius: 20px;
+        margin-top: 30px;
+        --background: #4cd080;
+        font-weight: bold;
+        min-height: 35px;
+        font-size: 15px;
+      "
+      >{{ 'GUARDAR' | translate }}</ion-button
+    >
+  </div>
+</ion-content>

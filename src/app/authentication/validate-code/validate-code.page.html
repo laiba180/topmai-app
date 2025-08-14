@@ -1,0 +1,58 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="white">
+    <ion-buttons color="primary" slot="start">
+      <ion-back-button defaultHref="tabs/home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-horizontal ion-text-center">
+  <section style="padding: 0 15px">
+    <ion-row class="row ion-no-padding" style="margin-bottom: 10px">
+      <ion-col class="ion-justify-content-center">
+        <img
+          src="assets/topmai.svg"
+          class="img-logo"
+          alt="logo topmai"
+          height="150"
+          width="150"
+        />
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12" style="margin-bottom: 5px">
+        <ion-text style="font-size: 13px; font-weight: 500"
+          >Por favor ingrese el código de confirmación enviado para verificar su
+          cuenta.
+        </ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12">
+        <ion-input
+          [(ngModel)]="verificationCode"
+          type="number"
+          placeholder="Ingrese el código enviado"
+        ></ion-input>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12">
+        <ion-text style="font-size: 11px"
+          >La verificación de su cuenta es requerida para registrarse en
+          Topmai</ion-text
+        >
+        <ion-button
+          [disabled]="!verificationCode"
+          (click)="validateCode()"
+          style="--background: #4cd080"
+          expand="block"
+          >Continuar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </section>
+</ion-content>

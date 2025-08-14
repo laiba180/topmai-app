@@ -1,0 +1,43 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="end" (click)="dismiss()">
+            <ion-icon name="close" style="font-size: 30px; color: #000"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'RECARGA' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+    <div *ngIf="data" class="content-info">
+        <p class="title">{{ 'RECARGA_POR' | translate }}</p>
+        <p class="amount">${{data.Amount | currency:'2':""}}</p>
+
+        <p class="status" [ngClass]="{'tred': data.Status.Name == 'Referencia de Pagao Generada', 'tyellow': data.Status.Name == 'En Proceso', 'tgreen': data.Status.Name == 'Completada'}">{{ traducirEstado(data.Status.Name) }}</p>    </div>
+
+    <div style="height: 8px;background: #efeeee"></div>
+
+    <div class="content-infoR">
+        <p>{{ 'FECHA' | translate }}: {{data.UpdateDate | date: 'dd-MM-YYYY'}}</p>
+        <p>{{ 'TIPO_PAGO' | translate }}: {{ traducirTipoOrigen(data.TypeOrigenRechargue.TypeOrigen) }}</p>
+        <p>{{ 'REFERENCIA' | translate }}: {{data.PaymentReference}}</p>
+        <p>{{ 'OBSERVACION' | translate }}: {{ traducirObservacion(data.Observation) }}</p>
+    </div>
+
+    <p class="text-adj" *ngIf="select == false && data.Status.Name == 'Referencia de Pagao Generada'">{{ 'ADJUNTA_COMPROBANTE' | translate }}:</p>
+    <div *ngIf="select == false && data.Status.Name == 'Referencia de Pagao Generada'" class="content-img" (click)="presentActionSheetPhoto($event)">
+        <ion-icon *ngIf="select == false && photo == null" name="document-attach-outline" class="img-photos"></ion-icon>
+        <input (change)=takePicture2($event) accept=".png,.jpg,.jpeg" class="input" type="file" id="filesx2" name="filesx2"> 
+        <img id="output" [src]="photo" *ngIf="photo != null" alt="img">
+    </div>
+
+    <div *ngIf="data.UrlImage && (data.Status.Name == 'En Proceso' || data.Status.Name == 'Completada' )" >
+        <img class="img-bauche" [src]="data.UrlImage" alt="img">
+    </div>
+    
+    <div style="margin:auto;margin-top: 25px;width: 80%;" *ngIf="select == false && data.Status.Name == 'Referencia de Pagao Generada'">
+        <ion-button (click)="sendPayment()" style="font-size: 15px;--border-radius: 20px;" expand="block"  color="primary">{{ 'CONFIRMAR_PAGO' | translate }}</ion-button>
+    </div>
+    <div style="margin:auto;margin: 15px auto;width: 80%;" *ngIf="select == false && data.Status.Name == 'Referencia de Pagao Generada'">
+        <ion-button (click)="presentAlertSell()" style="font-size: 15px;--border-radius: 20px;" expand="block"  color="danger">{{ 'CANCELAR' | translate }}</ion-button>
+    </div>
+</ion-content>

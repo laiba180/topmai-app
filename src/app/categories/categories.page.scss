@@ -1,0 +1,53 @@
+.color-header{
+    --background: #fff;
+    --color: #000;
+    --border-width: 0px !important;
+}
+
+.iconNext{
+    --background: #F7293A;
+    --text-align: end;
+}
+
+.iconBack{
+    cursor: pointer;
+}
+
+.items :focus{
+    --background: #595858;
+}
+
+.inputsImage{
+    text-align: center;
+    height: 40px;
+}
+.submitButton{
+    --border-radius: 20px;
+    margin: 40px 20px;
+    --background: #4cd080;
+}
+.icon-categories{
+    margin-right: 15px;  
+    color: #4cd080;
+    background-color: #E6F9F3;
+    border-radius: 50em;
+    padding: 6px;
+    width: 18px;
+    height: 18px;
+}
+ion-item.item-has-focus > ion-label{
+  color: #4cd080 !important;
+}
+
+ion-label{
+    font-size: 14px;
+}
+
+ion-item{
+    --highlight-color-focused: #000;
+    font-size: 15px;
+}
+
+.ion-color-light {
+    --ion-color-base: transparent !important;
+}

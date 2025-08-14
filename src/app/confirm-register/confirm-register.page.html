@@ -1,0 +1,116 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="dismiss()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>Registro</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+    <section >
+
+        <ion-text style="text-align: center;color:#666;margin-top: 10px;padding: 0px 20px;"><h4 style="font-size: 12px;">Por favor, completa tus datos para finalizar el registro</h4></ion-text>
+
+        <!--div class="content-img">
+            <label for="input">
+            <img style="border-radius: 50em; display: block; object-fit: cover;" [src]="imageProfile == null || imageProfile == '' ? 'assets/avatarassetsimage.png' : imageProfile"/>
+            <ion-icon name="camera"></ion-icon>
+            </label>
+            <input (change)=takePicture($event) class="input" type="file" id="input">
+        </div-->
+ 
+        <form [formGroup]="registerUserForm">
+
+        <ion-list lines="full" class="ion-no-margin" style="padding-top: 0px;">
+            <h2 class="title-info1" style="margin-top: 0px;"><ion-icon style="font-size: 20px; margin-right: 10px;" name="id-card-outline"></ion-icon> Información Básica</h2>
+            <ion-item lines="none">
+                <ion-label style="font-weight: 500;text-transform: capitalize;" [ngClass]="{'danger': formErrors.name}">Nombre:</ion-label>
+                <ion-input formControlName="name" type="text" style="text-transform: capitalize;" placeholder="Ingrese Nombre"></ion-input>
+            </ion-item>
+            <ion-item lines="none">
+                <ion-label style="font-weight: 500;text-transform: capitalize;" [ngClass]="{'danger': formErrors.lastName}">Apellido:</ion-label>
+                <ion-input formControlName="lastName" style="text-transform: capitalize;" type="text" placeholder="Ingrese Apellido"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label style="max-width: 20%;font-weight: 500;" [ngClass]="{'danger': formErrors.genderId}">Genero:</ion-label>
+                <ion-select formControlName="genderId" interface="popover" placeholder="Seleccione Género" style="max-width: 80%;padding-left: 0px;width: 100%;">
+                    <ion-select-option *ngFor="let cadagenero of generos" value="{{cadagenero.id}}">{{cadagenero.name}}</ion-select-option>
+                </ion-select>
+            </ion-item> 
+            <ion-item lines="none">
+                <ion-label style="font-weight: 500;width: 55px;" [ngClass]="{'danger': formErrors.phone}">Celular:</ion-label>
+                <ion-select formControlName="code_dial" mode="ios" interface="popover" [interfaceOptions]="{ cssClass: 'popover-wide' }" style="z-index: 999;font-weight: 500;">
+                    <ion-select-option *ngFor="let item of codes" value="{{item.dial_code}}">{{item.flag}} {{item.dial_code}}</ion-select-option>
+                </ion-select>
+                <ion-input formControlName="phone" type="tel" placeholder="Ingrese Celular" onkeyup="this.value = this.value.replace(/[+]/, '')">
+                </ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label [ngClass]="{'danger': formErrors.birthDate}" style="max-width: 125px;font-weight: 500;">Fecha Nacimiento:</ion-label>
+                <ion-datetime mode="ios" color="success" style="padding-bottom: 8px;" placeholder="Seleccione Fecha" doneText="Ok" cancelText="Cancelar" presentation="date" displayFormat="DD MMM, YYYY"  monthShortNames="Ene, Feb, Mar, Abr, May, Jun, Jul, Ago, Sep, Oct, Nov, Dec" formControlName="birthDate"  min="1910-01-01" max="2004-01-01"><strong>Seleccionar Fecha</strong></ion-datetime>
+            </ion-item>          
+
+            <h2 class="title-info"><ion-icon style="font-size: 20px; margin-right: 10px;" name="location-outline"></ion-icon> Dirección</h2>
+            <ion-item lines="none">
+                <ion-label style="font-weight: 500;" [ngClass]="{'danger': formErrors.postalCode}">Código postal:</ion-label>
+                <ion-input type="text" formControlName="postalCode" placeholder="Ingrese código postal" (ionChange)="updateSearchResults()"></ion-input>
+            </ion-item>
+            <ion-item lines="none" *ngIf="ciudades.length < 2">
+                <ion-label style="font-weight: 500;" [ngClass]="{'danger': formErrors.city}">Ciudad:</ion-label>
+                <ion-input type="text" formControlName="city" placeholder="Ingrese Ciudad"></ion-input>
+            </ion-item> 
+            <ion-item *ngIf="ciudades.length > 1">
+                <ion-label style="max-width: 23%;font-weight: 500;" [ngClass]="{'danger': formErrors.city}">Ciudad: </ion-label>
+                <ion-select style="max-width: 77%;padding-left: 0px;width: 100%;" interface="popover" okText="Ok" cancelText="Cancelar" formControlName="city" (ionChange)="changeCity()">
+                    <ion-select-option *ngFor="let item of ciudades" value="{{item.name}}">{{item.name}}</ion-select-option>
+                </ion-select>
+            </ion-item>
+            <ion-item lines="none">
+                <ion-label style="font-weight: 500;" [ngClass]="{'danger': formErrors.state}">Estado:</ion-label>
+                <ion-input type="text" formControlName="state" placeholder="Ingrese Estado"></ion-input>
+            </ion-item>
+            <ion-item lines="none">
+                <ion-label style="font-weight: 500;" [ngClass]="{'danger': formErrors.land}">País:</ion-label>
+                <ion-input type="text" formControlName="land" placeholder="Ingrese País"></ion-input>
+            </ion-item>
+            <!--ion-item>
+                <ion-label style="max-width: 23%;font-weight: 500;" [ngClass]="{'danger': formErrors.countryId}">País: </ion-label>
+                <ion-select style="max-width: 77%;padding-left: 0px;width: 100%;" interface="popover" okText="Ok" cancelText="Cancelar" formControlName="countryId" >
+                    <ion-select-option *ngFor="let cadapais of paises" value="{{cadapais.id}}">{{cadapais.name}}</ion-select-option>
+                </ion-select>
+            </ion-item-->
+
+
+            <h2 class="title-info"><ion-icon style="font-size: 20px; margin-right: 10px;" name="alert-circle-outline"></ion-icon> Condiciones de uso</h2>
+
+            <div class="content-frame">
+                <iframe width="100%" height= "100%" class="frame" src="https://topmai.app/terms" name="iframe_a" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <ion-item class="content-check">
+                <ion-checkbox style="margin-right: 10px;" class="check-product" color="success" slot="start" formControlName="check"></ion-checkbox>
+                <ion-label style="font-size: 12px;font-weight: bold;">Aceptar Términos y condiciones</ion-label>     
+            </ion-item>
+
+        </ion-list>
+
+        <ion-row class="row" class="ion-no-padding" no-padding >
+            <ion-col size="1">
+            </ion-col>
+            <ion-col size="10">
+                <ion-text style="font-size: small;font-weight: 500;">Complete los datos y presione para continuar:</ion-text>
+                <ion-button
+                 (click)="crearperfil()" style="--background: #4cd080;margin-top: 10px;
+                margin-bottom: 20px;border-radius: 20px;" expand='block'>
+                <span>Finalizar registro</span>
+                </ion-button>
+            </ion-col>
+            <ion-col size="1">
+            </ion-col>
+        </ion-row>
+
+        </form>
+    </section>
+
+</ion-content>

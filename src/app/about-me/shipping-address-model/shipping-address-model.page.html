@@ -1,0 +1,61 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="dismiss()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'MIS_DIRECCIONES' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+  
+<ion-content>
+
+  <div style="background: #FFFFFF;font-size: 14px;margin: 40px 10px 10px;padding: 30px;border-radius: 5px;text-align: center;" *ngIf="showDir"> 
+    <p>{{ 'NO_TIENES_DIRECCIONES_GUARDADAS' | translate }}</p>
+  </div>
+
+  <ion-radio-group
+    [(ngModel)]="selectedValue"
+    (ionChange)="checkValue($event)">
+    <ion-grid style="background: #FFFFFF; font-size: 15px;margin-bottom: 8px;" *ngFor="let item of address">
+      <ion-row>
+        <ion-col>
+          <div style="font-size: 15px;font-weight: bold;">
+            {{item.Name}} {{item.LastName}}
+          </div>
+          <div style="font-size: 13px;color:#666;">
+            {{item.Street}}
+            <br>
+            {{item.Province}}, {{item.City}}, {{item.PostalCode}}
+          </div>
+          <div style="color: grey;display: flex; justify-content: space-between;">
+            <div style="display: flex; align-items: center; margin-top: 5px;">
+              <ion-item lines="none" style="--background:#fff;--padding-start: 0px;--min-height: 40px;">
+                <ion-radio type="radio" [value]="item.Id" style="margin-right: 8px;"></ion-radio>
+                <ion-label style="font-size: 12px;"> {{ 'PREDETERMINADO' | translate }}</ion-label>
+              </ion-item>
+            </div>
+            <!--div style="display: flex">
+              <div style="margin-right: 10px">
+                ABC
+              </div>
+              <div style="margin-right: 10px">
+                ABC
+              </div>
+              <div style="margin-right: 10px">
+                ABC
+              </div>
+              <div style="margin-right: 10px">
+                ABC
+              </div>
+            </div-->
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-radio-group>
+
+  <div style="margin-top: 15px; padding: 10px">
+    <div (click)="presentModal()" style="margin-top:15px;border-radius:20px; background: #4cd080; color: #FFFFFF; display: flex; align-items: center; height :40px; justify-content: center">{{ 'AGREGAR_NUEVA_DIRECCION' | translate }}
+    </div>
+  </div>
+</ion-content>

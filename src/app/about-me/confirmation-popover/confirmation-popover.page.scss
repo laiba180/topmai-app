@@ -1,0 +1,23 @@
+input{
+  border: none;
+}
+input:focus{
+  outline: none;
+}
+ion-col{
+	div{
+		font-size: 14px;
+		font-weight: bold;
+	}
+}
+ion-input{
+	font-size: 14px;
+	height: 25px;
+}
+ion-item{
+	width: 100%;
+    --padding-start: 0px;
+}
+.danger{
+	color: red;
+}

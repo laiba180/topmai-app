@@ -1,0 +1,24 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+import { IonicModule } from '@ionic/angular';
+
+import { ChatBottomToolbarPageRoutingModule } from './chat-bottom-toolbar-routing.module';
+
+import { ChatBottomToolbarPage } from './chat-bottom-toolbar.page';
+import {PlusPopupModelPage} from '../chat/plus-popup-model/plus-popup-model.page';
+
+import { TranslateModule } from '@ngx-translate/core';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    ChatBottomToolbarPageRoutingModule,
+    TranslateModule
+  ],
+  declarations: [ChatBottomToolbarPage,PlusPopupModelPage]
+})
+export class ChatBottomToolbarPageModule {}

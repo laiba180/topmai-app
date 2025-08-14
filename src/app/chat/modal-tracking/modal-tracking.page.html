@@ -1,0 +1,137 @@
+<ion-content>
+  <ion-item lines="none" id="canceltopProduct">
+    <ion-label>
+      <p class="title-text">Detalles de envío</p>
+    </ion-label>
+    <ion-icon
+      name="close"
+      slot="end"
+      (click)="dismiss()"
+      style="font-size: 30px; color: #000"
+    ></ion-icon>
+  </ion-item>
+
+  <!-- Sección de información principal -->
+  <div style="padding: 16px; background-color: #fff; margin: 10px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+    <!-- Paquetería -->
+    <p style="margin: 8px 0; font-size: 1rem; color: #666;">
+      🚚 <strong>Paquetería:</strong> {{ courier }}
+    </p>
+
+    <!-- Código de rastreo -->
+    <p style="margin: 8px 0; font-size: 1rem; color: #666;">
+      🔍 <strong>Código de rastreo:</strong> 
+      <span style="font-weight: bold; color: #333;">{{ codigo }}</span>
+      <ion-icon
+        name="copy-outline"
+        style="font-size: 20px; margin-left: 10px; color: #4cd080; cursor: pointer;"
+        (click)="copyToClipboard(codigo)"
+      ></ion-icon>
+    </p>
+
+    <!-- Enlace de rastreo -->
+    <p style="margin: 8px 0; font-size: 1rem; color: #666;">
+      🔗 <strong>Enlace de rastreo:</strong>
+      <a *ngIf="getTrackingUrl()" [href]="getTrackingUrl()" target="_blank" style="color: #007bff; text-decoration: none;">
+        Rastrear aquí
+      </a>
+    </p>
+  </div>
+
+  <!-- Pasos para rastrear el envío como línea de tiempo -->
+  <div style="padding: 16px; margin-top: 10px; background-color: #f9f9f9; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+    <h3 style="font-size: 1.1rem; margin-bottom: 10px; color: #333;">¿Cómo consultar tu envío?</h3>
+
+    <div style="display: flex; align-items: flex-start;">
+      <!-- Línea de tiempo -->
+      <div style="display: flex; flex-direction: column; align-items: center; margin-right: 16px;">
+        <!-- Punto 1 -->
+        <div style="width: 12px; height: 12px; background: #4cd080; border-radius: 50%; box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);"></div>
+        <div style="width: 2px; height: 40px; background: #d1d6e6;"></div>
+
+        <!-- Punto 2 -->
+        <div style="width: 12px; height: 12px; background: #4cd080; border-radius: 50%; box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);"></div>
+        <div style="width: 2px; height: 40px; background: #d1d6e6;"></div>
+
+        <!-- Punto 3 -->
+        <div style="width: 12px; height: 12px; background: #4cd080; border-radius: 50%; box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);"></div>
+        <div style="width: 2px; height: 40px; background: #d1d6e6;"></div>
+
+        <!-- Punto 4 -->
+        <div style="width: 12px; height: 12px; background: #4cd080; border-radius: 50%; box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);"></div>
+      </div>
+
+      <!-- Tarjetas de pasos -->
+      <div>
+        <div style="margin-bottom: 20px;">
+          <h4 style="margin: 0; font-size: 0.9rem; color: #4cd080;">Paso 1</h4>
+          <p style="margin: 5px 0; color: #666; font-size: 0.9rem;">
+            Da clic en el enlace <strong>"Rastrear aquí"</strong>.
+          </p>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <h4 style="margin: 0; font-size: 0.9rem; color: #4cd080;">Paso 2</h4>
+          <p style="margin: 5px 0; color: #666; font-size: 0.9rem;">
+            Busca el campo <strong>"Código de rastreo"</strong> o <strong>"Número de guía"</strong>.
+          </p>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <h4 style="margin: 0; font-size: 0.9rem; color: #4cd080;">Paso 3</h4>
+          <p style="margin: 5px 0; color: #666; font-size: 0.9rem;">
+            Pega el código: <strong>{{ codigo }}</strong>
+            <ion-icon
+              name="copy-outline"
+              style="font-size: 16px; margin-left: 5px; color: #4cd080; cursor: pointer;"
+              (click)="copyToClipboard(codigo)"
+            ></ion-icon>
+          </p>
+        </div>
+
+        <div>
+          <h4 style="margin: 0; font-size: 0.9rem; color: #4cd080;">Paso 4</h4>
+          <p style="margin: 5px 0; color: #666; font-size: 0.9rem;">
+            Da clic en <strong>"Buscar"</strong> o <strong>"Consultar"</strong> para ver el estado de tu envío.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--div class="timeline" *ngIf="dataT">
+    <div class="content-state">
+      <p>{{actualStatus}}</p>
+    </div>
+
+    <div class="content-dir">
+      <p>Destino: {{dataT.destination}}</p>
+      <p>Compañía: {{dataT.courier_code}}</p>
+      <p (click)="copyId()" style="display: flex; align-items: center">
+        Tracking: {{dataT.tracking_number}}
+        <ion-icon
+          name="copy-outline"
+          style="font-size: 13px; margin-left: 10px; color: #4cd080"
+        ></ion-icon>
+      </p>
+    </div>
+
+    <div class="box">
+      <div class="container">
+        <div class="lines">
+          <div *ngFor="let item of status">
+            <div class="dot"></div>
+            <div class="line"></div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card" *ngFor="let item of status">
+            <h4>{{item.checkpoint_date | date: 'dd/MM/YYYY HH:mm' }}</h4>
+            <p>{{item.tracking_detail}}</p>
+            <p>{{item.location}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div-->
+</ion-content>

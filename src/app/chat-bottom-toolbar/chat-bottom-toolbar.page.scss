@@ -1,0 +1,23 @@
+.tab-selected {
+    color: #4cd080 !important;
+}
+
+ion-badge {
+    background-color: red;
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    border-radius: 100%;
+}
+ion-tab-bar{
+	--color-selected: #4cd080 !important;
+    padding-bottom: 0!important;
+}
+ion-tab-button{
+	--padding-start: 0px;
+	--padding-end: 0px;
+}
+ion-label{
+	padding: 0px;
+	font-size: 10px;
+}

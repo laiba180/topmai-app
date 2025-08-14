@@ -1,0 +1,22 @@
+<ion-content *ngIf="data.length > 0">
+  <ion-item *ngFor="let like of data" style="width: 100%;">
+    <ion-avatar slot="start" style="width: 25px; height: 25px;">
+        <img class="profilePic" [src]="like.Profile.image.UrlImage == null || like.Profile.image.UrlImage == '' ? 'assets/avatarassetsimage.png' : like.Profile.image.UrlImage">
+    </ion-avatar>
+    <ion-label class="label-user">
+        <h2 style="font-size: 13px;">{{like.Profile.Name}} {{like.Profile.LastName}}</h2>
+    </ion-label>
+    <div slot="end">
+      <ion-icon name="heart" style="color: #F7293A;"></ion-icon>
+    </div>
+  </ion-item>
+</ion-content>
+<ion-content *ngIf="data.length == 0">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" style="color: #666; text-align: center;">
+        <h6 style="font-size: 13px;padding: 25px 30px;margin:0px;">No hay likes en este post, sé el primero en darle al botón de me gusta!</h6>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

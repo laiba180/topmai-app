@@ -1,0 +1,223 @@
+ion-menu-button {
+  color: var(--ion-color-primary);
+}
+
+ion-header {
+  --border-width: 0px;
+  //background-image: linear-gradient(to right, #039be5 0%, #039be5 100%);
+}
+
+.sc-ion-searchbar-md-h {
+  --border-radius: 20px !important;
+}
+
+.color-header {
+  color: #000;
+  background-color: #fff;
+  --border-width: 0px !important;
+  //background-image: linear-gradient(to right, #4cd080 0%, #4cd080 100%);
+  z-index: 500;
+}
+
+.cover-image {
+  width: 100%;
+  object-fit: cover;
+  height: 200px;
+}
+
+.cover-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.img-perfil img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 100%;
+  border: 5px solid white;
+  position: absolute;
+  top: 95%;
+  right: 50%;
+  transform: translate(50%, -50%);
+}
+
+.text-perfil {
+  position: absolute;
+  top: 135%;
+  width: 100%;
+  text-align: center;
+  color: black;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.camara-perfil {
+  color: #000000;
+  font-size: 20px;
+  position: absolute;
+  top: 120%;
+  left: 55%;
+  transform: translate(50%, -50%);
+}
+
+.camara-perfil ion-icon {
+  cursor: pointer;
+  background-color: #fff;
+  padding-top: 7px;
+  padding-bottom: 8px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 30px;
+  border: 1px solid #fff;
+  color: #4cd080;
+}
+
+.camara-portada {
+  font-size: 25px;
+}
+
+.camara-portada ion-icon {
+  background-color: #fff;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 3px;
+  padding-right: 3px;
+  border-radius: 30px;
+  border: 1px solid #fff;
+  color: #4cd080;
+  width: 25px;
+  height: 25px;
+}
+
+.input {
+  visibility: hidden;
+  position: absolute;
+}
+
+.spinnerSearch {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+}
+.slide {
+  width: 100%;
+}
+swiper-container {
+  height: 330px;
+}
+.slidePost {
+  --swiper-pagination-color: #4cd080;
+  .swiper-slide .swiper-pagination {
+    bottom: 0px !important;
+  }
+}
+.content-buttonD {
+  position: absolute;
+  top: 0px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+// style="position: absolute; bottom: -90px;left: 120px"
+swiper-container {
+  height: auto !important;
+}
+
+swiper-slide {
+  height: auto !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.comment-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.comment-item {
+  --inner-padding-end: 0;
+  --background: #fff;
+  padding-bottom: 0;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.comment-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comment-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+}
+
+.comment-date {
+  font-size: 13px;
+  color: #666;
+}
+
+.comment-options {
+  font-size: 20px;
+  color: #888;
+}
+
+.comment-text {
+  font-size: 14px;
+  margin-top: 4px;
+  color: #333;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 18px;
+  color: #888;
+}
+
+.comment-divider {
+  border: none;
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 4px 16px;
+}
+ion-avatar {
+  align-self: flex-start;
+  margin-top: 10px; // ajusta este valor si deseas más o menos elevación
+}
+.reply-bar {
+  margin: 10px 10px 20px 60px; /* sangría para que quede alineado con el comentario */
+}
+.replies-wrapper {
+  padding-left: 50px;
+  margin-top: 8px;
+}
+
+.reply-item {
+  margin-bottom: 6px;
+}
+
+.reply-bar {
+  padding: 10px 0 10px 50px;
+}

@@ -1,0 +1,344 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="white">
+    <ion-buttons color="primary" slot="start">
+      <ion-back-button defaultHref="tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <section>
+    <ion-text
+      style="
+        text-align: center;
+        color: #666;
+        margin-top: 10px;
+        padding: 0px 20px;
+      "
+      ><h4 class="edit__subtitle">
+        Por favor, completa tus datos para finalizar el registro
+      </h4></ion-text
+    >
+    <div class="content-img">
+      <label for="input">
+        <img
+          style="border-radius: 50em; display: block; object-fit: cover"
+          [src]="imageProfile === null || imageProfile === '' ? 'assets/avatarassetsimage.png' : imageProfile"
+        />
+        <ion-icon name="camera"></ion-icon>
+      </label>
+      <input
+        (change)="takePicture($event)"
+        accept="image/*"
+        class="input"
+        type="file"
+        id="input"
+      />
+    </div>
+    <form [formGroup]="registerUserForm">
+      <ion-list lines="full" class="ion-no-margin" style="padding-top: 0px">
+        <h2 class="edit__title" style="margin-top: 0px">
+          <ion-icon
+            style="font-size: 20px; margin-right: 10px"
+            name="id-card-outline"
+          ></ion-icon>
+          Información Básica
+        </h2>
+        
+        <ion-item>
+          <ion-input
+            label="Nombre"
+            formControlName="name"
+            type="text"
+            style="text-transform: capitalize"
+            placeholder="Ingrese Nombre"
+            [ngClass]="{'danger': registerUserForm.get('name').errors && registerUserForm.get('name').dirty}"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Apellido"
+            formControlName="lastName"
+            style="text-transform: capitalize"
+            type="text"
+            placeholder="Ingrese Apellido"
+            [ngClass]="{'danger': registerUserForm.get('lastName').errors && registerUserForm.get('lastName').dirty}"
+          ></ion-input>
+        </ion-item>
+
+        <!--ion-item>
+          <ion-select
+            label="Genero"
+            justify="start"
+            formControlName="genderId"
+            interface="popover"
+            placeholder="Seleccione Género"
+            [ngClass]="{'danger': registerUserForm.get('genderId').errors && registerUserForm.get('genderId').dirty}"
+            class="edit__select"
+          >
+          <ng-container *ngIf="genders && genders.length > 0; else noGenders">
+            <ion-select-option *ngFor="let gender of genders" [value]="gender.Name">{{gender.Name}}</ion-select-option>
+          </ng-container>
+          <ng-template #noGenders>
+            <ion-select-option disabled>No hay generos disponibles</ion-select-option>
+          </ng-template>
+
+            
+          </ion-select>
+        </ion-item-->
+
+        <ion-item class="edit__phone">
+          <div>
+            <ion-select
+              formControlName="phoneCode"
+              mode="ios"
+              interface="popover"
+              [interfaceOptions]="{ cssClass: 'popover-wide' }"
+            >
+              <ion-select-option
+                *ngFor="let phoneCode of phoneCodes"
+                value="{{phoneCode.dialCode}}"
+                >{{phoneCode.flag}} {{phoneCode.dialCode}}</ion-select-option
+              >
+            </ion-select>
+            <ion-input
+              formControlName="phone"
+              type="tel"
+              placeholder="Ingrese Celular"
+              onkeyup="this.value = this.value.replace(/[+]/, '')"
+            >
+            </ion-input>
+          </div>
+        </ion-item>
+
+        <ion-item>
+          <div class="edit__datetime">
+            <ion-label
+              [ngClass]="{'danger': registerUserForm.get('birthDate').errors && registerUserForm.get('birthDate').dirty}"
+              >Fecha Nacimiento:</ion-label>
+            <ion-datetime-button color="light" datetime="datetime"></ion-datetime-button>
+          </div>
+        </ion-item>
+
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime
+              mode="ios"
+              color="success"
+              doneText="Ok"
+              cancelText="Cancelar"
+              presentation="date"
+              displayFormat="DD MMM, YYYY"
+              formControlName="birthDate"
+              min="1910-01-01"
+              max="2004-01-01"
+              id="datetime"
+              ><strong>Seleccionar Fecha</strong></ion-datetime
+            >
+          </ng-template>
+        </ion-modal>
+
+        <h2 class="edit__title">
+          <ion-icon
+            style="font-size: 20px; margin-right: 10px"
+            name="location-outline"
+          ></ion-icon>
+          Dirección
+        </h2>
+        <ion-item>
+          <ion-input
+            label="Código postal"
+            type="text"
+            formControlName="postalCode"
+            placeholder="Ingrese código postal"
+            [ngClass]="{'danger': registerUserForm.get('postalCode').errors && registerUserForm.get('postalCode').dirty}"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Ciudad"
+            type="text"
+            formControlName="city"
+            placeholder="Ingrese ciudad"
+            [ngClass]="{'danger': registerUserForm.get('city').errors && registerUserForm.get('city').dirty}"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Estado"
+            type="text"
+            formControlName="state"
+            placeholder="Ingrese Estado"
+            [ngClass]="{'danger': registerUserForm.get('state').errors && registerUserForm.get('state').dirty}"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-select
+            label="País"
+            justify="start"
+            formControlName="land"
+            interface="popover"
+            placeholder="Seleccione País"
+            [ngClass]="{'danger': registerUserForm.get('land').errors && registerUserForm.get('land').dirty}"
+            class="edit__select"
+          >
+          <ng-container *ngIf="countries && countries.length > 0; else noCountries">
+            <ion-select-option *ngFor="let country of countries" [value]="country.Name">{{country.Name}}</ion-select-option>
+          </ng-container>
+          <!-- Si no hay países disponibles, muestra un mensaje -->
+          <ng-template #noCountries>
+            <ion-select-option disabled>No hay países disponibles</ion-select-option>
+          </ng-template>
+          </ion-select>
+        </ion-item>
+
+        <h2 class="edit__title">
+          <ion-icon
+            style="font-size: 20px; margin-right: 10px"
+            name="alert-circle-outline"
+          ></ion-icon>
+          Condiciones de uso
+        </h2>
+
+        <div class="content-frame">
+          <div class="terms-container">
+            <h3>Topmai - Términos y Condiciones</h3>
+            <p>
+              Topmai es un app marketplace basado en la compra y venta de artículos nuevos y de segunda mano, 
+              facilitando el contacto C2C a través de las herramientas que conforman esta aplicación. Para el buen 
+              funcionamiento de la comunidad, necesitamos que sigas los Términos y Condiciones de uso propuestos, 
+              los cuales estarán vigentes desde el momento del lanzamiento de Topmai.
+            </p>
+            
+            <h4>Términos y condiciones</h4>
+            <p>
+              El uso de la app implica la aceptación íntegra de estos Términos y Condiciones. En caso de no estar de acuerdo 
+              con todo o parte de estos Términos y Condiciones, el Usuario debe abstenerse de instalar y utilizar la app.
+            </p>
+            
+            <p>
+              Para poder utilizar la app es necesario el previo registro del Usuario, la aceptación de los presentes 
+              Términos y Condiciones y la Política de Privacidad y de cookies.
+            </p>
+        
+            <p>
+              El Usuario se obliga a utilizar el Servicio conforme a lo establecido en la ley de México, la moral, 
+              el orden público y los presentes Términos y Condiciones. Asimismo, se obliga a hacer un uso adecuado del 
+              Servicio y a no emplearlo para realizar actividades ilícitas o constitutivas de delito, que atenten contra 
+              los derechos de terceros o que infrinjan cualquier norma del ordenamiento jurídico.
+            </p>
+        
+            <p>
+              Topmai se reserva el derecho a impedir el uso de la app, ya sea de forma temporal o definitiva, a cualquier 
+              Usuario que infrinja cualquiera de las normas establecidas en estos Términos y Condiciones, la ley o la moral.
+            </p>
+        
+            <p>
+              Topmai no es propietaria de ninguno de los artículos en venta o vendidos a través de su plataforma y no es 
+              parte en la transacción de compraventa llevada a cabo exclusivamente entre compradores y vendedores ni revisa 
+              o valida los productos que los Usuarios ofrecen a través de la app, por lo que Topmai no será responsable, ni 
+              directa ni indirectamente, ni subsidiariamente, de los daños y perjuicios de cualquier naturaleza derivados de 
+              la utilización y contratación de los contenidos y de las actividades de los Usuarios y/o de terceros a través 
+              del Servicio así como de la falta de licitud, fiabilidad, utilidad, veracidad, exactitud, exhaustividad y 
+              actualidad de los mismos.
+            </p>
+        
+            <p>
+              Los derechos de propiedad industrial e intelectual sobre las obras, prestaciones protegidas y cualesquiera 
+              contenidos o elementos sobre los que recaigan derechos de propiedad intelectual e industrial que se usen en el 
+              Servicio pertenecen a sus legítimos titulares. El Usuario no adquirirá por el uso del Servicio ningún derecho 
+              de propiedad intelectual o industrial, ni licencia de uso alguna sobre tales elementos.
+            </p>
+        
+            <p>
+              A la hora de publicar sus anuncios el Usuario deberá tener en cuenta algunas consideraciones, incluyendo las siguientes: 
+              No está permitido publicar anuncios con imágenes de contenido sexual. No está permitido publicar anuncios relacionados 
+              con el sexo, el erotismo o el fetichismo, así como tampoco relacionados con masajes, servicios de compañía o amistad.
+            </p>
+        
+            <p>
+              Los Usuarios podrán incrementar la visibilidad de sus anuncios en Topmai a través de la contratación de servicios de 
+              preferencias publicitarias («servicios de visibilidad»).
+            </p>
+        
+            <p>
+              Topmai cuenta con un servicio de envío integrado. Este servicio de envío permite realizar envíos de los productos de los 
+              Usuarios a través de Topmai de forma segura.
+            </p>
+        
+            <p>
+              Todos los pagos realizados utilizando el sistema de pagos de Topmai son seguros y están protegidos de tal modo que el dinero 
+              no se transferirá al vendedor hasta que hayan transcurrido 48 horas a contar desde la recepción del paquete por parte del 
+              comprador y siempre y cuando éste no haya manifestado su disconformidad con el producto recibido.
+            </p>
+        
+            <p>
+              Topmai es una aplicación que actúa como mero intermediario entre el vendedor y el comprador. Topmai no es propietaria de ninguno 
+              de los artículos en venta o vendidos a través de su plataforma y no es parte en la compraventa llevada a cabo exclusivamente entre 
+              compradores y vendedores.
+            </p>
+        
+            <p>
+              Si cualquier cláusula incluida en los presentes Términos y Condiciones fuese declarada total o parcialmente, nula o ineficaz, tal 
+              nulidad o ineficacia tan solo afectará a dicha disposición o a la parte de la misma que resulte nula o ineficaz, subsistiendo los 
+              presentes Términos y Condiciones en todo lo demás.
+            </p>
+        
+            <p>
+              Nuestra prioridad es ofrecer a los compradores una experiencia de compra segura. Por eso, se aplica una tasa de Protección al comprador 
+              en el momento del pago a través de Topmai.
+            </p>
+        
+            <p>
+              Nuestra prioridad es garantizar que el proceso de compra en Topmai es totalmente seguro. Por eso, cuando pagas a través de Topmai 
+              estás bajo nuestra protección al comprador.
+            </p>
+          </div>
+        </div>
+        
+
+        <ion-item class="content-check">
+          <ion-checkbox
+            style="margin: 10px 0"
+            class="check-product"
+            color="success"
+            slot="start"
+            formControlName="check"
+            labelPlacement="end"
+          >
+            Aceptar Términos y condiciones</ion-checkbox
+          >
+        </ion-item>
+      </ion-list>
+
+      <ion-row class="row" class="ion-no-padding" no-padding>
+        <ion-col size="1"> </ion-col>
+        <ion-col size="10">
+          <ion-text style="font-size: small; font-weight: 500"
+            >Complete los datos y presione para continuar:</ion-text
+          >
+          <ion-button
+            [disabled]="registerUserForm.invalid"
+            (click)="crearperfil()"
+            style="
+              --background: #4cd080;
+              margin-top: 10px;
+              margin-bottom: 20px;
+              border-radius: 20px;
+            "
+            expand="block"
+          >
+            <span>Finalizar registro</span>
+          </ion-button>
+        </ion-col>
+        <ion-col size="1"> </ion-col>
+      </ion-row>
+    </form>
+  </section>
+</ion-content>
+

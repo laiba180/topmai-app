@@ -1,0 +1,28 @@
+.color-header {
+    height: 40px;
+}
+
+ion-header::after {
+    background-image: none;
+}
+ion-toolbar{
+	--border-width: 0px !important;
+}
+.content-sal{
+	display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    flex: 1;
+    padding-bottom: 20px;
+}
+.content-balance{
+	margin: 10px;
+    background-image: url('../../../assets/back.png');
+    background-size: cover;
+    border-radius: 10px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

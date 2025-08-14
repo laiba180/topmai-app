@@ -1,0 +1,45 @@
+<ion-content>
+	<ion-item lines="none" style="height: 54px;" id="canceltopSwipe">
+    	<ion-icon name="close" slot="end" (click)="close()" style="font-size: 30px; color: #000"></ion-icon>
+  	</ion-item>
+
+  	<div>
+  		<img src="../assets/topmai.svg" class="img-logo">
+  	</div>
+  	<p class="info-version">{{ 'VERSION' | translate }} {{versionApp}}</p>
+  	<p class="info-version2">{{versionApp}}</p>
+  	<p class="info-version3">Copyright © Topmai Software, 2022</p>
+
+  	<p class="title-info">{{ 'SIGUENOS_EN' | translate }}bl:</p>
+
+  	<ion-grid>
+        <ion-row>
+            <ion-col size="4">
+                <a href="https://www.facebook.com/Topmai-App-101393159264570" title="">
+                	<ion-icon name="logo-facebook"></ion-icon> <p>Topmai App</p>
+                </a>
+            </ion-col>
+            <ion-col size="4">
+                <a href="https://www.instagram.com/topmaiapp" title="">
+                	<ion-icon name="logo-instagram"></ion-icon> <p>&#64;topmaiapp</p>
+                </a>
+            </ion-col>
+            <ion-col size="4">
+                <a href="https://x.com/Topmai_app" title="">
+                	<ion-icon name="logo-x"></ion-icon> <p>&#64;topmaiapp</p>
+                </a>
+            </ion-col>    
+        </ion-row>
+    </ion-grid>
+
+
+    <!--p class="title-info">Califícanos en 
+    	<span>Play Store</span>
+    	<span>Apple Store</span>
+    </p>
+
+    <ion-button size="small" (click)="publicar()" style="--background: #4cd080;--border-radius: 20px;height: 35px;margin: 0px auto;">
+        
+    </ion-button-->
+
+</ion-content>

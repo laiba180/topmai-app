@@ -1,0 +1,17 @@
+.badge-title{
+    color: rgb(76, 208, 128);
+    background-color: rgb(230, 249, 243);
+    font-weight: bold;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 15px;
+    border-radius: 50em;
+    line-height: 15px;
+}
+.danger{
+    --border-color: red;
+}

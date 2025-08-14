@@ -1,0 +1,29 @@
+<ion-header mode='ios'>
+  <ion-toolbar>
+      <ion-buttons slot="start" (click)="goBack()">
+          <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+      </ion-buttons>
+      <ion-title>Depósitos pendientes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div style="background: #FFFFFF;font-size: 14px;margin: 40px 10px 10px;padding: 30px;border-radius: 5px;text-align: center;" *ngIf="showEfec"> 
+    <p>No tienes depósitos en efectivo pendientes</p>
+  </div>
+
+  <ion-list>
+    <ion-item *ngFor="let item of payments" lines="none">
+      <div>
+        <p>{{item.dateTime | date: 'dd-MM-YYYY'}}</p>
+        <p>Referencia: <span style="font-weight: bold; font-size: 13px;">{{item.reference}}</span></p>
+        <p class="item-price">${{item.amount | number : '1.2-2'}}</p>
+      </div>
+      <ion-button slot="end" fill="clear" (click)="showCodeBar(item)">
+        <ion-icon name="qr-code-outline" style="font-size: 25px;"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

@@ -1,0 +1,35 @@
+<ion-content>
+	<ion-item lines="none" style="height: 54px;" id="canceltopSwipe">
+		<ion-label *ngIf="index == 0">{{ 'TERMINOS_CONDICIONES' | translate }}</ion-label>
+		<ion-label *ngIf="index == 1">{{ 'POLITICAS_PRIVACIDAD' | translate }}</ion-label>
+    	<ion-icon name="close" slot="end" (click)="close()" style="font-size: 30px; color: #000"></ion-icon>
+  	</ion-item>
+  	<pre *ngIf="index == 0" style="word-wrap: break-word; white-space: pre-wrap;">
+		{{ 'DESCRIPCION_TOPMAI' | translate }}
+		{{ 'TERMINOS_CONDICIONES' | translate }}
+		{{ 'ACEPTACION_TERMINOS' | translate }}
+		{{ 'REGISTRO_NECESARIO' | translate }}
+		{{ 'NORMAS_USO' | translate }}
+		{{ 'EXCLUSION_USUARIOS' | translate }}
+		{{ 'EXCLUSION_RESPONSABILIDAD' | translate }}
+		{{ 'PROPIEDAD_INTELECTUAL' | translate }}
+		{{ 'PUBLICACION_ANUNCIOS' | translate }}
+		{{ 'SERVICIOS_VISIBILIDAD' | translate }}
+		{{ 'SERVICIO_ENVIO' | translate }}
+		{{ 'SEGURIDAD' | translate }}
+		{{ 'MEDIACIONES' | translate }}
+		{{ 'NULIDAD_CLAUSULAS' | translate }}
+		{{ 'TASA_PROTECCION' | translate }}
+		{{ 'PROTECCION_COMPRADOR' | translate }}
+		</pre>
+		<pre *ngIf="index == 1"style="word-wrap: break-word; white-space: pre-wrap;"> {{ 'POLITICA_PRIVACIDAD_TITULO' | translate }}
+
+			{{ 'POLITICA_PRIVACIDAD_INTRO' | translate }}
+			{{ 'INFORMACION_RECOGIDA' | translate }}
+			{{ 'USO_INFORMACION' | translate }}
+			{{ 'COMPROMISO_SEGURIDAD' | translate }}
+			{{ 'COOKIES' | translate }}
+			{{ 'ENLACES_TERCEROS' | translate }}
+			{{ 'CONTROL_INFORMACION' | translate }}
+			{{ 'CAMBIOS_POLITICA' | translate }} </pre>
+</ion-content>

@@ -1,0 +1,189 @@
+<!--cdk-virtual-scroll-viewport class="cdk-viewport" itemSize="100" minBufferPx="900" maxBufferPx="1350" #cdkV id="cdkV"-->
+
+<ion-grid
+  class="ion-gridanother"
+  style="padding: 0px; margin-top: 5px"
+  id="gridCdk"
+  #gridCdk
+>
+  <ion-row>
+    <ion-col
+      (click)="openSellerProfileModel(item.Id)"
+      style="font-size: 12px"
+      *ngFor="let item of publications"
+      size="6"
+    >
+      <ion-spinner
+        name="dots"
+        [style.visibility]="viewImage ? 'hidden' : 'visible'"
+        color="primary"
+      ></ion-spinner>
+      <ion-img
+        [src]="
+          item.UrlPrincipalImage === null || item.UrlPrincipalImage === ''
+            ? 'assets/nodisponible.png'
+            : item.UrlPrincipalImage
+        "
+        (ionImgDidLoad)="loadImage(item)"
+        (ionError)="errorLoad(item)"
+        class="img-pub"
+      ></ion-img>
+      <ion-row style="min-height: 70px">
+        <ion-col style="padding-bottom: 0px; text-align: left">
+          <span
+            style="
+              font-size: 13px;
+              overflow: hidden;
+              display: -webkit-box;
+              -webkit-line-clamp: 1;
+              -webkit-box-orient: vertical;
+              font-weight: 500;
+              margin-bottom: 5px;
+            "
+            >{{ item.Name }}
+          </span>
+          <p
+            style="color: #4cd080; font-size: 11px; margin: 0px"
+            *ngIf="item.HasFreeShippment"
+          >
+          {{ envioGratisText }}
+          </p>
+          <p
+            style="color: #444; font-size: 11px; margin: 0px"
+            *ngIf="item.ShippmentPrice !== null"
+          >
+          {{ envioText }}: ${{ item.ShippmentPrice | currency : "2" : "" }}
+            {{ item.CurrencyAbbreviation }}
+          </p>
+          <p
+            style="color: #a5a5a5; font-size: 11px; margin: 3px 0px"
+            *ngIf="
+              item.Condition !== 'Sin especificar' && item.Condition !== ''
+            "
+          >
+          {{ traducirCondicion(item.Condition) }}
+          </p>
+          <p
+            style="color: #444; font-size: 11px; margin: 0px"
+            *ngIf="item.Publisher !== null"
+          >
+            <span *ngIf="item.City !== null">{{
+              item.City
+            }}</span
+            ><span *ngIf="item.State !== null"
+              >, {{ item.State }}</span
+            >
+          </p>
+        </ion-col>
+      </ion-row>
+      <ion-row
+        style="
+          display: flex;
+          justify-content: space-between;
+          padding: 0px 5px;
+          align-items: center;
+        "
+      >
+        <div style="color: #6a7586">
+          <span
+            style="
+              color: #df2e24;
+              margin-right: 5px;
+              font-size: 15px;
+              font-weight: bold;
+            "
+            >${{ item.Price | currency : "2" : "" }}
+            {{ item.CurrencyAbbreviation }}</span
+          >
+          <span style="margin-left: 5px" *ngIf="item.PriceNote"
+            >$<s>{{ item.PriceNote | currency : "2" : "" }}</s>
+            {{ item.CurrencyAbbreviation }}</span
+          >
+        </div>
+        <p
+          style="
+            color: #6a7586;
+            display: flex;
+            align-items: center;
+            font-size: 10px;
+            margin: 3px 0px;
+          "
+          *ngIf="item.Visits !== null"
+        >
+          <ion-icon name="eye-outline" style="margin-right: 5px"></ion-icon> ({{
+            item.Visits
+          }})
+          <!--img style="height: 17px; width: 17px; border-radius: 50em;margin-left: 5px;" [src]="item.publisher.image.urlImage == null || item.publisher.image.urlImage == '' ? 'assets/avatarassetsimage.png' : item.publisher.image.urlImage" referrerpolicy="no-referrer" /-->
+        </p>
+      </ion-row>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+<!--/cdk-virtual-scroll-viewport-->
+
+<ion-grid
+  [style.visibility]="cargando && itemsVirticale !== [] ? 'hidden' : 'visible'"
+  style="--ion-grid-columns: 10; padding: 0px; margin-top: 10px; width: 100%"
+>
+  <ion-row>
+    <ion-col style="font-size: 12px" size="5">
+      <ion-thumbnail slot="start">
+        <ion-skeleton-text></ion-skeleton-text>
+      </ion-thumbnail>
+      <ion-skeleton-text
+        animated
+        style="width: 100%; line-height: 150px"
+      ></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 80%"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+    </ion-col>
+    <ion-col style="font-size: 12px" size="5">
+      <ion-thumbnail slot="start">
+        <ion-skeleton-text></ion-skeleton-text>
+      </ion-thumbnail>
+      <ion-skeleton-text
+        animated
+        style="width: 100%; line-height: 150px"
+      ></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 80%"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+    </ion-col>
+    <ion-col style="font-size: 12px" size="5">
+      <ion-thumbnail slot="start">
+        <ion-skeleton-text></ion-skeleton-text>
+      </ion-thumbnail>
+      <ion-skeleton-text
+        animated
+        style="width: 100%; line-height: 150px"
+      ></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 80%"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+    </ion-col>
+
+    <ion-col style="font-size: 12px" size="5">
+      <ion-thumbnail slot="start">
+        <ion-skeleton-text></ion-skeleton-text>
+      </ion-thumbnail>
+      <ion-skeleton-text
+        animated
+        style="width: 100%; line-height: 150px"
+      ></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 80%"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+      <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+<ion-infinite-scroll
+  position="bottom"
+  threshold="40%"
+  (ionInfinite)="loadData($event)"
+>
+  <ion-infinite-scroll-content loadingSpinner="bubbles" class="loadingspinner">
+  </ion-infinite-scroll-content>
+</ion-infinite-scroll>

@@ -1,0 +1,156 @@
+ion-header::after {
+    background-image: none;
+}
+ion-toolbar{
+    --border-width: 0px !important;
+}
+ion-content {
+    --background: white;
+}
+
+.badge-title{
+    color: rgb(76, 208, 128);
+    background-color: rgb(230, 249, 243);
+    font-weight: bold;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 15px;
+    border-radius: 50em;
+    line-height: 15px;
+}
+
+.card-info{
+    width: 80%;
+    margin: auto;
+    margin-top: 25px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    margin-bottom: 30px;
+    box-shadow: none;
+}
+
+.item-price{
+    width: 150px;
+    margin: auto;
+    margin-top: 30px;
+}
+
+.danger{
+    --border-color: red;
+}
+ion-footer::before {
+    background-image: none;
+}
+
+.middle-part {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    padding: 30px;
+    height: 100%;
+    background-color: #fff;
+}
+
+.money-input:focus {
+    outline: none;
+}
+
+.money-input {
+    border: none;
+    font-size: 35px;
+    caret-color: #17c169;
+}
+
+.color-footer {
+    background: #e8e7e7;
+    height: 195px;
+    padding-top: 5px;
+}
+
+.btn-1 {
+    background: #FFFFFF;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    padding: 0px;
+    margin: 3px;
+    height: 40px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-rec {
+    background: #17c169;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    padding: 0px;
+    margin: 3px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#identificador-animaciones-al-click {
+
+    &:active{
+        // transform:translate3d(5px);
+        // transform: scale(1.2, 1,2);
+        transform: scale(1.07);
+        box-shadow:0px 8px 16px 9px #7faeff!important;
+        background-color: #3880ff;
+    }
+    &:hover
+    {
+      // box-shadow:1px 1px 8px 5px black;
+      color:rgb(38, 37, 37);
+      border:0.5px solid #3880ff;
+    }
+}
+
+.content-bank{
+    background-color: #eee;
+    padding: 40px 10px;
+    display: flex;
+    align-items: center;
+    div{
+        flex: 1;
+        width: 95%;
+    }
+}
+
+.content-infoB{
+    display: flex;
+    align-items: center;
+    .title-bank{
+        font-size: 12px;
+        padding: 0px 10px;
+        width: 90px;
+        color: #222;
+        font-weight: bold;
+    }
+}
+
+.info-account{
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0px;
+}
+.info-alias{
+    margin: 5px;
+    text-align: center;
+    font-size: 13px;
+}
+
+

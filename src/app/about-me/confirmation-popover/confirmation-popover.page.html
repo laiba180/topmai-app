@@ -1,0 +1,125 @@
+<ion-content style="position: relative">
+  <div (click)="dismiss()" style="position: fixed; top: 10px; right: 5px; z-index: 4">
+    <ion-icon style="font-size:30px; color: #c6c5c5" name="close-circle"></ion-icon>
+  </div>
+
+
+    <div style="padding: 20px 10px;">
+      <div style="text-align: center;">
+        {{ 'AGREGAR_DIRECCION' | translate }}
+      </div>
+
+      <form [formGroup]="registerDirForm">
+      <ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div [ngClass]="{'danger': formErrors.name}">{{ 'NOMBRE' | translate }}:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input formControlName="name" placeholder="{{ 'NOMBRE' | translate }}" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div [ngClass]="{'danger': formErrors.lastName}">{{ 'APELLIDO' | translate }}:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input formControlName="lastName" placeholder="{{ 'APELLIDO' | translate }}" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div [ngClass]="{'danger': formErrors.phone}">{{ 'TELEFONO' | translate }}:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input formControlName="phone" placeholder="{{ 'TELEFONO' | translate }}" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div [ngClass]="{'danger': formErrors.mail}">{{ 'EMAIL' | translate }}:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input formControlName="mail" placeholder="{{ 'EMAIL' | translate }}" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 10px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div [ngClass]="{'danger': formErrors.street}">{{ 'DIRECCION' | translate }}:</div>
+        </ion-col>
+        <ion-col style="display: flex; align-items: center">
+          <ion-input formControlName="street" placeholder="{{ 'DIRECCION' | translate }}" style="width: 100%; display: block"></ion-input>
+        </ion-col>
+        <!--ion-col size="1">
+          <div style="color:#df2b26;align-items:center;text-align: right; display: flex; justify-content:center; align-items: center; flex-direction: column">
+            <ion-icon style="font-size:23px; display: block; margin-bottom: 3px" name="location"></ion-icon>
+            <div style="color: black; font-size: 12px">ABS</div>
+          </div>
+        </ion-col-->
+      </ion-row>
+
+      <!--ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div>Sector:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input  formControlName="neighborhood" placeholder="Ingrese el sector" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div>Número:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input  formControlName="departmentNumber" placeholder="Ingrese el número de departamento" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row-->
+
+      <ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div [ngClass]="{'danger': formErrors.province}">{{ 'PROVINCIA' | translate }}:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input formControlName="province" placeholder="{{ 'PROVINCIA' | translate }}" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div [ngClass]="{'danger': formErrors.city}">{{ 'CIUDAD' | translate }}:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input formControlName="city" placeholder="{{ 'CIUDAD' | translate }}" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 20px">
+        <ion-col size="3" style="display: flex;align-items: center">
+          <div [ngClass]="{'danger': formErrors.postalCode}">{{ 'CODIGO_POSTAL' | translate }}:</div>
+        </ion-col>
+        <ion-col>
+          <ion-input formControlName="postalCode" placeholder="{{ 'CODIGO_POSTAL' | translate }}" style="width: 100%"></ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row style="margin-top: 20px">
+        <ion-col size="12" style="display: flex;align-items: center">
+          <ion-item lines="none">
+            <ion-label style="font-size: 14px;">{{ 'SELECCIONAR_COMO_PREDETERMINADA' | translate }}</ion-label>
+            <ion-toggle formControlName="active" color="success"></ion-toggle>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+
+        <div (click)="saveAddress()" style="margin-top:15px;border-radius:20px; background: #4cd080; color: #FFFFFF; display: flex; align-items: center; height :40px; justify-content: center">
+          {{ 'AGREGAR' | translate }}
+        </div>
+
+      </form>
+    </div>
+
+</ion-content>

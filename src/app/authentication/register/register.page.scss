@@ -1,0 +1,36 @@
+.register {
+  &__user {
+    border: 1px solid #dddfe2;
+    border-radius: 15px;
+    margin-bottom: 10px;
+
+    display: grid;
+    grid-template-columns: max-content 1fr;
+
+    & ion-select {
+      padding: 0 20px;
+      font-size: 15px;
+      min-height: 45px !important;
+    }
+
+    & ion-input {
+      text-align: start;
+      border: none;
+      margin-bottom: 0;
+    }
+  }
+}
+
+ion-segment-button {
+  text-transform: initial;
+  --color-checked: #2faae1 !important;
+  --indicator-color: #4cd080 !important;
+}
+
+ion-segment {
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.sc-ion-input-md-h {
+  min-height: 45px !important;
+}

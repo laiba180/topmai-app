@@ -1,0 +1,98 @@
+<ion-content>
+	<ion-item lines="none" id="canceltopProduct">
+		<ion-icon name="close" slot="end" (click)="dismiss()" style="font-size: 30px; color: #000"></ion-icon>
+	</ion-item>
+	
+	<p class="title-rt">{{ 'CONFIRMAR_TRANSACCION' | translate }}</p>
+	
+	<p class="price-rt">$ {{ amount | currency:'2':""}} MXN</p>
+
+	<p style="font-size: 12px;text-align: center;">{{ 'INGRESE_PIN_SEGURIDAD' | translate }}</p>
+
+	<div [formGroup]="confirmPinForm">
+	
+		<ion-grid style="padding: 5px 10px;">
+			<ion-row> 
+				<ion-col size="2">
+					<ion-input readonly #code1 id="code1" formControlName="montoretiro1" type="password" class="pin-input" [ngClass]="{'danger': formErrors.montoretiro1}" maxlength="1"></ion-input>
+				</ion-col> 
+				<ion-col size="2">
+					<ion-input readonly #code2 id="code2" formControlName="montoretiro2" type="password" class="pin-input" [ngClass]="{'danger': formErrors.montoretiro2}" maxlength="1"></ion-input>
+				</ion-col>
+				<ion-col size="2">
+					<ion-input readonly #code3 id="code3" formControlName="montoretiro3" type="password" class="pin-input" [ngClass]="{'danger': formErrors.montoretiro3}" maxlength="1"></ion-input>
+				</ion-col>
+				<ion-col size="2">
+					<ion-input readonly #code4 id="code4" formControlName="montoretiro4" type="password" class="pin-input" [ngClass]="{'danger': formErrors.montoretiro4}" maxlength="1"></ion-input>
+				</ion-col>
+				<ion-col size="2">
+					<ion-input readonly #code5 id="code5" formControlName="montoretiro5" type="password" class="pin-input" [ngClass]="{'danger': formErrors.montoretiro5}" maxlength="1"></ion-input>
+				</ion-col>
+				<ion-col size="2">
+					<ion-input readonly #code6 id="code6" formControlName="montoretiro6" type="password" class="pin-input" [ngClass]="{'danger': formErrors.montoretiro6}" maxlength="1"></ion-input>
+				</ion-col>
+			</ion-row>
+		</ion-grid>
+
+		<!--div style="margin-top: 10px;padding: 10px;">
+		    <ion-button mode='ios' style="--background: #35CA75;--border-radius: 20px;" expand="block" (click)="confirm()">Confirmar</ion-button>
+		</div-->
+
+	</div>
+</ion-content>
+
+<ion-footer class="color-footer">
+    <ion-grid style="padding: 0px; margin:0px;">
+        <ion-row style="padding: 0px; margin:0px;">
+            <ion-col id="identificador-animaciones-al-click" (click)="uno()" class="btn-1">
+                <div>1</div>
+            </ion-col>
+            <ion-col id="identificador-animaciones-al-click" (click)="dos()" class="btn-1">
+                <div>2</div>
+            </ion-col>
+            <ion-col id="identificador-animaciones-al-click" (click)="tres()" class="btn-1">
+                <div>3</div>
+            </ion-col>
+            <ion-col id="identificador-animaciones-al-click" (click)="borrar()" size="3" class="btn-1">
+                <div><ion-icon name="chevron-back-outline"></ion-icon></div>
+            </ion-col>
+        </ion-row>
+        <ion-row style="padding: 0px; margin:0px;">
+            <ion-col style="padding: 0px">
+                <ion-row>
+                    <ion-col id="identificador-animaciones-al-click" (click)="cuatro()" class="btn-1">
+                        4
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="cinco()" class="btn-1">
+                        5
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="seis()" class="btn-1">
+                        6
+                    </ion-col>
+                </ion-row>
+                <ion-row>
+                    <ion-col id="identificador-animaciones-al-click" (click)="siete()" class="btn-1">
+                        7
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="ocho()" class="btn-1">
+                        8
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="nueve()" class="btn-1">
+                        9
+                    </ion-col>
+                </ion-row>
+                <ion-row>
+                    <ion-col id="identificador-animaciones-al-click" (click)="cero()" class="btn-1">
+                        0
+                    </ion-col>
+                    <ion-col id="identificador-animaciones-al-click" (click)="punto()" style="--width: 10px" class="btn-1">
+                        ,
+                    </ion-col>
+                </ion-row>
+            </ion-col>
+            <ion-col (click)="confirm()" id="identificador-animaciones-al-click" size="3" class="btn-rec">
+                <div>{{ 'CONFIRMAR' | translate }}</div>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+</ion-footer>

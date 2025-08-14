@@ -1,0 +1,28 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="dismiss()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'MI-QR' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+	<div class="conten-qr">
+		<div class="card-qr">
+			<img class="profilePic" [src]="getAvatarUrl(infoperfiltoview)" >
+			<ion-item lines="none">
+	            <ion-label class="label-user" *ngIf="infoperfiltoview" style="margin-bottom: 0px;text-align: center;margin-top: 0px;">
+	            	 <h2 style="font-size: 12px;color: #666;margin-top: 3px;">{{infoperfiltoview.Country}}</h2>
+	                <h2 style="font-size: 15px;font-weight: 500;display: flex;align-items: center;justify-content: center;">{{infoperfiltoview.FullName}}
+	                	<ion-icon name="person" *ngIf="infoperfiltoview.GenderId == '0c9db398-eff4-45a5-84c4-0e5b574e5814'" style="margin-left: 8px; color: #2196f3;"></ion-icon>
+	                	<ion-icon name="person" *ngIf="infoperfiltoview.GenderId == '46a639b9-bf8c-46ba-8523-2cccd076b83b'" style="margin-left: 8px; color: #f44336;"></ion-icon>
+						<ion-icon name="person" *ngIf="infoperfiltoview.GenderId == '627862d3-6c8d-4fe2-8595-10ef9148643b'" style="margin-left: 8px; color: #000;"></ion-icon>
+	                </h2>     
+	            </ion-label>
+	        </ion-item>
+	        <qr-code [value]="codeGenerate" size="220" centerImageSrc="{{imageProfile}}" centerImageSize="40" errorCorrectionLevel="M"></qr-code>
+	        <p class="text-qr">{{ 'ESCANEE-QR' | translate }}</p>
+		</div>
+	</div>
+</ion-content>

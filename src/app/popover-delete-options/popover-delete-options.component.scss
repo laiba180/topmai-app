@@ -1,0 +1,46 @@
+/* Título alineado a la izquierda, padding reducido */
+.popover-header {
+    font-weight: bold;
+    text-align: left;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 16px;
+    --background: transparent;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  /* Opciones: centramos solo el texto usando un div interno */
+  .popover-option {
+    color: #000;
+    font-weight: normal;
+    --background: transparent;
+    /* eliminamos text-align aquí para evitar conflictos */
+  }
+  
+  /* Centrar contenido interno de opciones */
+  .popover-option > .ion-text {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+  
+  /* Solo cancelar en rojo y negrita */
+  .popover-option.cancel > .ion-text {
+    color: #EC221F !important;
+    font-weight: bold;
+  }
+  
+  /* Líneas horizontales completas */
+  ion-item[lines="full"] {
+    --inner-border-style: solid;
+    --inner-border-color: #ccc;
+    border-left: none !important;
+    border-right: none !important;
+  }
+  
+  /* Asegurar que lista y items no tengan padding/margin */
+  ion-list, ion-item {
+    margin: 0;
+    padding: 0;
+  }
+  

@@ -1,0 +1,136 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="goBack()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'MONEDERO' | translate }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+    <hr style="border-top: 10px solid #efeeee;">
+
+    <div style="margin: 10px" class="content-balance">
+        <div (click)="gotoBalance()" style="font-size: 15px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center; font-weight: bold;">
+            <div class="content-sal">
+                <ion-icon name="wallet-outline" style="font-size: 35px; color: #fff;margin-top: 15px;"></ion-icon>
+                <ion-spinner name="lines" style="font-size: 18px;margin: 10px 0px;" *ngIf="loading"></ion-spinner>
+                <p style="display: block; width: 100%; font-size: 20px;text-align: center;font-weight: 500;margin-top: 10px;margin-bottom: 0px;color: #fff;" *ngIf="!loading" (click)="getSaldo()"> {{ 'SALDO' | translate }}
+                    ${{balance | number : '1.2-2'}}</p>
+                <p style="margin: 3px 0px 0px;font-size: 13px;color: #ffffff;font-weight: bold;">{{ 'PENDIENTE' | translate }}: ${{pending | number : '1.2-2'}}</p>
+            </div>
+            <ion-icon style="width: 10%;font-size:23px;display: block; color: #ffffff;position: absolute;right: 10px;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div>
+
+    <!--div style="margin: 10px">
+
+        <div (click)="gotoAddcard()" style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+            <ion-icon name="card-outline" style="font-size: 30px; color: #4cd080;"></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 15px;"> Tarjetas</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div-->
+
+
+    <hr style="border-top: 10px solid #efeeee;">
+
+
+    <!-- 
+    <div style="margin: 10px">
+
+        <div style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+            <ion-icon name="cash-outline" style="font-size: 30px; color: rgb(255, 255, 255); " alt=""></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 15px;"> Recibir Dinero</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div>
+    <div style="margin: 10px">
+
+        <div style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+            <ion-icon name="card-outline" style="font-size: 30px; color: rgb(255, 255, 255);" alt=""></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 15px;"> Enviar Dinero</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div>
+    <div style="margin: 10px">
+
+        <div style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+            <img src="assets/imgs/SVG/dinero.svg" style="font-size: 30px;" alt="">
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 15px;"> Transferir a tarjeta bancana/nro de movil</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div> -->
+    <!--div style="margin: 10px">
+
+        <div style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+            <ion-icon name="cash-outline" style="font-size: 25px; color: #aaa;" alt=""></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 14px;"> Recibir Dinero</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div-->
+
+    <!--div style="margin: 10px">
+
+        <div (click)="goToTransfer()" style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+            <ion-icon name="arrow-redo-outline" style="font-size: 25px; color:  #aaa;" alt=""></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 14px;"> Enviar Dinero</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div-->
+
+    <!--div style="margin: 10px">
+
+        <div (click)="presentModal()" style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+
+            <ion-icon name="person-outline" style="font-size: 25px; color: #aaa;"></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 14px;"> Retirar Saldo</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div-->
+
+    <div style="margin: 10px">
+
+        <div (click)="gotoBankAccount()" style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+
+            <ion-icon name="id-card-outline" style="font-size: 25px; color: #aaa;"></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 14px;">{{ 'MIS-CUENTAS-B' | translate }}</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div> 
+
+    <!--div style="margin: 10px">
+
+        <div (click)="gotoAddcard()" style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+
+            <ion-icon name="card-outline" style="font-size: 25px; color: #aaa;"></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 14px;"> Mis tarjetas</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div-->
+
+    <div *ngIf="hasPin" style="margin: 10px">
+
+        <div (click)="presentModal()" style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+
+            <ion-icon name="keypad-outline" style="font-size: 25px; color: #aaa;"></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 14px;">{{ 'RESTABLECER_PIN' | translate }}</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div>
+
+    <!--div style="margin: 10px">
+
+        <div style="font-size: 12px;margin-top: 10px;display: flex; justify-content: space-between;align-items: center">
+            <ion-icon name="shield-checkmark-outline" style="font-size: 30px; color: #4cd080;"></ion-icon>
+            <p style="display: block; width: 90%; margin-left: 20px; font-size: 15px;"> Seguridad de pagos</p>
+            <ion-icon style="width: 10%;font-size:20px;display: block; color: #75767763;" name="chevron-forward-outline"></ion-icon>
+        </div>
+    </div-->
+
+
+
+
+
+</ion-content>

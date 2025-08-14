@@ -1,0 +1,79 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <div style="display: flex; justify-content: space-between;align-items: center;padding: 5px">
+
+        <ion-buttons slot="start" (click)="goBack()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'DETALLE_TRANSACCION' | translate }}</ion-title>
+        <!--div>
+            <ion-icon (click)="generatePDF()" style="font-size: 22px; color: white; background-color: rgba(0, 0, 0, 0.44); border-radius: 50em;padding: 5px;z-index: 999;" name="share-outline"></ion-icon>
+        </div-->
+        </div>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+    <!--Payment-->
+<div *ngIf="payment">
+    <ion-item>
+        <ion-label position="stacked">{{ 'FECHA' | translate }}</ion-label>
+        <ion-label>{{payment.date | date: 'dd/MM/yyyy'}}</ion-label>
+    </ion-item>
+
+    <ion-item>
+        <ion-label position="stacked">{{ 'TIPO_MOVIMIENTO' | translate }}</ion-label>
+        <ion-label >{{ 'TRANSFERENCIA' | translate }}</ion-label>
+
+        <!--ion-label>{{payment.strPaymentMethods}}</ion-label-->
+    </ion-item>
+
+<!--   TODO: revisar esto:-->
+<!--    <div *ngIf="payment.strPaymentMethods == 'Normal' || payment.strPaymentMethods == 'Instantaneo'" style="font-size: 14px;overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">-->
+<!--        {{payment.userNameProfileOrigen}} <span *ngIf="item.strPaymentMethods == 'Normal'">a {{payment.userNameProfileDestionation}}</span>-->
+<!--    </div>-->
+
+    <ion-item>
+        <ion-label position="stacked">{{ 'MONTO' | translate }}</ion-label>
+        <ion-label>{{payment.amount | currency: 'MXN'}}</ion-label>
+    </ion-item>
+
+
+    <ion-item>
+        <ion-label position="stacked">{{ 'ESTADO' | translate }}</ion-label>
+        <ion-label >{{ 'COMPLETADO' | translate }}</ion-label>
+
+        <!--ion-label>{{payment.status}}</ion-label-->
+    </ion-item>
+</div>
+    <!--Movement-->
+    <span *ngIf="payment !== undefined && type==='Movement'">
+        <ion-item>
+            <ion-label position="stacked">{{ 'FECHA' | translate }}</ion-label>
+            <ion-label>{{payment.dateTime | date: 'dd/MM/yyyy'}}</ion-label>
+        </ion-item>
+        <ion-item>
+            <ion-label position="stacked">{{ 'TIPO_MOVIMIENTO' | translate }}</ion-label>
+            <ion-label *ngIf="payment.movementType.name === 'Input'">{{ 'RECARGA' | translate }}</ion-label>
+            <ion-label *ngIf="payment.movementType.name === 'Output'">{{ 'RETIRO' | translate }}</ion-label>
+
+        </ion-item>
+
+        <ion-item>
+            <ion-label position="stacked">{{ 'ESTADO' | translate }}</ion-label>
+            <ion-label>{{payment.status.name}}</ion-label>
+        </ion-item>
+
+        <ion-item>
+            <ion-label position="stacked">{{ 'MONTO' | translate }}</ion-label>
+            <ion-label>${{payment.amount | currency: 'MXN'}}</ion-label>
+        </ion-item>
+
+        <ion-item *ngIf="payment.movementType.name=='Input' ">
+            <ion-label position="stacked">{{ 'REFERENCIA' | translate }}</ion-label>
+            <ion-label>{{payment.detail}}</ion-label>
+        </ion-item>
+
+        </span>
+</ion-content>

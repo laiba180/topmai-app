@@ -1,0 +1,125 @@
+<ion-header mode='ios'>
+    <ion-toolbar>
+        <ion-buttons slot="start" (click)="goBack()">
+            <ion-icon style="font-size: 30px; " name="chevron-back-outline"></ion-icon>
+        </ion-buttons>
+        <ion-title>{{ 'DETALLE_OFERTA' | translate }}</ion-title>
+    </ion-toolbar>
+  
+</ion-header>
+
+<ion-content>
+
+  <div *ngIf="offer!=null">
+    
+    <ion-text style="font-size: 23px;"></ion-text>
+  
+    <p style="display: block; width: 100%; text-align: justify;color:#65676b;white-space: pre-line;"></p>
+    
+    <div style="padding: 10px;height: 180px;">
+    <img style="width: 140px;height: 150px; float: left;margin-right: 15px;" [src]="offer.publication.UrlPrincipalImage == null || offer.publication.UrlPrincipalImage == '' ? 'assets/nodisponible.png' : offer.publication.UrlPrincipalImage">
+    <div class="module line-clamp" style="margin-bottom: 5px;">
+        <ion-text style="font-size: 16px;font-weight: bold;">{{offer.publication.Name}}</ion-text>
+    </div>
+    <div class="module line-clamp" style="margin-bottom: 10px;">
+        <ion-text style="font-size: 12px; color:#65676b">{{offer.publication.Description}}</ion-text>
+    </div>
+
+    <ion-text style="font-size: 15px;color: red;"><b>${{offer.publication.Price | number:'1.2-2' }} MXN</b></ion-text>
+    
+    <ion-text *ngIf="offer.publication.ShippmentPrice!=null && offer.WithShippment" style="font-size: 11px;">{{ 'ENVIO' | translate }}: ${{offer.publication.ShippmentPrice}} MXN</ion-text>
+    <br>
+    <ion-text *ngIf="offer.publication.HasFreeShippment && offer.WithShippment" style="font-size: 11px;color:#4cd080;">{{ 'SIN_GRATIS' | translate }}</ion-text>
+    <ion-text *ngIf="!offer.WithShippment" style="font-size: 11px;">{{ 'SIN_ENVIO' | translate }}</ion-text>
+    <div
+    *ngIf="countdown"
+    style=" font-weight: bold; color: #ff5722; text-align: center; margin-top: 20px"
+  >
+    {{ countdown }}
+  </div>
+    </div>
+
+    <div style="height: 8px;background: #efeeee"></div>
+
+    <div style="padding: 10px;" class="content-data">
+        <p style="font-size: 18px;font-weight: bold;">{{ 'DETALLE' | translate }}</p>
+        <div class="item-line">
+            <p style="color:#666;">{{ 'OFERTA' | translate }}  
+            <span *ngIf="option==='recibidas'">{{ 'DEL_COMPRADOR' | translate }}</span>
+            <span *ngIf="option==='enviadas'">{{ 'ENVIADA' | translate }}</span></p>
+            <p>${{offer.Total | number:'1.2-2' }} MXN</p>
+        </div>
+
+        <div class="item-line">
+            <p style="color:#666;" *ngIf="option==='enviadas'">{{ 'TOTAL' | translate }} (envío + comisiones)</p>
+            <p *ngIf="option==='enviadas'">${{offer.TotalWithCommission | number:'1.2-2' }} MXN</p>
+        </div>
+
+        <div class="item-line">
+            <p style="color:#666;">{{ 'ESTADO' | translate }}</p>
+            <p>{{offer.status.Name}}</p>
+        </div>
+
+        <div class="item-line">
+            <p style="color:#666;">{{ 'CADUCA_EL' | translate }}</p>
+            <p>{{offer.EndDateTime | date: 'dd/MM/yyyy HH:mm'}}</p>
+        </div>
+
+        <div class="item-line">
+            <p style="color:#666;"><span *ngIf="option==='recibidas'">{{ 'COMPRADOR' | translate }}</span>
+            <span *ngIf="option==='enviadas'">{{ 'VENDEDOR' | translate }}</span> </p>
+            <p><span (click)="goToProfile()" style="color:#4cd080;font-weight: bold;">{{profileUrl}}</span></p>
+        </div>
+        
+        
+    </div>
+
+    <div style="height: 8px;background: #efeeee"></div>
+
+    <div style="padding: 10px;" class="content-data">
+
+        <div *ngIf="!offer.WithShippment">
+            <p style="font-size: 18px;font-weight: bold;">{{ 'DIRECCION_ENTREGA' | translate }}</p>
+            <div class="item-line">
+                <p style="color:#666;">{{ 'FECHA_HORA_ENCUENTRO' | translate }}:</p>
+                <p>{{offer.MeetingTime}}</p>
+            </div>
+            <div class="item-line">
+                <p style="color:#666;">{{ 'LUGAR_ENCUENTRO' | translate }}:</p>
+                <p>{{offer.MeetingPlace}}</p>
+            </div>
+            <div class="item-line">
+                <p style="color:#666;">{{ 'COLOR_ROPA' | translate }}:</p>
+                <p>{{offer.ClothingColor}}</p>
+            </div>
+        </div>
+
+        <div *ngIf="offer.withShippment">
+            <p style="font-size: 18px;font-weight: bold;">{{ 'DIRECCION_ENVIO' | translate }}</p>
+            <div class="item-line">
+                <p style="color:#666;">{{ 'CALLE' | translate }}:</p>
+                <p>{{offer.address.Street}}</p>
+            </div>
+            <div class="item-line">
+                <p style="color:#666;">{{ 'PROVINCIA' | translate }}:</p>
+                <p>{{offer.address.Province}}</p>
+            </div>
+            <div class="item-line">
+                <p style="color:#666;">{{ 'CIUDAD' | translate }}:</p>
+                <p>{{offer.address.City}}</p>
+            </div>
+            <div class="item-line">
+                <p style="color:#666;">{{ 'CODIGO_POSTAL' | translate }}:</p>
+                <p>{{offer.address.PostalCode}}</p>
+            </div>
+        </div>
+
+        <ion-button class="submitButton" expand="block" (click)="goToChat()">{{ 'IR_AL_CHAT' | translate }}</ion-button>
+    </div>
+    
+  </div>
+
+  
+
+ 
+</ion-content>

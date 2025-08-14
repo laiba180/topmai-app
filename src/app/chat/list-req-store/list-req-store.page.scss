@@ -1,0 +1,24 @@
+.color-header {
+    height: 40px;
+  }
+  
+  ion-content {
+    --ion-background-color: #efeeee;
+  }
+  
+  ion-item{
+    --background: #FFFFFF;
+    font-size: 13px;
+    margin: 10px 10px 10px;
+    border-radius: 5px;
+    padding: 15px 0px;
+    background: #FFFFFF;
+    p{
+      color: #666;
+      margin: 5px 0px;
+    }
+  }
+  .item-price{
+    font-size: 20px;
+    color: #000 !important;
+  }

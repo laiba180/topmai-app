@@ -1,0 +1,4 @@
+id:996986807569922
+appname:topmailoginsocial1
+
+ionic cordova plugin add cordova-plugin-facebook4 --variable APP_ID="996986807569922" --variable APP_NAME="topmailoginsocial1"

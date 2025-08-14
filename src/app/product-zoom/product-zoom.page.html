@@ -1,0 +1,28 @@
+<ion-content>
+  <ion-item lines="none" id="canceltopProduct">
+    <ion-icon
+      name="close"
+      slot="end"
+      (click)="dismiss()"
+      style="font-size: 30px; color: #000"
+    ></ion-icon>
+  </ion-item>
+  <div class="zoom-box">
+    <swiper-container
+      #slidesZoom
+      [pagination]="true"
+      [zoom]-[minRatio]="1"
+      [zoom]-[maxRatio]="3"
+      [zoom]-[toggle]="true"
+      [zoom]-[containerClass]="'swiper-zoom-container'"
+      [zoom]-[zoomedSlideClass]="'swiper-slide-zoomed'"
+      [options]="slideOpts"
+    >
+      <swiper-slide *ngFor="let image of images">
+        <div class="swiper-zoom-container">
+          <img class="card-img" src="{{image}}" />
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+</ion-content>

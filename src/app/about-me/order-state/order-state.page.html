@@ -1,0 +1,482 @@
+<ion-header [translucent]="true" mode="ios">
+  <ion-toolbar class="color-header">
+    <ion-buttons slot="start">
+      <ion-icon
+        (click)="goBack()"
+        slot="start"
+        Name="chevron-back-outline"
+        style="font-size: 30px; color: black"
+        class="iconBack"
+      ></ion-icon>
+    </ion-buttons>
+    <ion-title style="color: black; font-size: 15px; padding-inline: 80px"
+      >Detalles de venta</ion-title
+    >
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row
+      style="background: #e8f1fa; border-radius: 5px; padding: 8px"
+      *ngIf="option==='compras' && sell && sell.SellRequest.WithShippment && (shipped || delivered)"
+      (click)="getTracking()"
+    >
+      <ion-col
+        size="2"
+        style="display: flex; align-items: center; justify-content: center"
+      >
+        <ion-icon Name="rocket-outline" style="font-size: 26px"></ion-icon>
+      </ion-col>
+      <ion-col>
+        <div style="font-size: 14px" *ngIf="shipped">
+          <b>Tu compra está en camino</b>
+        </div>
+        <div style="font-size: 14px" *ngIf="delivered">
+          <b>Tu compra se ha entregado</b>
+        </div>
+        <!--div style="margin-top: 5px; font-size: 13px">Arriving tomorrow</div-->
+        <div style="margin-top: 5px; font-size: 13px; color: #3099ff">
+          Seguir paquete
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row
+      *ngIf="sell!==undefined"
+      style="font-size: 13px; line-height: 25px; margin-top: 10px"
+    >
+      <ion-col size="5" style="color: grey">
+        <div>Transacción</div>
+
+        <div>Fecha de creación</div>
+
+        <div>Total</div>
+        <div>
+          <span *ngIf="option==='compras'"> Vendido por </span>
+          <span *ngIf="option==='ventas'"> Comprado por </span>
+        </div>
+      </ion-col>
+      <ion-col>
+        <div>{{sell.TransactionNumber}}</div>
+
+        <div>{{sell.DateTime | date:'dd/MM/yyyy HH:mm'}}</div>
+
+        <div>
+          <span *ngIf="option==='ventas'">
+            ${{sell.Total | currency:'2':"" }} MXN</span
+          >
+          <span *ngIf="option==='compras'">
+            ${{sell.TotalWithCommission}} MXN</span
+          >
+        </div>
+        <div (click)="goToProfile()" style="color: #4cd080; font-weight: bold">
+          {{profileUrl}}
+        </div>
+        <div
+      *ngIf="countdown"
+      style="font-size: 30px; font-weight: bold; color: #ff5722; text-align: center; margin-top: 20px"
+    >
+      {{ countdown }}
+    </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <div style="font-size: 18px; font-weight: bold; margin-top: 5px">
+          Estado del pedido
+        </div>
+        <!--
+        <div style="font-size:14px; margin-top: 10px; color: #20af3b; font-weight: bold">Arriving by viernes, 6 de ago. de 2021</div>
+        -->
+      </ion-col>
+    </ion-row>
+
+    <div>
+      <ion-list class="accordion-list">
+        <ion-list-header
+          *ngFor="let item of Status; let i = index; let first = first"
+          no-lines
+          no-padding
+        >
+          <ion-button
+            [ngClass]="{'success': first}"
+            class="buttonP"
+            (click)="item.open = !item.open; showCount(item);"
+          >
+            <ion-icon
+              style="margin-right: 10px"
+              name="{{item.icon}}"
+            ></ion-icon>
+            <p class="item-title">{{ item.state }}</p>
+            <ion-icon
+              slot="end"
+              Name="arrow-up-outline"
+              class="icon-arrow"
+              *ngIf="item.open"
+            ></ion-icon>
+            <ion-icon
+              slot="end"
+              Name="arrow-down-outline"
+              class="icon-arrow"
+              *ngIf="!item.open"
+            ></ion-icon>
+          </ion-button>
+          <div class="content-estP">
+            <div
+              [style.visibility]="!item.open ? 'hidden' : 'visible'"
+              class="content-imgEst"
+            >
+              <!--div *ngIf="item.state == 'Pagado'"-->
+              <div *ngFor="let child of item.payments; let last = last">
+                <div class="item-Price">
+                  Fecha:
+                  <span>{{child.DateHour |date: 'dd/MM/yyyy HH:MM'}}</span>
+                </div>
+                <div *ngIf="child !== ''">
+                  <p class="item-Price">
+                    Estado de pago:
+                    <span
+                      class="text-success"
+                      *ngIf="child.Status.Name === 'Acreditado'"
+                      >{{ child.Status.Name }}</span
+                    >
+                    <span
+                      class="text-pending"
+                      *ngIf="child.Status.Name === 'Pendiente'"
+                      >{{ child.Status.Name }}</span
+                    >
+                    <span
+                      class="text-reject"
+                      *ngIf="child.Status.Name === 'Rechazado'"
+                      >{{ child.Status.Name }}</span
+                    >
+                  </p>
+                </div>
+                <hr
+                  *ngIf="!last"
+                  style="
+                    border-bottom: 1px solid rgb(224, 224, 224);
+                    margin: 20px 0px;
+                  "
+                />
+              </div>
+              <!--/div-->
+              <div *ngIf="item.payments.length === 0">
+                <div
+                  style="
+                    font-size: 18px;
+                    text-align: center;
+                    margin: 0px auto 30px;
+                    font-weight: bold;
+                    color: #4cd080;
+                  "
+                  *ngIf="item.state === 'Enviada' && showCountT"
+                >
+                  <p
+                    style="
+                      margin: 0px 0px 5px;
+                      font-size: 13px;
+                      text-align: center;
+                      font-weight: bold;
+                      color: #444;
+                    "
+                  >
+                    Tiempo de entrega:
+                  </p>
+                  <p #countdown id="countdown" style="margin: 0px"></p>
+                </div>
+
+                <p class="item-Price">
+                  Fecha: <span>{{item.date |date: 'dd/MM/yyyy HH:MM'}}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </ion-list-header>
+      </ion-list>
+    </div>
+
+    <!--ion-row style="margin-top: 15px;">
+      <ion-col>
+        <div style="display: flex; align-items: center; justify-content: center">
+          
+          <ion-icon *ngIf="!payed" style="display: block;color: #4cd080; font-size: 30px" Name="ellipse-outline"></ion-icon>
+          <ion-icon *ngIf="payed" style="display: block;color: #4cd080; font-size: 30px" Name="checkmark-circle"></ion-icon>
+
+          <hr style="height: 2px; width: 85px;background: #4cd080;margin:0px; display: block"/>
+          <ion-icon *ngIf="!shipped && !delivered" style="display: block;color: #4cd080; font-size: 30px" Name="ellipse-outline"></ion-icon>
+          <ion-icon *ngIf="shipped || delivered" style="display: block;color: #4cd080; font-size: 30px" Name="checkmark-circle"></ion-icon>
+
+          <hr style="height: 2px; width: 85px;background: #4cd080;margin:0px; display: block"/>
+          <ion-icon *ngIf="!delivered" style="display: block;color: #4cd080; font-size: 30px" Name="ellipse-outline"></ion-icon>
+          <ion-icon *ngIf="delivered" style="display: block;color: #4cd080; font-size: 30px" Name="checkmark-outline"></ion-icon>
+
+          <hr style="height: 2px; width: 85px;background: #4cd080;margin:0px; display: block"/>
+          <ion-icon *ngIf="!devolution" style="display: block;color: #4cd080; font-size: 30px" Name="ellipse-outline"></ion-icon>
+          <ion-icon *ngIf="devolution" style="display: block;color: #4cd080; font-size: 30px" Name="arrow-undo-circle-outline"></ion-icon>
+
+        </div>
+        <div style="margin-top:5px;font-size:13px;display: flex; align-items: center; justify-content: space-around; text-align: center;">
+          <div style="width: 70px; height: 48px;">Pagado <br/> <span *ngIf="payedDate !== null" style="font-size: 10px; color:#666;">{{payedDate |date: 'dd/MM/yyyy HH:MM'}}</span></div>
+          <div style="width: 70px;height: 48px;" *ngIf="sell && sell.SellRequest.WithShippment">Enviada  && showCountT<br/> <span *ngIf="shippedDate !== null" style="font-size: 10px; color:#666;">{{shippedDate |date: 'dd/MM/yyyy HH:MM'}}</span></div>
+          <div style="width: 70px;height: 48px;" *ngIf="sell && !sell.SellRequest.WithShippment">Entregado <br/> <span *ngIf="shippedDate !== null" style="font-size: 10px; color:#666;">{{shippedDate |date: 'dd/MM/yyyy HH:MM'}}</span></div>
+          <div style="width: 70px;height: 48px;" *ngIf="sell && sell.SellRequest.WithShippment"><b>Entregado <br/></b> <span *ngIf="deliveredDate !== null" style="font-size: 10px; color:#666;">{{deliveredDate |date: 'dd/MM/yyyy HH:MM'}}</span></div>
+          <div style="width: 70px;height: 48px;" *ngIf="sell && !sell.SellRequest.WithShippment"><b>Recibido <br/></b> <span *ngIf="deliveredDate !== null" style="font-size: 10px; color:#666;">{{deliveredDate |date: 'dd/MM/yyyy HH:MM'}}</span></div>
+
+          <div style="width: 70px;height: 48px;" *ngIf="sell && devolution !== null"><b>En Devolución <br/></b> <span style="font-size: 10px; color:#666;">{{devolutionDate |date: 'dd/MM/yyyy HH:MM'}}</span></div>
+        </div>
+      </ion-col>
+    </ion-row-->
+  </ion-grid>
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <ion-grid>
+    <ion-row
+      *ngIf="sell!==undefined"
+      style="margin-top: 10px"
+      (click)="goToPublication()"
+    >
+      <ion-col>
+        <div
+          style="
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #dedddd;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin: 10px 0px 15px;
+          "
+        >
+          <div style="display: flex; width: 100%">
+            <img
+              style="
+                border-radius: 5px;
+                width: 60px;
+                height: 60px;
+                display: block;
+              "
+              [src]="sell.Publication.UrlPrincipalImage"
+            />
+            <div style="margin-left: 10px; font-size: 14px; flex: 1">
+              <p
+                style="
+                  margin-top: 0px;
+                  font-weight: bold;
+                  font-size: 14px;
+                  margin-bottom: 2px;
+                "
+              >
+                {{sell.Publication.Name}}
+              </p>
+              <span style="font-size: 12px; color: red; font-weight: bold"
+                >${{sell.Publication.Price | currency:'2':""}} MXN</span
+              >
+            </div>
+            <ion-icon
+              Name="chevron-forward-outline"
+              style="height: 60px; font-size: 25px; color: #bdbdbd"
+            ></ion-icon>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row *ngIf="sell!==undefined  && sell.SellRequest.AddressId !== null">
+      <ion-col>
+        <ion-button
+          *ngIf="sell && sell.SellRequest.WithShippment && (shipped || delivered)"
+          (click)="getTracking()"
+          size="small"
+          fill="outline"
+          style="
+            display: block;
+            width: 95%;
+            margin: auto;
+            --border-radius: 20px;
+            margin-top: 5px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            min-height: 43px;
+            font-size: 15px;
+          "
+          >Rastrear pedido
+        </ion-button>
+
+        <div class="content-data" *ngIf="!sell.SellRequest.WithShippment">
+          <p style="font-size: 18px; font-weight: bold">Dirección de entrega</p>
+          <div class="item-line">
+            <p style="color: #666">Fecha/Hora de encuentro:</p>
+            <p>{{sell.SellRequest.MeetingTime}}</p>
+          </div>
+          <div class="item-line">
+            <p style="color: #666">Lugar de encuentro:</p>
+            <p>{{sell.SellRequest.MeetingPlace}}</p>
+          </div>
+          <div class="item-line">
+            <p style="color: #666">Color de ropa:</p>
+            <p>{{sell.SellRequest.ClothingColor}}</p>
+          </div>
+        </div>
+
+        <div class="content-data" *ngIf="sell.SellRequest.WithShippment">
+          <p style="font-size: 18px; font-weight: bold">Dirección de envío</p>
+          <div class="item-line">
+            <p style="color: #666">Calle:</p>
+            <p>{{sell.SellRequest.Address.Street}}</p>
+          </div>
+          <div class="item-line">
+            <p style="color: #666">Provincia:</p>
+            <p>{{sell.SellRequest.Address.Province}}</p>
+          </div>
+          <div class="item-line">
+            <p style="color: #666">Ciudad:</p>
+            <p>{{sell.SellRequest.Address.City}}</p>
+          </div>
+          <div class="item-line">
+            <p style="color: #666">Código postal:</p>
+            <p>{{sell.SellRequest.Address.PostalCode}}</p>
+          </div>
+        </div>
+
+        <br />
+
+        <div
+          *ngIf="sell.SellRequest.Address.Mail!==null || sell.SellRequest.Address.Phone !== null"
+          style="font-size: 18px; font-weight: bold; margin-bottom: 10px"
+        >
+          Datos de contacto
+        </div>
+
+        <div class="content-data">
+          <div class="item-line">
+            <p style="color: #666">Email:</p>
+            <p>{{sell.SellRequest.Address.Mail}}</p>
+          </div>
+          <div class="item-line">
+            <p style="color: #666">Número telefónico:</p>
+            <p>{{sell.SellRequest.Address.Phone}}</p>
+          </div>
+        </div>
+
+        <br />
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div style="height: 8px; background: #efeeee"></div>
+
+  <ion-grid style="margin-bottom: 20px">
+    <ion-row>
+      <ion-col *ngIf="option==='compras'">
+        <div style="font-size: 18px; font-weight: bold">
+          Información de pago
+        </div>
+        <div
+          style="
+            font-size: 13px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+          "
+        >
+          <div style="color: gray">1 item</div>
+          <div *ngIf="sell !== undefined">${{sell.TotalOffered}} MXN</div>
+        </div>
+        <div
+          style="
+            font-size: 13px;
+            margin-top: 5px;
+            display: flex;
+            justify-content: space-between;
+          "
+        >
+          <div style="color: gray">Envío</div>
+          <div *ngIf="sell !== undefined">
+            ${{sell.Total - sell.TotalOffered | currency:'2':"" }} MXN
+          </div>
+        </div>
+        <div
+          style="
+            font-size: 13px;
+            margin-top: 5px;
+            display: flex;
+            justify-content: space-between;
+          "
+        >
+          <div style="color: gray">Comisiones</div>
+          <div *ngIf="sell !== undefined">
+            ${{sell.TotalWithCommission - sell.Total | currency:'2':"" }} MXN
+          </div>
+        </div>
+        <hr
+          style="
+            background: #dedcdc;
+            height: 1px;
+            width: 100px;
+            margin-right: 0px;
+          "
+        />
+        <div
+          style="
+            font-size: 16px;
+            margin-top: 5px;
+            display: flex;
+            justify-content: space-between;
+          "
+        >
+          <div style="color: gray">Total</div>
+          <div
+            *ngIf="sell !== undefined"
+            style="font-weight: bold; font-size: 15px"
+          >
+            ${{sell.TotalWithCommission | currency:'2':"" }} MXN
+          </div>
+        </div>
+      </ion-col>
+      <ion-col *ngIf="option==='ventas'">
+        <div *ngIf="sell !== undefined">
+          <div style="font-size: 20px; font-weight: bold">
+            Información de pago
+          </div>
+          <br />
+
+          <div
+            style="
+              font-size: 16px;
+              margin-top: 5px;
+              display: flex;
+              justify-content: space-between;
+            "
+          >
+            <div style="color: gray">
+              <b>Total</b>
+            </div>
+            <div
+              *ngIf="sell !== undefined"
+              style="font-weight: bold; font-size: 15px"
+            >
+              ${{sell.Total | currency:'2':"" }} MXN
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <!--
+    <ion-row style="margin-bottom: 20px">
+      <ion-col>
+        <div style="font-size: 20px; font-weight: bold">More Actions</div>
+        <div style="font-size: 14px; color: #3099ff; margin-top: 10px">Tell us what you think</div>
+      </ion-col>
+    </ion-row>
+    -->
+  </ion-grid>
+</ion-content>

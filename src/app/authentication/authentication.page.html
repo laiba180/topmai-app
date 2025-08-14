@@ -1,0 +1,48 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="white">
+    <ion-buttons color="primary" slot="start">
+      <ion-back-button defaultHref="tabs/home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding-horizontal ion-text-center">
+  <section style="padding: 0 15px">
+    <ion-row class="row ion-no-padding" style="margin-bottom: 10px">
+      <ion-col class="ion-justify-content-center">
+        <img
+          src="assets/topmai.svg"
+          class="img-logo"
+          alt="logo de topmai"
+          height="150"
+          width="150"
+        />
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12">
+        <ion-text style="font-size: 13px; font-weight: 500"
+          >{{ 'YA_INICIO_SESION' | translate }}</ion-text
+        >
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12">
+        <ion-button (click)="logout()" expand="block">{{ 'CERRAR_SESION' | translate }}</ion-button>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="row ion-no-padding">
+      <ion-col size="12">
+        <ion-button
+          (click)="goToHome()"
+          style="--background: #4cd080"
+          expand="block"
+          >{{ 'CONTINUAR' | translate }}</ion-button
+        >
+      </ion-col>
+    </ion-row>
+  </section>
+</ion-content>

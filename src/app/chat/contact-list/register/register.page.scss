@@ -1,0 +1,43 @@
+.color-header {
+    height: 40px;
+}
+
+ion-header::after {
+    background-image: none;
+}
+ion-toolbar{
+	--border-width: 0px !important;
+}
+
+input {
+    padding-left: 50px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
+
+.sc-ion-searchbar-md-h, .sc-ion-searchbar-ios-h {
+    --border-radius: 20px !important;
+    font-size: 14px;
+}
+
+.profilePic {
+    display: block;
+    object-fit: cover;
+    border-radius: 100%
+}
+.label-user{
+    h2{
+        font-size: 15px;
+        font-weight: 500;
+        text-transform: capitalize;
+    }
+    p{
+    	font-size: 10px;
+	    margin: 0px 0px 5px;
+	    line-height: 11px;
+    }
+}

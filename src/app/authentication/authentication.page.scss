@@ -1,0 +1,58 @@
+ion-item {
+  color: rgba(128, 128, 128, 0.459) !important;
+  border-radius: 15px;
+  border-color: rgb(201, 201, 201);
+  border-width: 2px;
+  border-style: solid;
+  margin-bottom: 10px;
+}
+
+ion-input {
+  border: 1px solid #dddfe2;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+ion-button {
+  text-transform: initial;
+  --border-radius: 15px;
+  margin: 10px 0px;
+  font-weight: 500;
+  font-size: 14px;
+  width: 100%;
+}
+
+b {
+  font-weight: 500;
+}
+
+p {
+  padding: 0 40px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ion-color-step-600, #60646b);
+}
+
+p b {
+  color: var(--ion-text-color, #000000);
+}
+
+.seeClient {
+  position: absolute;
+  bottom: 0px;
+  margin: 0px;
+  right: 0px;
+  width: 55px;
+  height: 100%;
+  z-index: 9999;
+}
+
+.iconEye {
+  font-size: 24px;
+  padding-left: 4px;
+  padding-top: 0px;
+  vertical-align: middle;
+  color: #b8b8b8;
+}
+

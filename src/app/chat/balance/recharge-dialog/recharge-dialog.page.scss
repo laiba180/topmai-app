@@ -1,0 +1,240 @@
+ion-header::after {
+    background-image: none;
+}
+ion-toolbar{
+    --border-width: 0px !important;
+}
+ion-content {
+    --background: white;
+}
+
+.badge-title{
+    color: rgb(76, 208, 128);
+    background-color: rgb(230, 249, 243);
+    font-weight: bold;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 15px;
+    border-radius: 50em;
+    line-height: 15px;
+}
+
+.card-info{
+    width: 80%;
+    margin: auto;
+    margin-top: 25px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    margin-bottom: 30px;
+    box-shadow: none;
+}
+
+.item-price{
+    width: 150px;
+    margin: auto;
+    margin-top: 30px;
+}
+
+.danger{
+    --border-color: red;
+}
+ion-footer::before {
+    background-image: none;
+}
+
+.middle-part {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    padding: 30px;
+    margin-top: 15px;
+}
+
+.money-input:focus {
+    outline: none;
+}
+
+.money-input {
+    border: none;
+    font-size: 35px;
+    caret-color: #17c169;
+}
+
+.color-footer {
+    background: #e8e7e7;
+    height: 195px;
+    padding-top: 5px;
+}
+
+.btn-1 {
+    background: #FFFFFF;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    padding: 0px;
+    margin: 3px;
+    height: 40px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-rec {
+    background: #17c169;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    padding: 0px;
+    margin: 3px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#identificador-animaciones-al-click {
+
+    &:active{
+        // transform:translate3d(5px);
+        // transform: scale(1.2, 1,2);
+        transform: scale(1.07);
+        box-shadow:0px 8px 16px 9px #7faeff!important;
+        background-color: #3880ff;
+    }
+    &:hover
+    {
+      // box-shadow:1px 1px 8px 5px black;
+      color:rgb(38, 37, 37);
+      border:0.5px solid #3880ff;
+    }
+  }
+
+  ion-card {
+    margin: 20px;
+  }
+  
+  .conekta-logo {
+    width: 150px;
+    display: block;
+    margin-left: 0; /* Alinea el logo a la izquierda */
+    max-width: 100%; /* Asegura que no exceda el tamaño del contenedor */
+}
+
+ion-card-header ion-title {
+    text-align: left; /* Alinea el título a la izquierda */
+    margin-bottom: 10px; /* Añade un margen inferior para separarlo del logo */
+}
+
+  
+  .custom-segment {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  
+  .custom-segment .segment-button {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .card-icons {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+  }
+  
+  .card-icons img {
+    height: 30px;
+  }
+  
+  ion-item {
+    margin-bottom: 10px;
+  }
+  
+  ion-button {
+    margin-top: 20px;
+  }
+  .recargar-container {
+    padding: 20px;
+  }
+  
+  .notification {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-align: center;
+  }
+  
+  .payment-info {
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .reference {
+    text-align: center;
+  }
+  
+  .reference h3 {
+    margin-bottom: 10px;
+    font-size: 1.2em;
+  }
+  
+  .reference p {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .reference button {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .reference button:hover {
+    background-color: #0056b3;
+  }
+  
+  .details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .details div {
+    width: 45%;
+  }
+  
+  .details h4 {
+    margin-bottom: 5px;
+    font-size: 1.1em;
+  }
+  
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  .footer img {
+    height: 30px;
+  }
+  
+  

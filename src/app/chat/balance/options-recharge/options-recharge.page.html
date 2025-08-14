@@ -1,0 +1,14 @@
+<ion-content class="ion-padding">
+  <ion-item lines="none" id="canceltopProduct">
+		<ion-icon name="close" slot="end" (click)="dismiss()" style="font-size: 30px; color: #000"></ion-icon>
+	</ion-item>
+
+  <p class="title-main">{{ 'TRANSFERENCIA_BANCARIA' | translate }}</p> 
+  <div style="margin:auto;margin-top: 25px;width: 95%;">
+      <ion-button (click)="recharges()" style="font-size: 15px;--border-radius: 20px;" expand="block"  color="primary">{{ 'RECARGAR_SALDO' | translate }}</ion-button>
+  </div>
+  <!--div style="margin:auto;margin-top: 25px;width: 95%;">
+      <ion-button (click)="payStore()" style="font-size: 15px;--border-radius: 20px;" expand="block"  color="primary">Efectivo</ion-button>
+  </div-->
+
+</ion-content>

@@ -1,0 +1,131 @@
+<ion-content [scrollEvents]="true" (ionScroll)="onScroll($event)" id="insetTop">
+
+    <div style="position: relative; margin-bottom: 6rem;">
+        <!-- <img class="cover-image" src="assets/chat/discover/cover.png"> -->
+        <ion-spinner name="lines" class="spinnerSearch" style="top:450px;"  *ngIf="loading1"></ion-spinner>
+        <div class="cover-image">
+            <img [src]="imagePortada1 == null || imagePortada1 == '' ? 'assets/back1.png' : imagePortada1">
+        </div>
+
+        <div class="content-buttonD" id="insetTopDiscoverTwo">
+            <div style="flex:1;">
+                <ion-icon (click)="goBack()" style="font-size: 30px; color: #ffffff; margin: 0px 5px;border-radius: 50em;background-color: rgba(0, 0, 0, 0.44);" name="chevron-back-outline"></ion-icon>
+            </div>
+            <div *ngIf="id == iduser">
+                <label for="input3">
+                    <div *ngIf="!flagImg2" class="camara-portada">
+                        <ion-icon name="camera" (click)="takePicture3($event,2)"></ion-icon>
+                    </div>
+                </label>
+                <div *ngIf="flagImg2" class="camara-portada">
+                    <ion-spinner *ngIf="loadingImg2"></ion-spinner>
+                    <!--ion-icon *ngIf="!loadingImg2" name="checkmark-outline" color="success" (click)="updateImagePortada(idImage)"></ion-icon-->
+                </div>
+                <input (change)=takePicture3($event,2) class="input" type="file" id="input3">
+            </div>
+        </div>
+        <!-- <ion-spinner *ngIf="loading" class="img-perfil" name="circles"></ion-spinner> -->
+        <div class="img-perfil">
+            <img [src]="getAvatarUrl(perfil)" >
+        </div>
+        <ng-container *ngIf="id == iduser">
+            <label for="input4">
+                <div *ngIf="!flagImg" class="camara-perfil">
+                    <ion-spinner *ngIf="loadingImg"></ion-spinner>
+                    <ion-icon *ngIf="!loadingImg" name="camera" (click)="takePicture3($event,1)"></ion-icon>
+                </div>
+            </label>
+            <div *ngIf="flagImg" class="camara-perfil">
+                <ion-spinner *ngIf="loadingImg"></ion-spinner>
+                <!--ion-icon *ngIf="!loadingImg" name="checkmark-outline" color="success" (click)="updateImageProfile(idImage)"></ion-icon-->
+            </div>
+            <input (change)=takePicture3($event,1) class="input" type="file" id="input4">
+        </ng-container>
+        <div class="text-perfil">
+            {{fullName}}
+        </div>
+    </div>
+
+    <div style="text-align: center;margin-top: 25vh;color:#999;" *ngIf="empty">
+            <ion-icon name="film-outline" style="font-size: 35px"></ion-icon>
+        <p style="font-size: 14px;margin: 5px 95px;line-height: 20px;">{{ 'SIN-POST' | translate }}</p>
+    </div>
+
+    <ion-grid *ngFor="let item of items" style="border-bottom: 1px solid rgba(194,191,191,0.38); ">
+        <ion-row *ngIf="!item.delete">
+            <!-- <ion-col size="2" style="display: flex; align-items: center">
+                <div>
+                    <img style="width: 45px; height: 45px; object-fit: cover; border-radius: 100%" [src]="item.profilePic">
+                </div>
+            </ion-col> -->
+            <ion-col style="display: flex; flex-direction: column; justify-content: center">
+                <!-- <div>
+                    {{ item.date}}
+                </div>
+                <div style="font-size: 1.1rem; color: #000000; font-weight: bold; display: flex; flex-direction: row;">
+                    {{item.date}}
+                </div> -->
+
+
+                <div *ngIf="!item.delete" style="display: flex; justify-content: space-between;align-items: center">
+
+                    <p style="display: block;color: #444; font-weight: 500; font-size: 10px;margin: 0px;"> {{item.PublicationDate | date:'dd/MM/yy'}}</p>
+
+                    <!-- <p style="display: block;">17/09/2021</p> -->
+                    <!-- <ion-icon style="font-size: 25px;" name="globe-outline"></ion-icon> -->
+                    <!-- <img (click)="AlbumModal(item.id)" style="width: 6%;" src="assets/chat/contacts/mundo.png"> -->
+                    <div *ngIf="iduser == id">
+                        <ion-icon *ngIf="item.private == 0" (click)="albumModal(item.Id)" style="font-size: 15px;color: #444;" name="earth-outline"></ion-icon>
+                        <ion-icon *ngIf="item.private == 1" (click)="albumModal(item.Id)" style="font-size: 15px;color: #444;" name="lock-closed-outline"></ion-icon>
+                        <ion-icon *ngIf="item.private == 2" (click)="albumModal(item.Id)" style="font-size: 15px;color: #444;" name="people-outline"></ion-icon>
+                    </div>
+                </div>
+
+            </ion-col>
+        </ion-row>
+        <ion-row *ngIf="!item.delete">
+            <!-- <ion-col size="2"></ion-col> -->
+            <ion-col>        
+                <ion-row>
+                    <ion-col style="padding: 2px; border: 1px;" *ngFor="let i of item.Images; index as x" size="3">
+                        <img (click)="openSwipe(item.Images,x)" style="width: 80px; height: 80px; object-fit: cover;border-radius: 2px;" [src]="i.Image.UrlImage">
+                    </ion-col>
+                </ion-row>
+                <ion-row>
+                    <p style="font-size: 13px;margin:0;">{{item.Content}}</p>
+                </ion-row>
+                <ion-grid>
+                    <ion-row>
+
+                        <ion-col style="color: #65676b; text-align: center;display: flex;align-items: center;justify-content: center;" size="4">
+                            <ion-icon style="margin-right: 3px;" name="heart-outline"></ion-icon> <ion-label (click)="presentPopoverLikes($event,item.Likes)" style="font-size: 10px;margin-left: 5px;">{{item.Likes.length}} {{ 'ME_GUSTA' | translate }}</ion-label>
+                        </ion-col>
+
+                        <ion-col style="color: #65676b; font-size: small; text-align: center;display: flex;align-items: center;justify-content: center;" size="4">
+                            <ion-icon style="margin-right: 3px;" name="chatbox-outline"></ion-icon><ion-label (click)="presentPopoverComents($event,item.Comments)" style="font-size: 10px;margin-left: 5px;">{{item.Comments.length}} {{ 'COMENTARIOS' | translate }}</ion-label>
+                        </ion-col>
+
+                        <ion-col *ngIf="iduser == item.PublisherId" (click)="deleteActive(item)" style="color: #65676b; font-size: small; text-align: center;display: flex;align-items: center;justify-content: center;" size="4">
+                            <ion-icon style="margin-right: 3px;" name="trash-outline"></ion-icon><ion-label style="font-size: 10px;margin-left: 5px;">{{ 'ELIMINAR' | translate }}</ion-label>
+                        </ion-col>
+
+                        <!-- <ion-col style="color: #65676b; font-size: small; text-align: center;" size="4">
+                            <ion-icon name="share-social-outline"></ion-icon> Compartido
+                        </ion-col> -->
+
+                        <ion-col *ngIf="deleted" size="12">
+                            <h6 style="font-size: 13px;">{{ 'SEGURO_ELIMINAR_POST' | translate }}</h6>
+                            <div style="justify-content:space-between;">
+                                <ion-button (click)="deleteActive(item)" color="light" style="--border-radius: 20px;width: 50px;">{{ 'NO' | translate }}</ion-button>
+                                <ion-button (click)="deletePost(item)" style="--border-radius: 20px;--background: #4cd080;width: 50px;">{{ 'SI' | translate }}</ion-button>
+                            </div>
+                        </ion-col>
+
+                    </ion-row>
+                    <!-- <ion-input id="coment" placeholder="Escribir comentario..." style="background-color: #ECF3FF; border-radius: 20px;"></ion-input> -->
+                </ion-grid>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+</ion-content>
+

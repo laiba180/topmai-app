@@ -1,0 +1,25 @@
+<ion-header [translucent]="true" mode="ios">
+  <ion-toolbar class="color-header">
+    <ion-buttons slot="start">
+        <ion-icon (click)="goBack()" slot="start" name="chevron-back-outline" style="font-size: 30px; color: black;" class="iconBack"></ion-icon>
+    </ion-buttons>
+    <ion-title style="color:black; font-size: 15px; padding-inline: 80px;">{{ 'CATEGORIA' | translate }}</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar mode='ios' color='light'
+        [placeholder]="searchPlaceholder"
+        (ionChange)="onInput($event)"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+    <ion-list>
+      <ion-item *ngFor="let category of items" class="items" (click)="selectCategory(category)">
+          <ion-icon [name]="category.IconName" class="icon-categories"></ion-icon>
+          <ion-label style="font-size: 16px; color: #444;" disable=true>{{ category.translatedName }}
+            
+          </ion-label>
+          <ion-icon item-right name="chevron-forward" style="color: #616161;font-size: 20px;"></ion-icon>
+      </ion-item>
+    </ion-list>
+</ion-content>

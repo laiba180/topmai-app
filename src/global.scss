@@ -1,0 +1,347 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+@import "swiper/css/bundle";
+
+swiper-container {
+  --swiper-pagination-bullet-inactive-color: var(--ion-color-step-200, #cccccc);
+  --swiper-pagination-color: var(--ion-color-primary, #3880ff);
+  --swiper-pagination-progressbar-bg-color: rgba(
+    var(--ion-text-color-rgb, 0, 0, 0),
+    0.25
+  );
+  --swiper-scrollbar-bg-color: rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.1);
+  --swiper-scrollbar-drag-bg-color: rgba(
+    var(--ion-text-color-rgb, 0, 0, 0),
+    0.5
+  );
+}
+
+swiper-slide {
+  display: flex;
+  position: relative;
+
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  font-size: 18px;
+
+  text-align: center;
+  box-sizing: border-box;
+}
+
+swiper-slide img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.my-custom-class-popover {
+  --width: 70% !important;
+  // --height: 50% !important;
+  // align-items: flex-end !important;
+  --moz-border-radius-topleft: 20px !important;
+  --border-radius: 20px 20px 20px 20px !important;
+}
+
+.modal-EULA {
+  padding: 45px 15px;
+  --border-radius: 10px;
+}
+
+.alert-adver {
+  ion-icon {
+    font-size: 50px;
+    display: block;
+    margin: 10px auto;
+    color: #9e9e9e;
+  }
+}
+
+.alert-adverG {
+  ion-icon {
+    font-size: 50px;
+    display: block;
+    margin: 10px auto;
+    color: #9e9e9e;
+  }
+}
+
+.alert-adverS {
+  ion-icon {
+    font-size: 50px;
+    display: block;
+    margin: 10px auto;
+    color: #4cd080;
+  }
+}
+
+.my-custom-class-popoverContact {
+  --width: 200px !important;
+  --border-radius: 20px !important;
+
+  ion-popover::part(content) {
+    top: 54px !important;
+    right: 5px !important;
+    left: inherit !important;
+  }
+
+  ion-popover::part(arrow) {
+    display: block !important;
+    top: 47px !important;
+    right: 6px !important;
+    left: inherit !important;
+  }
+}
+.my-custom-class-action {
+  .action-sheet-group.sc-ion-action-sheet-md {
+    border-radius: 15px;
+    margin: 2px 5px;
+  }
+}
+.my-custom-class1 {
+  --background: #222;
+  --spinner-color: #fff;
+
+  color: #fff;
+}
+
+.my-custom-class {
+  align-items: flex-end !important;
+  --height: 230px !important;
+  --moz-border-radius-topleft: 20px !important;
+  --border-radius: 20px 20px 0px 0px !important;
+  ion-popover::part(content) {
+    border-radius: 15px;
+  }
+}
+
+.my-custom-class-like {
+  ion-popover::part(content) {
+    border-radius: 10px;
+    height: auto;
+    max-height: 200px;
+    overflow: scroll;
+  }
+}
+
+.my-model-class {
+  align-items: center;
+  --height: 309px;
+  --width: 90%;
+  --backdrop-opacity: 0.6;
+  --border-radius: 7px;
+}
+
+.my-model-class-barcode {
+  align-items: center;
+  --height: 320px;
+  --width: 90%;
+  --backdrop-opacity: 0.6;
+  --border-radius: 7px;
+}
+
+.my-model-class-pin {
+  align-items: flex-end;
+  --height: 500px;
+  --backdrop-opacity: 0.6;
+  --border-radius: 40px 40px 0px 0px;
+}
+
+.my-model-class-pin1 {
+  align-items: center;
+  --height: 300px;
+  --width: 90%;
+  --backdrop-opacity: 0.6;
+  --border-radius: 7px;
+}
+
+.my-custom-class-Album {
+  align-items: flex-end !important;
+  --height: 150px !important;
+  --moz-border-radius-topleft: 20px !important;
+  --border-radius: 20px 20px 0px 0px !important;
+}
+
+.my-custom-class-AutoPrecio {
+  align-items: flex-end !important;
+  --height: 250px !important;
+  --moz-border-radius-topleft: 20px !important;
+  --border-radius: 20px 20px 0px 0px !important;
+}
+
+.modal-chat-transferencia {
+  align-items: flex-end !important;
+  --height: 300px !important;
+  --moz-border-radius-topleft: 20px !important;
+  --border-radius: 20px 20px 0px 0px !important;
+}
+
+.my-custom-class-privacidad {
+  align-items: flex-end !important;
+  --height: 195px !important;
+  --moz-border-radius-topleft: 20px !important;
+  --border-radius: 20px 20px 0px 0px !important;
+}
+
+ion-select,
+ion-radio {
+  --color-checked: #4cd080;
+}
+ion-alert {
+  .alert-button.sc-ion-alert-ios {
+    color: #4cd080 !important;
+    padding: 30px 10px;
+    font-size: 15px;
+  }
+}
+
+@font-face {
+  font-family: "Arista";
+  src: url("/assets/fonts/Arista.ttf");
+}
+
+.flex {
+  display: flex;
+}
+
+.flexd {
+  flex-direction: column;
+}
+
+.al-start {
+  align-items: flex-start;
+}
+
+.al-center {
+  align-items: center;
+}
+
+.al-end {
+  align-items: flex-end;
+}
+
+.jc-start {
+  justify-content: flex-start;
+}
+
+.jc-center {
+  justify-content: center;
+}
+
+.jc-end {
+  justify-content: flex-end;
+}
+
+.jc-between {
+  justify-content: space-between;
+}
+
+.jc-around {
+  justify-content: space-around;
+}
+
+ion-button {
+  text-transform: none;
+}
+
+ion-searchbar {
+  .searchbar-input-container {
+    input {
+      font-size: 15px !important;
+      text-align: center;
+      padding-inline-start: 15px !important;
+    }
+    .searchbar-search-icon {
+      width: 18px !important;
+      color: rgb(244 245 248) !important;
+      display: none !important;
+    }
+  }
+}
+
+.popover-wide {
+  ion-popover::part(content) {
+    --width: 100px;
+    ion-item {
+      font-size: 15px;
+      text-align: center;
+      font-weight: 500;
+      --padding-start: 0px;
+      ion-radio {
+        position: absolute;
+        width: 80px;
+      }
+    }
+  }
+}
+
+.product-zoom-modal {
+  --width: 100%;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  ion-modal::part(content) {
+    --background: rgba(255, 255, 255, 0.5);
+  }
+  .sc-ion-modal-ios-h {
+    --background: none;
+  }
+}
+.slidePost {
+  --swiper-pagination-color: #4cd080;
+  .swiper-slide,
+  .swiper-pagination {
+    bottom: 0px !important;
+  }
+}
+.swiper-pagination-bullet-active {
+  background-color: #4cd080;
+}
+.picker-opt {
+  font-size: 17px;
+}
+
+.no-scroll {
+  --overflow: hidden;
+}
+
+ion-popover [popover]:not(:popover-open):not(dialog[open]) {
+  display: contents;
+}
+ion-header ion-toolbar:first-of-type {
+  padding-top: 0 !important;
+}

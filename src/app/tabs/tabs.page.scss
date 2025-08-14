@@ -1,0 +1,25 @@
+.tab-selected {
+    color: #4cd080 !important;
+    padding-bottom: 0!important;
+}
+
+.botoncentral{
+    // height: 80px;
+    --background: white !important;
+    height: 50px;
+    width: 50px;
+    // --border-radius: 50px;
+}
+ion-tab-bar{
+	--color-selected: #4cd080 !important;
+    padding-bottom: 0!important;
+
+}
+ion-tab-button{
+	--padding-start: 0px;
+	--padding-end: 0px;
+}
+ion-label{
+	padding: 0px;
+	font-size: 10px;
+}

@@ -1,0 +1,87 @@
+<ion-content>
+    <ion-item lines="none" id="canceltopProduct">
+        <ion-icon name="close" slot="end" (click)="dismiss()" style="font-size: 30px; color: #000"></ion-icon>
+    </ion-item>
+
+    <div class="content-title">
+        <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+        <p>Envía una solicitud de compra al vendedor</p>
+    </div>
+
+    <div *ngIf="publication.ReceiveOffers">
+        <p class="text-info">Tu oferta por el artículo:</p>
+
+        <ion-item class="content-input" lines="none" style="margin-bottom: 20px;">
+            <ion-input mode="md" [(ngModel)]="amountInput" (ionChange)="onChangeAmountInput()"
+                       [disabled]="publication.ReceiveOffers === false" type="number" class="pin-input">
+            </ion-input>
+            <span style="font-size: 17px;">MXN</span>
+        </ion-item>
+    </div>
+
+    <div style="height: 8px;background: #efeeee"></div>
+
+    <ion-item *ngIf="showToggle" style="--padding-start: 0px;" lines="none">
+        <ion-label class="text-info">Requiere envío del vendedor:</ion-label>
+        <ion-toggle [(ngModel)]="withShippment" (ionChange)="onChangeAmountInput()" color="success"></ion-toggle>
+    </ion-item>
+
+
+    <ion-card *ngIf="withShippment===false" color="success" style="font-size: 13px;padding: 10px;text-align: center;">Con esta opción la
+        compra estará protegida, asegurate de que una vez que el vendedor acepte la oferta, confirmar la compra solo cuando recibas el
+        producto en mano y este en condiciones ya que no podrás solicitar devolución y el dinero se acreditará al instante en la cuenta del
+        vendedor
+    </ion-card>
+
+
+    <div *ngIf="!withShippment">
+        <p class="text-info">Lugar de encuentro (opcional):</p>
+        <ion-item class="extra-input1" lines="none">
+            <ion-input [(ngModel)]="place" type="text" class="extra-input1"></ion-input>
+        </ion-item>
+        <p class="text-info">Color de ropa (opcional):</p>
+        <ion-item class="extra-input1" lines="none">
+            <ion-input [(ngModel)]="color" type="text" class="extra-input1"></ion-input>
+        </ion-item>
+        <p class="text-info">Fecha/hora encuentro (opcional):</p>
+        <ion-item class="extra-input1" lines="none">
+            <ion-input [(ngModel)]="date" type="text" class="extra-input1"></ion-input>
+        </ion-item>
+    </div>
+
+    <div *ngIf="withShippment">
+        <div>
+            <p class="text-info" style="margin:0;">Dirección de envío:</p>
+        </div>
+        <ion-item>
+            <ion-select style="font-size: 14px;width: 100%;margin-bottom: 12px;font-weight: 500;padding-left: 5px;" interface="action-sheet"
+                        [(ngModel)]="selectedValue" cancelText="Cancelar" (ionChange)="selectDir()">
+                <ion-select-option style="color: #666;" value="add">Agregar nueva dirección</ion-select-option>
+                <ion-select-option *ngFor="let item of address" [value]="item.Id">{{item.Street}}
+                    , {{item.Province}} {{item.City}} </ion-select-option>
+            </ion-select>
+        </ion-item>
+    </div>
+
+    <div style="height: 8px;background: #efeeee"></div>
+
+    <p class="text-info">Total a pagar:</p>
+
+    <p *ngIf="amountInput>0" style="text-align: center;font-size: 12px;">Precio producto:
+        ${{amountInput | currency:'2':""}} {{publication.CurrencyAbbreviation}}</p>
+    <p *ngIf="publication.ShippmentPrice!==null && withShippment" style="text-align: center;font-size: 12px;">Envío :
+        ${{publication.ShippmentPrice | currency:'2':""}} {{publication.CurrencyAbbreviation}}</p>
+    <p *ngIf="publication.ShippmentPrice==null && withShippment " style="text-align: center;font-size: 12px;">Envío gratis</p>
+
+    <p  style="text-align: center;font-size: 12px;">Comisión:
+        ${{commissions | currency:'2':""}} {{publication.CurrencyAbbreviation}}</p>
+    <p style="text-align: center;font-size: 16px;font-weight: bold;">Total a pagar:
+        ${{totalWithCommission | currency:'2':""}} {{publication.CurrencyAbbreviation}}</p>
+
+
+    <ion-button [disabled]="totalWithCommission<1" (click)="buy()" size="block"
+                style="display: block;width: 85%;margin: auto;--border-radius: 20px;margin-top: 35px;--background: #4cd080;font-weight: bold;min-height: 30px;margin-bottom: 20px;">
+        <span *ngIf="publication.ReceiveOffers">Ofertar</span>
+        <span *ngIf="!publication.ReceiveOffers">Comprar</span>
+    </ion-button>
+</ion-content>

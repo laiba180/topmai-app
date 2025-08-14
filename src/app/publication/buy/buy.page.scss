@@ -1,0 +1,194 @@
+ion-toolbar {
+  --background: transparent;
+  position: absolute;
+  position: fixed;
+  top: 0;
+}
+.slide {
+  width: 100%;
+  img {
+    height: 330px;
+    width: 100%;
+    object-fit: cover;
+  }
+}
+swiper-container {
+  --swiper-pagination-bullet-inactive-color: white;
+  --swiper-pagination-color: #4cd080;
+}
+.itm-col {
+  padding: 0px;
+  text-align: center;
+  font-size: 13px;
+  color: gray;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.new-grid {
+  --ion-grid-columns: 23;
+}
+
+.text-label {
+  h2 {
+    font-size: 13px;
+    font-weight: bold;
+  }
+  p {
+    font-size: 13px;
+  }
+}
+.title-label {
+  font-size: 14px;
+  font-weight: bold;
+}
+.text-likes {
+  color: #65676b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  ion-icon {
+    margin-right: 5px;
+    font-size: 17px;
+  }
+}
+#map {
+  height: 150px;
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  background-color: #efeeee;
+  &.show-map {
+    opacity: 1;
+  }
+}
+.content-star {
+  p {
+    margin: 0px 5px 0px 3px;
+  }
+  font-size: 15px;
+  color: #ffc107;
+  font-weight: bold;
+}
+.spinnerSearch {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+}
+/* Estilos adicionales para el contenedor de detalles de precios */
+.pricing-details {
+  border-top: 5px solid gainsboro;
+  border-bottom: 5px solid gainsboro;
+  padding: 10px;
+}
+
+.pricing-details .ion-row {
+  padding: 5px 0;
+}
+
+.pricing-details .ion-row.bold {
+  font-weight: bold;
+}
+
+/* Estilos específicos para el modal de protección al comprador */
+.buyer-protection-modal {
+  --ion-background-color: #fff; /* Fondo blanco */
+  --ion-color-primary: #4cd080; /* Color del botón 'Entendido' */
+
+  .modal-content {
+    padding: 20px;
+    text-align: center;
+    color: #000; /* Color de texto negro para contraste */
+  }
+
+  .icon-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    margin-top: 3rem;
+  }
+
+  .icon-large {
+    font-size: 40px;
+    color: #00a8f3; /* Color azul para el ícono grande */
+  }
+
+  h2 {
+    font-size: 30px; /* Tamaño del título principal */
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .info-link {
+    font-size: 18px;
+    max-width: 70%;
+    margin: 0 auto;
+    text-align: center;
+
+    a {
+      color: #4cd080; /* Color verde para los enlaces */
+    }
+  }
+
+  .justified-text {
+    text-align: justify;
+    font-size: 16px;
+    margin-bottom: 20px;
+    margin: 0 auto;
+    max-width: 70%;
+    padding-top: 20px;
+
+    a {
+      color: #4cd080; /* Color azul para los enlaces */
+    }
+  }
+
+  .aligned-section {
+    display: flex;
+    align-items: flex-start; /* Alinea los íconos con el texto */
+    text-align: left;
+    padding: 20px;
+    .icon {
+      font-size: 24px; /* Tamaño uniforme para los íconos */
+      color: #00a8f3; /* Color azul para los íconos */
+      margin-right: 10px;
+      margin-top: 5px; /* Ajuste para alineación vertical con el título */
+      flex-shrink: 0; /* Evita que el icono se reduzca */
+    }
+
+    .text-container {
+      display: flex;
+      flex-direction: column; /* Asegura que el contenido del texto se apile verticalmente */
+
+      h3 {
+        font-size: 18px; /* Tamaño del subtítulo */
+        font-weight: bold;
+        margin: 0 0 5px 0; /* Espacio inferior para separar del párrafo */
+      }
+
+      p {
+        font-size: 16px;
+        margin: 0 0 5px 0; /* Sin margen superior, espacio inferior para separación */
+      }
+    }
+  }
+
+  ion-button {
+    --background: #4cd080; /* Color del botón */
+    --color: #fff; /* Color del texto del botón */
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+
+  }
+}

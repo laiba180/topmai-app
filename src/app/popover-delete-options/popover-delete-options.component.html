@@ -1,0 +1,22 @@
+<ion-list lines="none">
+
+
+  <!--ion-item button class="popover-option" (click)="copyText()" lines="full">
+    <div class="ion-text">Copiar</div>
+  </ion-item>
+  <ion-item button class="popover-option" (click)="cancel()" lines="full">
+    <div class="ion-text">Traducir</div>
+  </ion-item-->
+  <ion-item button class="popover-option" (click)="deleteForMe()" lines="full">
+    <div class="ion-text">Eliminar para mí</div>
+  </ion-item>
+
+  <ion-item *ngIf="isMe" button class="popover-option" (click)="deleteForAll()" lines="full">
+    <div class="ion-text">Eliminar para todos</div>
+  </ion-item>
+
+  <ion-item button class="popover-option cancel" (click)="cancel()" lines="full">
+    <div class="ion-text">Cancelar</div>
+  </ion-item>
+
+</ion-list>

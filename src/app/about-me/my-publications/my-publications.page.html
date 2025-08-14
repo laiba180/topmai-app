@@ -1,0 +1,214 @@
+<ion-header [translucent]="true" mode="ios">
+  <ion-toolbar class="color-header">
+    <ion-buttons slot="start">
+        <ion-icon (click)="goBack()" slot="start" name="chevron-back-outline" style="font-size: 30px; color: #000;" class="iconBack"></ion-icon>
+    </ion-buttons>
+    <ion-title style="color:black; font-size: 15px; padding-inline: 80px;"> 
+      <div style="display: flex;align-items: center;justify-content: center;">
+        <p>Mis Publicaciones</p>
+        <ion-badge class="badge-title">{{publicadas}}</ion-badge>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+ 
+<ion-content>
+  <ng-container>
+    <ion-grid style="border-bottom: 10px solid rgb(239, 238, 238);">
+      <ion-row>
+        <ion-col size="8" >
+          <ion-select class="options" [(ngModel)]="filtrar" (ionChange)="onChange($event)" interface="popover">
+            <ion-select-option value="todas" active>Todas</ion-select-option>
+            <ion-select-option value="publicadas">Publicadas</ion-select-option>
+            <ion-select-option value="finalizadas">Finalizadas</ion-select-option>
+            <ion-select-option value="selectEliminar">Eliminar masivo</ion-select-option>
+            <ion-select-option value="selectRenovar">Renovar masivo</ion-select-option>
+          </ion-select>
+          <!-- <ion-icon name="chevron-down-circle-outline"></ion-icon> -->
+        </ion-col>
+        <ion-col size="4" style="display: flex;align-items: center;justify-content: center;">
+          <ion-button size="small" (click)="publicar()" style="--background: #4cd080;--border-radius: 20px;height: 35px;margin: 0px auto;">
+            Publicar
+            <ion-icon name="add-outline" style="margin-left: 5px;"></ion-icon>
+          </ion-button>
+          </ion-col>
+          <ion-col size="12">
+            <ng-container *ngIf="publicationsSelected.length > 0">
+            <ng-container *ngIf="filtrar == 'selectEliminar'">
+              
+                <ion-button style="--background: #4cd080;--border-radius: 20px;font-size: 13px;" expand="block" (click)="sendRemoveMultiplePublications()">Eliminar todos</ion-button>
+              
+            </ng-container>
+             <ng-container *ngIf="filtrar == 'selectRenovar'">
+              
+                <ion-button style="--background: #4cd080;--border-radius: 20px;font-size: 13px;" expand="block" (click)="sendRenewMultiplePublications()">Renovar todos</ion-button>
+              
+             </ng-container> 
+          </ng-container>
+          </ion-col>  
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+  <!-- <ion-card *ngFor="let publication of arrayPublications" (click)="goToPublication(publication.id)">
+    <ion-card-header>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="5" style="align-content: center;">
+            <ng-container *ngIf="publication.urlPrincipalImage != null">
+              <img src="{{publication.urlPrincipalImage}}" alt="" style="max-height: 150px;">
+            </ng-container>
+            <ng-container *ngIf="publication.urlPrincipalImage == null">
+              <img src="{{defaultImg}}" alt="" style="max-height: 150px;">
+            </ng-container>
+          </ion-col>
+          <ion-col size="7">
+            <ion-card-subtitle>{{publication.publicationDate | date: 'dd/MM/yyyy'}}</ion-card-subtitle>
+            <ion-card-title>{{publication.name}}</ion-card-title>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+      
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12">
+            {{publication.description}}
+          </ion-col>
+          <ion-col *ngIf="publication.status == 1" size="12" style="text-align: right;">
+            Publicada <ion-icon color="success" name="radio-button-on-outline"></ion-icon>
+          </ion-col>
+          <ion-col *ngIf="publication.status == 2" size="12" style="text-align: right;">
+            Agotado <ion-icon color="dark" name="radio-button-on-outline"></ion-icon>
+          </ion-col>
+          <ion-col *ngIf="publication.status == 3" size="12" style="text-align: right;">
+            Pausada <ion-icon color="warning" name="radio-button-on-outline"></ion-icon>
+          </ion-col>
+          <ion-col *ngIf="publication.status == 4" size="12" style="text-align: right;">
+            Finalizada <ion-icon color="danger" name="radio-button-on-outline"></ion-icon>
+          </ion-col>
+       </ion-row>
+      </ion-grid>
+      
+      
+      
+    </ion-card-content>
+  </ion-card> -->
+  <div style="text-align: center;margin-top: 15vh;color:#999;" *ngIf="showEmpty">
+    <ion-icon name="reader-outline" style="font-size: 35px"></ion-icon>
+    <p style="font-size: 14px;margin: 5px 95px;line-height: 20px;">Aún no tienes publicaciones</p>
+  </div>
+  <ng-container *ngFor="let publication of arrayPublications" >
+    <div *ngIf="publication.deleted == false" style="border-bottom: 1px solid #ddd;">
+      <ion-grid>
+        <ion-row>
+          <ng-container *ngIf="seleccionar">
+            <ion-col size="1" style="align-content: center;">
+              <ion-checkbox style="margin-top: 90px;" (ionChange)="onChangeSelectPublication($event,publication.id,publication.status)"></ion-checkbox>
+            </ion-col>
+            <ion-col size="11">
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="6" style="text-align: left;display: flex;align-items: center;font-size: 14px;font-weight: 500;" *ngIf="publication.category != null">
+                    <p style="flex: 1;margin: 0px;">{{publication.category['name']}}</p><ion-icon name="chevron-forward-outline" style="margin-top: 2px;margin-left: 10px;font-size: 16px;"></ion-icon>
+                  </ion-col>
+                  <ion-col size="6" style="text-align: left;display: flex;align-items: center;ont-size: 14px;font-weight: 500;" *ngIf="publication.category == null">
+                    <p style="flex: 1;margin: 0px;">Sin categoría</p><ion-icon name="chevron-forward-outline" style="margin-top: 2px;margin-left: 10px;font-size: 16px;"></ion-icon>
+                  </ion-col>
+                  <ion-col size="5" style="display: flex;align-items: center;justify-content: flex-end;font-size: 13px;color: #666;">
+                    {{publication.publicationDate | date: 'dd/MM/yyyy'}}
+                  </ion-col>
+                  <ion-col size="1" style="text-align: right;display: flex;align-items: center;justify-content: flex-end;">
+                    <ion-icon name="ellipsis-vertical-outline" (click)="presentPopover($event,publication)"></ion-icon>        
+                  </ion-col>
+                  <ion-col size="5" style="align-content: center;" (click)="goToPublication(publication.id)">
+                    <ng-container *ngIf="publication.urlPrincipalImage != null">
+                      <img src="{{publication.urlPrincipalImage}}" alt="" class="img-item" style="max-height: 105px;">
+                    </ng-container>
+                    <ng-container *ngIf="publication.urlPrincipalImage == null">
+                      <img src="{{defaultImg}}" class="img-item" alt="" style="max-height: 105px;">
+                    </ng-container>
+                  </ion-col>
+                  <ion-col size="7">
+                    <ng-container (click)="goToPublication(publication.id)">
+                      <h6 class="name-publi">{{publication.name}}</h6>
+                      <div *ngIf="publication.status == 1" size="4" class="status-publi">
+                        <ion-icon color="success" name="radio-button-on-outline"></ion-icon> Publicada
+                      </div>
+                      <div *ngIf="publication.status == 2" size="4" class="status-publi">
+                        <ion-icon color="dark" name="radio-button-on-outline"></ion-icon> Agotado
+                      </div>
+                      <div *ngIf="publication.status == 3" size="4" class="status-publi">
+                        <ion-icon color="warning" name="radio-button-on-outline"></ion-icon> Pausada 
+                      </div>
+                      <div *ngIf="publication.status == 4" size="4" class="status-publi">
+                        <ion-icon color="danger" name="radio-button-on-outline"></ion-icon> Finalizada 
+                      </div>
+                    </ng-container>
+                    <p class="price-publi">$ {{publication.price}}</p>
+                    <ion-button (click)="marcarAgotado(publication.id)" style="margin: 10px 0px;--border-color: #4cd080;--border-radius: 20px;--color: #4cd080;font-size: 13px;" expand="block" fill="outline">Marcar como agotado</ion-button>
+                    <!--ng-container>
+                      <ion-button (click)="marcarAgotado(publication.id)" style="margin: 10px 0px;--border-color: #4cd080;--border-radius: 20px;--color: #4cd080;font-size: 13px;" expand="block" fill="outline">Marcar como agotado</ion-button>
+                      <ion-button (click)="renovarPublicacion(publication.id)" style="--background: #4cd080;--border-radius: 20px;font-size: 13px;" expand="block">Eliminar y renovar</ion-button>
+                    </ng-container-->
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-col>
+          </ng-container>
+          <ng-container *ngIf="!seleccionar">
+            <ion-col size="12">
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="6" style="text-align: left;display: flex;align-items: center;font-size: 14px;font-weight: 500;" *ngIf="publication.category != null">
+                    <p style="flex: 1;margin: 0px;">{{publication.category['name']}}</p><ion-icon name="chevron-forward-outline" style="margin-top: 2px;margin-left: 10px;font-size: 16px;"></ion-icon>
+                  </ion-col>
+                  <ion-col size="6" style="text-align: left;display: flex;align-items: center;ont-size: 14px;font-weight: 500;" *ngIf="publication.category == null">
+                    <p style="flex: 1;margin: 0px;">Sin categoría</p><ion-icon name="chevron-forward-outline" style="margin-top: 2px;margin-left: 10px;font-size: 16px;"></ion-icon>
+                  </ion-col>
+                  <ion-col size="5" style="display: flex;align-items: center;justify-content: flex-end;font-size: 13px;color: #666;">
+                    {{publication.publicationDate | date: 'dd/MM/yyyy'}}
+                  </ion-col>
+                  <ion-col size="1" style="text-align: right;display: flex;align-items: center;justify-content: flex-end;">
+                    <ion-icon name="ellipsis-vertical-outline" (click)="presentPopover($event,publication)"></ion-icon>        
+                  </ion-col>
+                  <ion-col size="5" style="align-content: center;" (click)="goToPublication(publication.id)">
+                    <ng-container *ngIf="publication.urlPrincipalImage != null">
+                      <img src="{{publication.urlPrincipalImage}}" alt="" class="img-item" style="max-height: 105px;">
+                    </ng-container>
+                    <ng-container *ngIf="publication.urlPrincipalImage == null">
+                      <img src="{{defaultImg}}" class="img-item" alt="" style="max-height: 105px;">
+                    </ng-container>
+                  </ion-col>
+                  <ion-col size="7">
+                    <ng-container (click)="goToPublication(publication.id)">
+                      <h6 class="name-publi">{{publication.name}}</h6>
+                      <div *ngIf="publication.status == 1" size="4" class="status-publi">
+                        <ion-icon color="success" name="radio-button-on-outline"></ion-icon> Publicada
+                      </div>
+                      <div *ngIf="publication.status == 2" size="4" class="status-publi">
+                        <ion-icon color="dark" name="radio-button-on-outline"></ion-icon> Agotado
+                      </div>
+                      <div *ngIf="publication.status == 3" size="4" class="status-publi">
+                        <ion-icon color="warning" name="radio-button-on-outline"></ion-icon> Pausada 
+                      </div>
+                      <div *ngIf="publication.status == 4" size="4" class="status-publi">
+                        <ion-icon color="danger" name="radio-button-on-outline"></ion-icon> Finalizada 
+                      </div>
+                    </ng-container>
+                    <p class="price-publi">$ {{publication.price}}</p>
+                    <!--ng-container>
+                      <ion-button (click)="marcarAgotado(publication.id)" style="margin: 10px 0px;--border-color: #4cd080;--border-radius: 20px;--color: #4cd080;font-size: 13px;" expand="block" fill="outline">Marcar como agotado</ion-button>
+                      <ion-button (click)="renovarPublicacion(publication.id)" style="--background: #4cd080;--border-radius: 20px;font-size: 13px;" expand="block">Eliminar y renovar</ion-button>
+                    </ng-container-->
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-col>
+          </ng-container>
+        </ion-row>
+      </ion-grid> 
+    </div>
+  </ng-container>
+  
+</ion-content>

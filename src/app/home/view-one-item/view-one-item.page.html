@@ -1,0 +1,432 @@
+<ion-content fullscreen>
+  <ion-toolbar>
+    <ion-buttons slot="start" (click)="goBack()">
+      <ion-icon
+        style="
+          font-size: 30px;
+          color: white;
+          background-color: rgba(0, 0, 0, 0.425);
+          border-radius: 15px;
+        "
+        name="chevron-back-outline"
+      ></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- <carousel [counter]=true [cellWidth]="innerWidth" [loop]=true [images]="selectedImagesSet" [dots]=true [arrowsOutside]=true [arrows]=false></carousel> -->
+
+  <swiper-container
+    *ngIf="this.ImageArray.length === '0'"
+    [pagination]="true"
+    [speed]="2000"
+    [loop]="true"
+    [autoplay]="true"
+  >
+    <swiper-slide>
+      <div class="slide">
+        <img src="assets/nodisponible.png" alt="" />
+      </div>
+    </swiper-slide>
+  </swiper-container>
+
+  <swiper-container
+    *ngIf="this.ImageArray.length !== '0'"
+    [pagination]="true"
+    style="margin-bottom: 10px"
+  >
+    <swiper-slide *ngFor="let image of ImageArray; let i=index;">
+      <div *ngIf="image" class="slide">
+        <img src="{{image[0].image}}" alt="" />
+      </div>
+    </swiper-slide>
+  </swiper-container>
+
+  <!-- <div>
+        <img (click)="selectSubSlider(i)" class="sub-slider" *ngFor="let item of subSliderImages;let i = index" [src]="item">
+    </div> -->
+  <ion-text
+    ><ion-label style="margin-left: 9px; font-weight: bold"
+      >{{this.name}}</ion-label
+    ></ion-text
+  >
+  <ion-list-header>
+    <ion-label style="color: red; font-size: 24px; font-weight: bold"
+      >$ {{this.price}} &nbsp;
+      <s style="font-size: 17px; color: #75767763"
+        >$<a *ngIf="priceNote !== null">{{priceNote}}</a></s
+      ></ion-label
+    >
+    <ion-button color="success" expand="block">Cantidad:</ion-button>
+  </ion-list-header>
+  <!-- <ion-grid>
+        <ion-row>
+            <ion-col style="font-size: 24px; color:red;">
+                $300 <s style="font-size: 15px; color: #75767763;">$500</s>
+                <
+            </ion-col>
+            <ion-col style="font-size: 18px; color: #757677; text-align: end;">
+
+                <p style="margin-top: 6px; margin-bottom: 0;">300 piezas</p>
+            </ion-col>
+        </ion-row>
+    </ion-grid> -->
+
+  <hr style="border-top: 1px solid #b0b3b3" />
+  <div style="margin: 10px">
+    <div
+      style="
+        font-size: 12px;
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      "
+    >
+      <span style="display: block; width: 90%">{{this.description}}</span>
+      <ion-icon
+        style="width: 10%; font-size: 20px; display: block; color: #75767763"
+        name="chevron-forward-outline"
+      ></ion-icon>
+    </div>
+    <div
+      style="
+        font-size: 12px;
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      "
+    >
+      <img
+        style="display: block; width: 35px"
+        src="assets/homePage/single-items/1/logo-icon.png"
+      />
+      <span style="display: block; width: 90%"
+        >No. 2 en la "Lista de Changjiang de Presidente de Computadora</span
+      >
+      <ion-icon
+        style="width: 10%; font-size: 20px; display: block; color: #75767763"
+        name="chevron-forward-outline"
+      ></ion-icon>
+    </div>
+  </div>
+
+  <hr style="border-top: 10px solid #f6f3f3" />
+
+  <div
+    style="
+      margin: 10px;
+      font-size: 12px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    "
+  >
+    <span style="display: block; width: 90%"
+      >56 personas están haciendo un pedido y pueden participar
+      directamente</span
+    >
+    <ion-icon
+      style="width: 10%; font-size: 20px; display: block; color: #75767763"
+      name="chevron-forward-outline"
+    ></ion-icon>
+  </div>
+
+  <hr style="border-top: 10px solid #f6f3f3" />
+
+  <div style="margin: 10px; font-size: 13px">
+    <div style="display: flex; justify-content: space-between">
+      <div style="display: flex; align-items: center">
+        <img
+          style="display: block; border-radius: 100%; height: 50px"
+          src="assets/homePage/single-items/1/p1.png"
+        />
+        <span style="display: block; margin-left: 5px">Carpa</span>
+      </div>
+      <div style="display: flex">
+        <div
+          style="
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+          "
+        >
+          <div style="line-height: 1.5">
+            La gente de<br />
+            Rest21:32:05.1
+          </div>
+        </div>
+        <div style="display: flex; align-items: center">
+          <button
+            style="
+              font-size: 15px;
+              height: 34px;
+              color: white;
+              background: #ff5000;
+              padding: 5px 15px;
+              border-radius: 5px;
+            "
+          >
+            Ordenar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between">
+      <div style="display: flex; align-items: center">
+        <img
+          style="display: block; border-radius: 100%; height: 50px"
+          src="assets/homePage/single-items/1/p2.png"
+        />
+        <span style="display: block; margin-left: 5px">ABC</span>
+      </div>
+      <div style="display: flex">
+        <div
+          style="
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+          "
+        >
+          <div style="line-height: 1.5">
+            La gente de<br />
+            Rest00:00:00.0
+          </div>
+        </div>
+        <div style="display: flex; align-items: center">
+          <button
+            style="
+              font-size: 15px;
+              height: 34px;
+              color: white;
+              background: #ff5000;
+              padding: 5px 15px;
+              border-radius: 5px;
+            "
+          >
+            Ordenar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label class="title-label"
+        >Comentarios ({{commentArray.length}})</ion-label
+      >
+      <ion-button style="color: #65676b">
+        <ion-icon
+          style="font-size: 20px; display: block; color: #75767763"
+          name="chevron-forward-outline"
+        ></ion-icon>
+      </ion-button>
+    </ion-list-header>
+
+    <ion-item *ngFor="let item of commentShow">
+      <ion-avatar slot="start">
+        <img [src]="item.from.image.urlImage" />
+      </ion-avatar>
+      <ion-label class="text-label">
+        <h2>{{item.from.name}} {{item.from.lastName}}</h2>
+        <p>{{item.comment}}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-grid class="ion-padding">
+    <ion-row>
+      <ion-col class="text-likes">
+        <ion-icon name="heart-outline"></ion-icon> Me gusta
+      </ion-col>
+
+      <ion-col class="text-likes" (click)="bandComment=!bandComment">
+        <ion-icon name="chatbox-outline"></ion-icon> Comentar
+      </ion-col>
+
+      <ion-col class="text-likes">
+        <ion-icon name="share-social-outline"></ion-icon> Compartir
+      </ion-col>
+    </ion-row>
+
+    <ion-row [style.visibility]="bandComment ? 'hidden' : 'visible'">
+      <ion-col size="12">
+        <!--start-rating-component #rating
+                    activeIcon = "star"
+                    defaultIcon = "star-outline"
+                    halfIcon = "star-half-outline"
+                    activeColor = "#fcc700" 
+                    defaultColor = "#fcc700"
+                    readonly="false"
+                    halfStar= "false"
+                    rating="'{{rating}}'"
+                    fontSize = "25px"
+                    (ratingChanged)="onRatingChange($event)">
+                </start-rating-component-->
+      </ion-col>
+      <ion-col size="10">
+        <ion-input
+          id="coment"
+          placeholder="Escribir comentario..."
+          style="
+            background-color: #ecf3ff;
+            border-radius: 20px;
+            font-size: 13px;
+            --padding-start: 15px;
+          "
+          [(ngModel)]="comment"
+        ></ion-input>
+      </ion-col>
+      <ion-col size="2">
+        <button
+          style="
+            font-size: 15px;
+            height: 34px;
+            color: white;
+            background: #ff5000;
+            border-radius: 5px;
+            width: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          "
+          (click)="sendComment()"
+        >
+          <ion-icon name="send"></ion-icon>
+        </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-item>
+    <ion-label>
+      <h3 style="font-weight: bold; font-size: 14px">Vendedor</h3>
+      <div style="display: flex; align-items: center; margin-top: 5px">
+        <ion-icon
+          style="display: block; color: #fcc700; margin-right: 3px"
+          name="star"
+        ></ion-icon>
+        <ion-icon
+          style="display: block; color: #fcc700; margin-right: 3px"
+          name="star"
+        ></ion-icon>
+        <ion-icon
+          style="display: block; color: #fcc700; margin-right: 3px"
+          name="star"
+        ></ion-icon>
+        <ion-icon
+          style="display: block; color: #fcc700; margin-right: 3px"
+          name="star"
+        ></ion-icon>
+        <ion-icon
+          style="display: block; color: #fcc700; margin-right: 3px"
+          name="star-half"
+        ></ion-icon>
+        <div style="color: gray">(71)</div>
+      </div>
+    </ion-label>
+    <ion-avatar slot="start">
+      <img src="assets/homePage/single-items/1/p2.png" />
+    </ion-avatar>
+  </ion-item>
+
+  <!-- <ion-grid>
+        <ion-row style="margin-top: 5px">
+
+            <ion-col style="display: block; align-items: center">
+                <div>
+                    <div style="font-size: 25px; font-weight: bold">
+                        Sandra C.
+                    </div>
+                    <div style="display: flex; align-items: center; margin-top: 5px">
+                        <ion-icon style="display: block; color: #fcc700; margin-right: 3px" name="star"></ion-icon>
+                        <ion-icon style="display: block; color: #fcc700; margin-right: 3px" name="star"></ion-icon>
+                        <ion-icon style="display: block; color: #fcc700; margin-right: 3px" name="star"></ion-icon>
+                        <ion-icon style="display: block; color: #fcc700; margin-right: 3px" name="star"></ion-icon>
+                        <ion-icon style="display: block; color: #fcc700; margin-right: 3px" name="star-half"></ion-icon>
+                        <div style="color: gray">(71)</div>
+                    </div>
+                </div>
+            </ion-col>
+            <ion-col size="3">
+                <img style="border-radius: 100%; display: block" src="assets/chat/chatList/1.png" />
+            </ion-col>
+
+        </ion-row>
+    </ion-grid> -->
+</ion-content>
+
+<ion-footer>
+  <ion-grid style="padding: 0">
+    <ion-row style="height: 50px; background-color: white" class="new-grid">
+      <ion-col class="itm-col" size="4">
+        <div>
+          <!-- <img src="assets/homePage/single-items/1/aa.png"><br> Perfil -->
+          <ion-icon
+            name="storefront-outline"
+            style="font-size: 1.5rem"
+          ></ion-icon
+          ><br />
+          Perfil
+        </div>
+      </ion-col>
+      <ion-col class="itm-col" size="4">
+        <div>
+          <ion-icon name="heart-outline" style="font-size: 1.5rem"></ion-icon
+          ><br />Favorito
+          <!-- <img src="assets/homePage/single-items/1/bb.png"><br>Favorito -->
+        </div>
+      </ion-col>
+      <ion-col class="itm-col" size="4">
+        <div>
+          <ion-icon
+            name="chatbubble-ellipses-outline"
+            style="font-size: 1.5rem"
+          ></ion-icon
+          ><br />
+          Chat
+          <!-- <img src="assets/homePage/single-items/1/cc.png"><br> Chat -->
+        </div>
+      </ion-col>
+      <ion-col
+        style="
+          background-image: linear-gradient(to right, #ff5000, #ff7300);
+          color: white;
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <div>
+          Añadir al carrito
+          <!-- $500 <br>
+                    <p style="margin-top: 0; font-size: 13px;">Compras individuales</p> -->
+        </div>
+      </ion-col>
+      <ion-col
+        style="
+          background-image: linear-gradient(to right, #ff9c03, #ffc602);
+          color: white;
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+        (click)="presentModal()"
+      >
+        <div>
+          <!-- $300 <br>
+                    <p style="margin-top: 0; font-size: 13px;">Iniciar un pedido</p> -->
+          Comprar
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-footer>

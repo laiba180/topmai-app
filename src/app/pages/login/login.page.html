@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Top Mai Temporal Preview Chat View</ion-title>
+    <ion-icon (click)="gotohome()" name="walk-outline" slot="start"></ion-icon>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <section>
+    <ion-button (click)="signUp()" expand="full" color="primary"
+      >Unirse</ion-button
+    >
+    <ion-button (click)="signIn()" expand="full" color="success"
+      >Iniciar</ion-button
+    >
+  </section>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar color="light">
+    <ion-tabs>
+      <ion-tab-bar slot="bottom">
+        <!-- <ion-tab-button tab="contact-list"> -->
+        <ion-tab-button>
+          <ion-icon
+            style="font-size: 2rem"
+            name="people-circle-outline"
+          ></ion-icon>
+          <ion-label>Contactos</ion-label>
+        </ion-tab-button>
+        <ion-tab-button>
+          <ion-icon
+            color="success"
+            style="position: relative; font-size: 1.5rem"
+            name="chatbubble-outline"
+          ></ion-icon>
+          <ion-badge
+            style="
+              position: absolute;
+              top: 5px;
+              font-size: 12px;
+              width: 23px;
+              border-radius: 9px;
+            "
+            id="notifications-badge"
+            color="danger"
+            >10</ion-badge
+          >
+          <ion-label>Chats</ion-label>
+        </ion-tab-button>
+
+        <ion-tab-button>
+          <ion-icon name="add-circle-outline"></ion-icon>
+          <ion-label>Súbelo</ion-label>
+        </ion-tab-button>
+
+        <ion-tab-button>
+          <ion-icon
+            style="font-size: 2rem"
+            src="assets/descubrir.svg"
+          ></ion-icon>
+          <ion-label>Album</ion-label>
+        </ion-tab-button>
+
+        <ion-tab-button>
+          <ion-icon style="font-size: 2rem" src="assets/me.svg"></ion-icon>
+          <ion-label>Mi</ion-label>
+        </ion-tab-button>
+      </ion-tab-bar>
+    </ion-tabs>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,248 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Topmai Chat</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="signOut()">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="fondochat" class="ion-padding">
+  <ion-grid>
+    <ion-row *ngFor="let message of messages | async">
+      <ion-col size="1.5">
+        <ion-avatar style="">
+          <img
+            *ngIf="message.myMsg"
+            style="
+              width: 50% !important;
+              position: unset;
+              right: 0px;
+              top: 0px;
+              height: 50% !important;
+              max-width: 50px !important;
+              max-height: 50px !important;
+            "
+            src="assets/avatarassetsimage.png"
+          />
+        </ion-avatar>
+      </ion-col>
+      <ion-col *ngIf="message.myMsg" size="9" class="message my-message">
+        <!-- <b style="color: mediumpurple;">{{ message.fromName }}</b> -->
+        <!-- <br> -->
+        <span>{{ message.msg }} </span>
+        <div class="time ion-text-right">
+          <br />{{ message.createdAt?.toMillis() | date:'short' }}
+        </div>
+      </ion-col>
+
+      <ion-col *ngIf="!message.myMsg" size="9" class="message other-message">
+        <!-- <b style="color: rgb(95, 223, 21);">{{ message.fromName }}</b> -->
+        <!-- <br> -->
+        <span>{{ message.msg }} </span>
+        <div class="time ion-text-right">
+          <br />{{ message.createdAt?.toMillis() | date:'short' }}
+        </div>
+      </ion-col>
+      <ion-col size="1.5">
+        <ion-avatar>
+          <img
+            *ngIf="!message.myMsg"
+            style="
+              width: 50% !important;
+              height: 50% !important;
+              max-width: 50px !important;
+              max-height: 50px !important;
+            "
+            src="assets/avatarassetsimage.png"
+          />
+        </ion-avatar>
+      </ion-col>
+
+      <!-- <ion-col size="9" class="message"
+      [offset]="message.myMsg ? 3 : 0"
+      [ngClass]="{ 'my-message': message.myMsg, 'other-message': !message.myMsg }">
+      <b style="color: mediumpurple;">{{ message.fromName }}</b><br>
+      <span>{{ message.msg }}
+      </span>
+      <div class="time ion-text-right"><br>{{ message.createdAt?.toMillis() | date:'short' }}</div>
+    </ion-col> -->
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar color="light">
+    <ion-row class="ion-align-items-center">
+      <ion-col size="9">
+        <ion-textarea
+          autoGrow="true"
+          class="message-input"
+          rows="1"
+          maxLength="500"
+          [(ngModel)]="newMsg"
+        >
+        </ion-textarea>
+      </ion-col>
+      <ion-col
+        size="2"
+        style="
+          display: flex;
+          align-items: center;
+          font-size: 25px;
+          justify-content: center;
+        "
+      >
+        <ion-button
+          expand="block"
+          fill="clear"
+          color="primary"
+          [disabled]="newMsg === ''"
+          class="msg-btn"
+          (click)="sendMessage()"
+        >
+          <ion-icon name="send" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-col>
+      <ion-col
+        size="1"
+        style="
+          display: flex;
+          align-items: center;
+          font-size: 30px;
+          justify-content: center;
+        "
+      >
+        <ion-icon
+          color="success"
+          *ngIf="!mostrarr"
+          (click)="mostrarr = !mostrarr"
+          style="display: block"
+          name="add-circle-outline"
+        ></ion-icon>
+        <ion-icon
+          color="danger"
+          *ngIf="mostrarr"
+          (click)="mostrarr = !mostrarr"
+          style="display: block"
+          name="remove-circle-outline"
+        ></ion-icon>
+      </ion-col>
+    </ion-row>
+  </ion-toolbar>
+
+  <swiper-container [pagination]-[enabled]="false" *ngIf="mostrarr">
+    <swiper-slide>
+      <ion-grid style="margin-top: 3px">
+        <ion-row style="text-align: center; font-size: 12px">
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/1.png"
+            />
+            Camara
+          </ion-col>
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/2.png"
+            />
+            Contacto
+          </ion-col>
+          <ion-col
+            size="3"
+            style="padding: 20px 20px 0px"
+            (click)="AutoPrecio()"
+          >
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/8.png"
+            />
+            Transferir
+          </ion-col>
+          <ion-col
+            size="3"
+            style="padding: 20px 20px 0px"
+            (click)="goToPage('chat/resolve-center')"
+          >
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/4.png"
+            />
+            Archivos
+          </ion-col>
+        </ion-row>
+        <ion-row style="text-align: center; font-size: 12px">
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/5.png"
+            />
+            Locación
+          </ion-col>
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/6.png"
+            />
+            Fotos
+          </ion-col>
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/7.png"
+            />
+            Audio
+          </ion-col>
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/9.png"
+            />
+            Regalo
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </swiper-slide>
+    <swiper-slide>
+      <ion-grid style="margin-top: 3px">
+        <ion-row style="text-align: center; font-size: 12px">
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/1x/ofertar.png"
+            />ofertar
+          </ion-col>
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/12.png"
+            />Comprar
+          </ion-col>
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/14.png"
+            />Solicitar
+          </ion-col>
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/15.png"
+            />Bloquear
+          </ion-col>
+        </ion-row>
+        <ion-row style="text-align: center; font-size: 12px">
+          <ion-col size="3" style="padding: 20px 20px 0px">
+            <img
+              style="margin-bottom: 3px; width: 50px"
+              src="assets/chat/one-chat/13.png"
+            />A Favorito
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </swiper-slide>
+  </swiper-container>
+</ion-footer>

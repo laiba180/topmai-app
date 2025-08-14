@@ -1,0 +1,92 @@
+<ion-header [translucent]="true" class="color-header">
+    <ion-grid style="height: 50px">
+        <ion-row>
+            <ion-col size="1">
+                <ion-icon (click)="goBack()" style="font-size: 30px; color: white; margin: 0px 5px" name="chevron-back-outline"></ion-icon>
+            </ion-col>
+            <ion-col class="font-mai" style="color: #fff; margin-top: 7px; font-size: 1.5rem; margin-left: 10px;">
+                topmai envío
+            </ion-col>
+            <!--
+            <ion-col size="3">
+                <img src="assets/homePage/scanIcon.png" style="width: 25px" />
+                <ion-icon style="color: white;font-size: 25px;margin-left: 10px" name="ellipsis-vertical"></ion-icon>
+            </ion-col>
+            -->
+        </ion-row>
+    </ion-grid>
+</ion-header>
+
+<ion-content>
+    
+    <br>
+    <br>
+    <br>
+    <br>
+
+      <ion-radio-group [(ngModel)]="provider">
+
+    <ion-item lines="none">
+        <ion-radio slot="start" value="DHL"></ion-radio>
+        <ion-label>
+
+            <img src="assets/imgs/dhl.png" alt="">
+        </ion-label>
+
+    </ion-item>
+
+    <ion-item lines="none">
+        <ion-radio slot="start" value="ESTAFETA"></ion-radio>
+        <ion-label>
+
+            <img src="assets/imgs/estafeta.png" alt="">
+        </ion-label>
+
+    </ion-item>
+
+
+    <ion-item lines="none">
+        <ion-radio slot="start" value="FEDEX"></ion-radio>
+        <ion-label>
+
+            <img src="assets/imgs/fedex.png" alt="">
+        </ion-label>
+
+    </ion-item>
+
+    <ion-item lines="none">
+        <ion-radio slot="start" value="REDPACK"></ion-radio>
+        <ion-label>
+
+            <img src="assets/imgs/redpack.png" alt="">
+        </ion-label>
+
+    </ion-item>
+
+    <ion-item lines="none">
+        <ion-radio slot="start" value="UPS"></ion-radio>
+        <ion-label>
+
+            <img src="assets/imgs/ups.png" alt="">
+        </ion-label>
+
+    </ion-item>
+      </ion-radio-group>
+    <br>
+    <br>
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <br> 
+    <br>
+    <br>
+
+    <ion-row style="margin-bottom: 0px">
+        <button (click)="sendShippment()">
+  Guardar y continuar
+</button>
+
+    </ion-row>
+</ion-content>

@@ -1,0 +1,98 @@
+.color-header{
+    --background: #fff;
+    --color: #000;
+    --border-width: 0px !important;
+}
+
+.iconNext{
+    --background: #F7293A;
+    --text-align: end;
+}
+
+.iconBack{
+    cursor: pointer;
+}
+
+.items :focus{
+    --background: #595858;
+}
+
+.inputsImage{
+    text-align: center;
+    height: 40px;
+}
+.submitButton{
+    --border-radius: 20px;
+    margin: 40px 20px;
+    --background: #4cd080;
+}
+
+.text{
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.input{
+    visibility: hidden;
+    position: absolute;
+}
+
+.icon-categories{
+    margin-right: 15px;  
+    color: #4cd080;
+    background-color: #E6F9F3;
+    border-radius: 50em;
+    padding: 6px;
+    width: 18px;
+    height: 18px;
+}
+
+.img-photos{
+    color: #4cd080;
+    border: 1px solid #4cd080;
+    border-radius: 15px;
+    padding: 8px;
+    width: 60px;
+    height: 60px;
+}
+
+ion-item.item-has-focus > ion-label{
+  color: #4cd080 !important;
+}
+
+ion-label{
+    font-size: 14px;
+}
+
+ion-item{
+    --highlight-color-focused: #000;
+    font-size: 15px;
+}
+
+ion-checkbox{
+    --background-checked: #4cd080;
+    --border-color-checked: #4cd080;
+}
+.badge-title{
+    color: rgb(76, 208, 128);
+    background-color: rgb(230, 249, 243);
+    font-weight: bold;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-size: 15px;
+    border-radius: 50em;
+    line-height: 15px;
+}
+.icon-delete{
+    position: absolute;
+    top: 5px;
+    right: 0;
+    font-size: 22px;
+    color: #4cd080;
+    background-color: #fff;
+    border-radius: 50em;
+}
